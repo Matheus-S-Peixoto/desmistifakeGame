@@ -17,6 +17,8 @@ Este guia define **como** o jogo deve parecer e como seus elementos visuais deve
 
 ## 2. Identidade artística geral [DECIDIDO]
 
+**Variação solicitada para o protótipo da fase 3:** após o teste da fase 1, o autor pediu experimentar um acabamento menos associado à geração por IA e uma interface próxima de jogos de 2017. Aplicar nesta fase contornos coloridos consistentes, cores locais mais chapadas, poucas regiões de sombra definidas e reflexos discretos. Reduzir aerografia, volumes excessivamente lisos, brilho plástico e detalhes aleatórios. Na interface em HTML/CSS, usar painéis com molduras discretas, cantos pouco arredondados e relevo leve nos botões. Preservar a paleta, a legibilidade e a integração à cena. A fase 1 mantém sua apresentação aprovada; a nova variação é provisória e será avaliada pelo autor.
+
 **Conceito:** investigação científica 2D contemporânea, com linguagem visual de jogos clássicos de investigação *point-and-click*. O jogo *Criminal Case* é uma referência de gênero, ritmo de observação e composição, **não** um modelo a copiar literalmente. Produzir identidade original.
 
 - Ilustração 2D feita com aparência de desenho profissional, **não** fotografia, render 3D, pintura hiper-realista ou pixel art.

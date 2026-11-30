@@ -2,6 +2,17 @@
 
 Versão 1.0 · 30/11/2026
 
+### Implementação da fase 3 · Nova solicitação do autor
+
+Após jogar e aprovar o fluxo da fase 1, o autor autorizou desenvolver a fase 3. Pediu testar um traço menos associado ao acabamento de IA, seguindo ART_GUIDE.md, e uma interface próxima da linguagem dos jogos de 2017. A variação fica restrita à fase 3; o fundo, as imagens, os textos e a apresentação da fase 1 são preservados. O mapa libera a fase 3, e Próxima fase no encerramento da fase 1 passa a abri-la.
+
+- As novas imagens usam contornos coloridos mais controlados, regiões de sombra mais definidas, reflexos contidos e menos suavização. Duas salas e seis camadas independentes foram produzidas para essa variação: frasco fechado, bandeja, cartão, caderneta, quadro e retrato do mesmo mentor. Os quatro produtos compartilham o novo frasco. Os rótulos continuam em HTML. Esta variação amplia a lista mínima inicial, sem substituir os arquivos usados na fase 1.
+- A interface da fase 3 usa molduras firmes, cantos discretos e relevo leve nos botões, com regras de CSS próprias. O cenário preenche a janela. A mochila, a inspeção, os diálogos e os gestos permanecem compartilhados.
+- Conferir atendimento abre a janela central compartilhada, com o destino de cada frasco e o retorno. Nos erros do segundo atendimento, aparecem também a explicação, a idade e o contexto de rotina do caso. Fechar mantém as bandejas e permite corrigir diretamente. A última conferência pode ser consultada novamente; alterações identificam esse resultado como anterior e exigem nova conferência.
+- Pedido e caderneta ficam na parte esquerda da bancada, próximos de 27%/57% e 36%/57%, para separar seus alvos dos frascos das bandejas. A porta, o quadro, a prateleira e as bandejas seguem os centros de referência abaixo, com ajustes responsivos de tamanho e legibilidade.
+- O resumo da segunda entrega reproduz a ordem escolhida pelo jogador, incluindo o retorno após 30 dias. As duas ordens continuam válidas no modelo didático. Os textos científicos e as condições dos casos aprovados abaixo foram mantidos.
+- Os dados da nova fase estão em `data/fase3.json`; os prompts e a produção ficam em `assets/producao-fase3.json`. A arte ainda é provisória e depende do feedback do autor.
+
 ### Entrega incremental da fase 1 · Solicitação do autor em 30/11/2026
 
 O autor aprovou `assets/rooms/primeiro-dia/background.png` como arte provisória e pediu implementar somente a fase 1, para jogar e dar feedback antes da fase 3. O escopo completo abaixo permanece como referência para a continuação.

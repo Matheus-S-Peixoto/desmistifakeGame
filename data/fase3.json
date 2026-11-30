@@ -1,0 +1,120 @@
+{
+  "phase": 3,
+  "title": "Hoje ou na próxima visita?",
+  "capacity": 4,
+  "assets": {
+    "background": "assets/rooms/visitas/atendimento.png",
+    "materials": "assets/rooms/visitas/materiais.png",
+    "vial": "assets/items/visitas/frasco.png",
+    "tray": "assets/items/visitas/bandeja.png",
+    "card": "assets/items/visitas/cartao.png",
+    "notebook": "assets/items/visitas/caderneta.png",
+    "board": "assets/items/visitas/quadro.png",
+    "mentor": "assets/characters/mentor-visitas.png"
+  },
+  "artFrames": {
+    "vial": [1312, 1199, 262, 144, 786, 929],
+    "tray": [2172, 724, 48, 114, 2076, 510],
+    "card": [1585, 992, 55, 86, 1477, 831],
+    "notebook": [1536, 1024, 310, 101, 955, 830],
+    "board": [1774, 887, 60, 87, 1670, 726],
+    "mentor": [1268, 1241, 14, 4, 1239, 1226]
+  },
+  "items": {
+    "penta": { "name": "Pentavalente", "abbreviation": "PENTA", "color": "#617d94", "source": "slot1", "art": "vial", "description": "Frasco de treino da vacina pentavalente. Use o nome do rótulo para localizar este item no pedido." },
+    "vip": { "name": "Pólio inativada (VIP)", "abbreviation": "VIP", "color": "#6b8580", "source": "slot2", "art": "vial", "description": "Frasco de treino da vacina pólio inativada, também chamada VIP. Compare o nome com o pedido." },
+    "fa": { "name": "Febre amarela", "abbreviation": "FA", "color": "#997b45", "source": "slot1", "art": "vial", "description": "Frasco de treino da vacina contra febre amarela. Consulte o quadro para organizar este atendimento." },
+    "scr": { "name": "Tríplice viral", "abbreviation": "SCR", "color": "#857291", "source": "slot2", "art": "vial", "description": "Frasco de treino da vacina tríplice viral. Consulte o quadro para organizar este atendimento." }
+  },
+  "objects": {
+    "card": { "name": "Pedido do atendimento", "art": "card" },
+    "notebook": { "name": "Caderneta do caso fictício", "art": "notebook" },
+    "board": { "name": "Orientação deste caso", "art": "board" }
+  },
+  "layout": {
+    "door": { "x": 12, "y": 45, "width": 14, "height": 42 },
+    "board": { "x": 49, "y": 23, "width": 34, "height": 27 },
+    "card": { "x": 27, "y": 57, "width": 12, "height": 13 },
+    "notebook": { "x": 36, "y": 57, "width": 8, "height": 13 },
+    "today": { "x": 48, "y": 69, "width": 23, "height": 19 },
+    "next": { "x": 75, "y": 69, "width": 23, "height": 19 },
+    "slot1": { "x": 48, "y": 49, "width": 13, "height": 26 },
+    "slot2": { "x": 68, "y": 49, "width": 13, "height": 26 }
+  },
+  "rooms": { "atendimento": "Sala de atendimento", "materiais": "Sala de materiais" },
+  "destinations": { "today": "Hoje", "next": "Próxima visita" },
+  "tasks": [
+    {
+      "id": "l3_atendimento_1", "items": ["penta", "vip"], "destinations": ["today"], "rule": "sameVisit",
+      "age": "Bebê fictício de 2 meses",
+      "request": "Organize pentavalente e pólio inativada para este atendimento.",
+      "notebook": "Bebê de 2 meses. A equipe indicou as primeiras doses de pentavalente e pólio inativada. Estamos organizando dois frascos deste atendimento.",
+      "boardShort": "Mesma visita, doses separadas",
+      "board": "As duas vacinas deste pedido podem ser dadas na mesma visita, em doses separadas. Seguir as combinações recomendadas permite vacinar sem sobrecarregar as defesas.",
+      "context": "Estamos organizando dois frascos deste atendimento. Os materiais são de treino e permanecem fechados.",
+      "success": "Os dois frascos estão organizados para hoje. Pode entregar."
+    },
+    {
+      "id": "l3_atendimento_2", "items": ["fa", "scr"], "destinations": ["today", "next"], "rule": "separateVisits",
+      "age": "Criança fictícia de 12 meses · rotina",
+      "request": "Organize febre amarela e tríplice viral entre Hoje e Próxima visita. Consulte a orientação deste caso.",
+      "notebook": "Criança de 12 meses. As duas vacinas do pedido estão pendentes e foram indicadas pela equipe. Este é um atendimento de rotina.",
+      "boardShort": "Uma vacina em cada visita",
+      "board": "Para esta criança, vamos separar as duas vacinas por 30 dias. Dadas juntas nessa idade, a resposta das defesas pode ser menor. Coloque uma em cada visita.",
+      "context": "Essa orientação depende da idade e da situação. A equipe de vacinação avalia as exceções. Neste caso fictício, não há doses recentes que interfiram no exercício nem emergência epidemiológica. As duas ordens são aceitas no treino.",
+      "success": "Uma vacina em cada visita. O retorno deste caso está planejado após 30 dias. Pode entregar."
+    }
+  ],
+  "dialogues": {
+    "intro": [
+      "Bom te ver por aqui! Hoje temos dois atendimentos para organizar. Vamos usar frascos de treino: a equipe cuida da vacinação de verdade. Nossa tarefa é planejar as bandejas.",
+      "O primeiro pedido é de pentavalente e pólio inativada para um bebê de 2 meses. Veja o pedido, a caderneta e o quadro. A porta leva à sala de materiais; guarde os frascos na mochila e traga para a bandeja Hoje. Pode ir e voltar quando quiser."
+    ],
+    "transition": [
+      "Primeiro atendimento organizado! Estes dois frascos ficaram para a mesma visita, em doses separadas. A orientação do caso ajudou a conferir, percebeu?",
+      "Agora temos outro caso: uma criança de 12 meses, em atendimento de rotina. O novo pedido é de febre amarela e tríplice viral. A caderneta e o quadro mudaram. Dê uma olhada antes de organizar as visitas."
+    ],
+    "complete": [
+      "Plano entregue! Você consultou o caso, buscou os frascos e conferiu a organização. A equipe assume o atendimento e o agendamento do retorno.",
+      "Você organizou os dois atendimentos. Algumas vacinas podem ficar na mesma visita. Outras situações pedem intervalo. A orientação de cada caso ajuda a decidir."
+    ]
+  },
+  "hints": {
+    "source": "Vá à sala de materiais. Toque nos frascos do pedido e guarde-os na mochila.",
+    "place": "Volte à sala de atendimento. Escolha um frasco na mochila, toque em Usar e depois na bandeja.",
+    "check": "Toque em Conferir atendimento para revisar a organização.",
+    "correct": "O quadro explica a separação das visitas. Para mudar um frasco de lugar, toque nele e depois na outra bandeja.",
+    "deliver": "Tudo conferido. Toque em Entregar atendimento."
+  },
+  "messages": {
+    "changed": "Organização alterada. Confira novamente antes de entregar.",
+    "needApproval": "Confira a organização atual antes de entregar.",
+    "invalid": "Esse frasco não pode ser usado aqui.",
+    "empty": "Busque os dois frascos do pedido na sala de materiais.",
+    "missing": "Falta colocar {name} na bancada.",
+    "inInventory": "Ele está na sua mochila.",
+    "inMaterials": "Ele está na sala de materiais.",
+    "bothToday": "Neste atendimento, organize uma vacina para cada visita. Mova um dos frascos para Próxima visita.",
+    "bothNext": "Uma das vacinas pode ficar para hoje. Mova um dos frascos para Hoje.",
+    "selectedTray": "Frasco selecionado. Toque na outra bandeja para mover ou escolha Guardar na mochila.",
+    "placed": "Frasco colocado. Confira o pedido quando os dois estiverem na bancada.",
+    "returned": "Frasco devolvido ao seu lugar na prateleira.",
+    "sameTray": "O frasco continua nesta bandeja.",
+    "chooseVial": "Use um frasco da mochila nesta bandeja.",
+    "returnToSource": "Escolha o frasco na mochila, toque em Usar e depois no seu lugar na prateleira.",
+    "roomChanged": "Você está na {room}. A mochila acompanha você."
+  },
+  "ui": {
+    "sceneTitle": "Organizar visitas", "standAria": "Cenário do atendimento", "round": "Atendimento", "guided": "Sala de atendimento", "independent": "Sala de materiais",
+    "phase3Note": "Pronta para explorar", "phase3Description": "Busque os materiais e organize dois atendimentos. Cada caso tem sua orientação.",
+    "phase3Enter": "Organizar atendimentos", "phase1Next": "Próxima fase",
+    "check": "Conferir atendimento", "deliver": "Entregar atendimento", "checkTitle": "Conferência do atendimento", "viewResult": "Ver última conferência", "checkError": "Consulte a orientação e ajuste as bandejas.",
+    "doorMaterials": "Ir à sala de materiais", "doorAttendance": "Voltar ao atendimento",
+    "boardHeading": "Orientação do caso", "notebookLabel": "Caderneta", "requestLabel": "Pedido",
+    "returnInterval": "Retorno após 30 dias", "emptySource": "Lugar do frasco", "trainingLabel": "Treino",
+    "selectionNote": "Toque em uma bandeja para colocar. Toque fora para cancelar.",
+    "endTitle": "Dois atendimentos organizados!", "endDescription": "Você consultou as orientações e preparou as visitas de cada caso.",
+    "summaryTitle": "Plano do segundo atendimento", "prototype": "Protótipo · Duas fases", "modelNote": "Organização simbólica com frascos de treino",
+    "lastResult": "Resultado da última conferência", "result": "Organização conferida", "trayCapacity": "Até dois frascos por bandeja"
+  }
+}

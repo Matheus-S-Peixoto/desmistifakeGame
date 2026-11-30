@@ -1,0 +1,35 @@
+import { activeTask } from './phase3.js';
+
+/** Only the room composition varies; HUD, inspection and inventory stay shared. */
+export function visitScene(state, data, view) {
+  const { image, button, visual, position, escape } = view;
+  const task = activeTask(state, data);
+  const u = data.ui;
+  const otherRoom = state.room === 'atendimento' ? 'materiais' : 'atendimento';
+  const doorLabel = state.room === 'atendimento' ? u.doorMaterials : u.doorAttendance;
+  const door = button(`<span>${escape(doorLabel)}</span>`, 'room', `data-room="${otherRoom}" class="room-door" style="${position('door')}" aria-label="${escape(doorLabel)}"`);
+  if (state.room === 'materiais') {
+    return image('materials', 'background') + door + task.items.map(id => {
+      const item = data.items[id];
+      const present = state.locations[id] === 'source';
+      return `<div class="source-place" style="${position(item.source)}">
+        ${button(present ? visual(id) : `<span class="source-empty">${escape(u.emptySource)}</span>`, state.selected ? 'target' : present ? 'inspect' : 'target', `data-id="${id}" data-target="source:${item.source}" class="source-target" aria-label="${escape(item.name)}"`)}
+        <span class="source-label">${escape(item.name)}</span>
+      </div>`;
+    }).join('');
+  }
+  const documents = ['card', 'notebook', 'board'].map(id => {
+    const text = id === 'board' ? `<strong>${u.boardHeading}</strong><span>${escape(task.boardShort)}</span>` : `<strong>${id === 'card' ? u.requestLabel : u.notebookLabel}</strong>`;
+    return button(`${image(data.objects[id].art)}<span class="document-label">${text}</span>`, state.selected ? 'target' : 'inspect', `data-id="${id}" data-target="${id}" class="visit-document document-${id}" style="${position(id)}" aria-label="${escape(data.objects[id].name)}"`);
+  }).join('');
+  const trays = task.destinations.map(destination => {
+    const ids = task.items.filter(id => state.locations[id] === destination);
+    const invalidGroup = state.result?.explanation && state.result.revision === state.revision && ids.length === 2;
+    return `<div class="visit-tray${invalidGroup ? ' needs-correction' : ''}" style="${position(destination)}" data-destination="${destination}">
+      ${button(image('tray'), 'target', `data-target="${destination}" class="tray-target" aria-label="${escape(data.destinations[destination])}"`)}
+      ${ids.map((id, i) => button(visual(id), state.selected && state.selected !== id ? 'target' : 'select', `data-id="${id}" data-target="${destination}" class="tray-vial slot-${i}${state.selected === id ? ' selected' : ''}" aria-label="${escape(data.items[id].name)}"`)).join('')}
+      <span class="tray-title">${escape(data.destinations[destination])}${destination === 'next' ? `<small>${u.returnInterval}</small>` : ''}</span>
+    </div>`;
+  }).join('');
+  return image('background', 'background') + door + documents + trays;
+}

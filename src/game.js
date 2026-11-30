@@ -1,20 +1,32 @@
+import { inventory, move } from './state.js';
+import { activeTask, canCollect, inspection, hintKey as visitHint, actPhase3 } from './phase3.js';
+export { inventory } from './state.js';
+
 // The physical locations are authoritative; inventory and assembly are derived.
-export function initialState() {
-  return {
+export function initialState(phase = 1, data) {
+  const state = {
+    phase, room: phase === 3 ? 'atendimento' : 'bancada', summary: null,
     screen: 'map', round: 1, stage: 'guided', drawerOpen: false,
     locations: { vial: 'drawer', circle: 'drawer', star: 'unavailable' },
     selected: null, modal: null, dialogue: null, message: null, attention: null,
     revision: 0, approval: null, result: null, pendingTest: null,
     testSequence: 0, run: 0,
   };
+  if (phase === 3) {
+    state.stage = 'free';
+    state.locations = Object.fromEntries(Object.keys(data.items).map(id => [id, 'unavailable']));
+    activeTask(state, data).items.forEach(id => { state.locations[id] = 'source'; });
+  }
+  return state;
 }
 
-export const inventory = state => Object.keys(state.locations).filter(id => state.locations[id] === 'inventory');
 export const mountedPiece = state => Object.keys(state.locations).find(id => state.locations[id] === 'vial') ?? null;
 export const requestedPiece = state => state.round === 1 ? 'circle' : 'star';
-export const isApproved = state => state.approval === state.revision && state.locations.vial === 'stand' && mountedPiece(state) === requestedPiece(state);
+export const isApproved = state => state.approval === state.revision && (state.phase === 3 ||
+  (state.locations.vial === 'stand' && mountedPiece(state) === requestedPiece(state)));
 
-export function hintKey(state) {
+export function hintKey(state, data) {
+  if (state.phase === 3) return visitHint(state, data);
   if (isApproved(state) && state.round === 2) return 'deliver';
   if (state.stage === 'transition') return 'remove';
   if (!state.drawerOpen && (state.locations.vial === 'drawer' || state.locations.circle === 'drawer')) return 'drawer';
@@ -26,6 +38,7 @@ export function hintKey(state) {
 }
 
 export function guidedTarget(state) {
+  if (state.phase === 3) return null;
   if (state.round !== 1 || state.dialogue || state.pendingTest) return null;
   if (state.stage === 'transition') return 'remove';
   if (state.modal?.kind === 'inspect') return 'collect';
@@ -38,23 +51,10 @@ export function guidedTarget(state) {
   return 'vial';
 }
 
-function changed(state, data) {
-  const wasApproved = state.approval !== null;
-  state.revision += 1;
-  state.approval = null;
-  if (wasApproved && state.round === 2) state.message = data.messages.changed;
-}
-
-function move(state, id, destination, data) {
-  state.locations[id] = destination;
-  state.selected = null;
-  changed(state, data);
-}
-
 /** Pure action reducer: refused transfers never consume or relocate objects. */
 export function reduce(previous, action, data) {
   if (action.type === 'start') {
-    const state = initialState();
+    const state = initialState(action.phase ?? 1, data);
     state.run = previous.run + 1;
     state.screen = 'game';
     state.dialogue = { kind: 'intro', page: 0 };
@@ -104,7 +104,9 @@ export function reduce(previous, action, data) {
     return state;
   }
   if (action.type === 'inspect') {
-    if (data.items[action.id] && !(state.locations[action.id] === 'drawer' && state.drawerOpen)) return state;
+    if (state.phase === 3) {
+      if (data.items[action.id] ? !canCollect(state, action.id) : !inspection(state, action.id, data)) return state;
+    } else if (data.items[action.id] && !(state.locations[action.id] === 'drawer' && state.drawerOpen)) return state;
     state.selected = null;
     state.modal = { kind: 'inspect', item: action.id };
     return state;
@@ -124,16 +126,25 @@ export function reduce(previous, action, data) {
     const id = action.id;
     const fromDrawer = state.locations[id] === 'drawer' && state.drawerOpen;
     const fromStand = id === 'vial' && state.round === 2 && state.locations.vial === 'stand';
-    if (!fromDrawer && !fromStand) return state;
+    if (state.phase === 3 ? !canCollect(state, id) : !fromDrawer && !fromStand) return state;
     if (fromStand && mountedPiece(state)) { state.message = data.messages.recoverFirst; return state; }
     if (inventory(state).length >= data.capacity) { state.message = data.messages.full; return state; }
+    const wasApproved = state.approval !== null;
     move(state, id, 'inventory', data);
     state.modal = null;
-    state.message = data.messages.collected;
+    state.message = state.phase === 3 && wasApproved ? data.messages.changed : data.messages.collected;
     return state;
   }
   // A modal is a consultation, never a second route to scene actions behind it.
   if (state.modal) return state;
+  if (state.phase === 3) {
+    if (action.type === 'cancel') {
+      state.selected = null;
+      state.message = data.messages.cancelled;
+      return state;
+    }
+    return actPhase3(state, action, data);
+  }
   switch (action.type) {
     case 'cancel':
       state.selected = null;

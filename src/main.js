@@ -6,13 +6,25 @@ let state = initialState();
 let testTimer;
 
 try {
-  const response = await fetch(new URL('../data/fase1.json', import.meta.url));
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const data = await response.json();
-  const view = createView(root, data, dispatch);
+  const [phase1, phase3] = await Promise.all([1, 3].map(async phase => {
+    const response = await fetch(new URL(`../data/fase${phase}.json`, import.meta.url));
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }));
+  const catalogue = { 1: phase1, 3: { ...phase1, ...phase3,
+    ui: { ...phase1.ui, ...phase3.ui }, messages: { ...phase1.messages, ...phase3.messages } } };
+  const view = createView(root, catalogue, dispatch);
+  const preloaded = new Set();
+  function preload(phase) {
+    if (preloaded.has(phase)) return;
+    preloaded.add(phase);
+    Object.values(catalogue[phase].assets).forEach(path => { const image = new Image(); image.src = path; });
+  }
 
   function dispatch(action) {
-    state = reduce(state, action, data);
+    const phase = action.type === 'start' ? action.phase ?? 1 : state.phase;
+    state = reduce(state, action, catalogue[phase]);
+    if (action.type === 'start') preload(phase);
     view.render(state);
     clearTimeout(testTimer);
     if (state.pendingTest) {
@@ -23,7 +35,7 @@ try {
   }
 
   // Images are cached before entering the scene; gameplay needs no remote service.
-  Object.values(data.assets).forEach(path => { const image = new Image(); image.src = path; });
+  preload(1);
   view.render(state);
 } catch (error) {
   console.error('Falha ao abrir o laboratório:', error);

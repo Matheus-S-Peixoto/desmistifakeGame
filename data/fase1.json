@@ -1,0 +1,112 @@
+{
+  "title": "Primeiro dia",
+  "capacity": 4,
+  "symbols": { "circle": "●", "star": "★" },
+  "assets": {
+    "background": "assets/rooms/primeiro-dia/background.png",
+    "drawerClosed": "assets/items/gaveta_fechada.png",
+    "drawerOpen": "assets/items/gaveta_aberta.png",
+    "vial": "assets/items/frasco_treino_base.png",
+    "piece": "assets/items/peca_treino_base.png",
+    "stand": "assets/items/suporte_base.png",
+    "reader": "assets/items/leitor_base.png",
+    "card": "assets/items/cartao_base.png",
+    "mentor": "assets/characters/mentor_provisorio.png"
+  },
+  "artFrames": {
+    "drawerClosed": [2172, 724, 55, 178, 2064, 368],
+    "drawerOpen": [2172, 724, 21, 60, 2132, 628],
+    "vial": [1312, 1199, 332, 89, 646, 1018],
+    "piece": [1536, 1024, 396, 310, 742, 432],
+    "stand": [1536, 1024, 274, 438, 988, 402],
+    "reader": [1346, 1168, 57, 50, 1232, 1074],
+    "card": [1774, 887, 144, 38, 1486, 772],
+    "mentor": [1268, 1241, 38, 10, 1196, 1220]
+  },
+  "items": {
+    "vial": { "name": "Frasco de treino", "description": "Um frasco usado nas atividades de treino do laboratório. Coloque-o no suporte para encaixar uma peça.", "art": "vial" },
+    "circle": { "name": "Peça com círculo", "description": "Uma peça de treino com um círculo desenhado. Compare sua marca com a do pedido.", "art": "piece", "symbol": "circle" },
+    "star": { "name": "Peça com estrela", "description": "Uma peça de treino com uma estrela desenhada. Compare sua marca com a do pedido.", "art": "piece", "symbol": "star" }
+  },
+  "objects": {
+    "drawer": { "name": "Gaveta de materiais", "description": "Aqui ficam os materiais de treino. Abra a gaveta para encontrar o frasco e as peças." },
+    "stand": { "name": "Suporte", "description": "Segura o frasco durante a montagem. Use primeiro o frasco vazio aqui; depois, encaixe uma peça nele." },
+    "reader": { "name": "Leitor", "description": "Compara a marca do frasco com a marca do pedido. Toque no frasco do suporte e depois na entrada do leitor para testar." },
+    "card": { "name": "Cartão do pedido", "description": "Compare a marca deste cartão com a da peça. O leitor vai conferir as duas." }
+  },
+  "layout": {
+    "drawer": { "x": 22, "y": 76, "width": 29, "height": 22 },
+    "card": { "x": 47, "y": 31, "width": 22, "height": 18 },
+    "stand": { "x": 47, "y": 63, "width": 15, "height": 10 },
+    "reader": { "x": 77, "y": 55, "width": 21, "height": 32 }
+  },
+  "dialogues": {
+    "intro": [
+      "Ah, chegou! Seja bem-vindo ao laboratório. Separei esta bancada para o seu primeiro treino. Pode olhar tudo com calma: por aqui, observar faz parte do trabalho.",
+      "Hoje vamos usar um frasco e peças de demonstração. É um modelo de treino, não uma vacina de verdade. O cartão mostra a marca que eu pedi, e o leitor ajuda a conferir.",
+      "Vamos começar juntos? Abra a gaveta, examine o frasco e a peça com círculo e guarde os dois na mochila. Eu acompanho esta primeira montagem."
+    ],
+    "transition": [
+      "Olha só: o círculo do frasco corresponde ao círculo do pedido. Você não conferiu só se a peça cabia — comparou as marcas. Esse olhar atento faz diferença!",
+      "Agora o pedido vai mudar. Toque em Retirar peça para recuperar o círculo. Depois, abra a gaveta: deixei outra peça lá. Desta vez, você escolhe."
+    ],
+    "complete": [
+      "Recebido! Você escolheu a estrela, conferiu no leitor e me entregou o frasco certo. A bancada já pode ficar pronta para o próximo trabalho.",
+      "Guarde essa descoberta: uma peça pode caber e ainda assim não ser a que o pedido precisa. Observar, comparar e testar ajuda a descobrir. E, quando precisa ajustar, dá para retirar a peça e tentar de novo."
+    ]
+  },
+  "hints": {
+    "drawer": "Abra a gaveta, toque em um objeto e escolha Guardar na mochila.",
+    "collect": "Toque no frasco e na peça dentro da gaveta. Examine e guarde os dois na mochila.",
+    "place": "Abra a mochila, escolha o frasco e toque em Usar. Depois toque no suporte da bancada.",
+    "assemble": "Compare a marca da peça com a do cartão. Na mochila, escolha a peça, toque em Usar e depois no frasco do suporte.",
+    "test": "Toque no frasco do suporte para selecioná-lo e depois na entrada do leitor.",
+    "remove": "Toque em Retirar peça. Ela volta à mochila, e o frasco fica pronto para outra escolha.",
+    "star": "O pedido mudou. Abra a gaveta e examine a nova peça. Compare as duas marcas antes de escolher.",
+    "correct": "Use Retirar peça para trocar a marca. Compare com o cartão e teste novamente.",
+    "deliver": "O frasco foi conferido. Toque em Entregar ao mentor."
+  },
+  "messages": {
+    "collected": "Item guardado na mochila.",
+    "full": "A mochila está cheia.",
+    "placed": "Frasco no suporte.",
+    "assembled": "Peça encaixada. Leve o frasco ao leitor.",
+    "needVial": "Coloque primeiro o frasco no suporte.",
+    "occupied": "Retire a peça do frasco antes de colocar outra.",
+    "empty": "O frasco está vazio. Encaixe uma peça antes de testar.",
+    "mismatch": "O pedido tem uma estrela. Seu frasco ficou com um círculo.",
+    "match": "Seu frasco corresponde ao pedido!",
+    "invalid": "Esse objeto não pode ser usado aqui.",
+    "selectVial": "Toque no frasco do suporte e depois aqui para testar.",
+    "selectedVial": "Frasco selecionado. Toque na entrada do leitor para testar.",
+    "selectedItem": "Item selecionado. Toque no destino para usar. Toque numa área vazia para cancelar.",
+    "cancelled": "Seleção cancelada. O objeto continua no mesmo lugar.",
+    "removed": "Peça recuperada na mochila.",
+    "nextRound": "Novo pedido: estrela. A outra peça está na gaveta.",
+    "changed": "Montagem alterada. Teste novamente antes de entregar.",
+    "recoverFirst": "Retire a peça antes de guardar o frasco.",
+    "returned": "Objeto devolvido à gaveta.",
+    "needApproval": "Confira a montagem atual no leitor antes de entregar."
+  },
+  "ui": {
+    "brand": "DESMISTIFAKE", "laboratory": "Laboratório de descobertas", "prototype": "Protótipo · Fase 1",
+    "mapTitle": "O laboratório espera por você", "mapDescription": "Cada descoberta começa com um olhar atento. Escolha seu primeiro trabalho.",
+    "map": "Mapa", "mapAria": "Mapa do laboratório", "backpack": "Mochila", "hint": "Dica", "close": "Fechar",
+    "phase1": "01", "phase3": "03", "phase3Title": "Hoje ou na próxima visita?", "phase3Note": "Disponível na próxima etapa", "available": "Pronta para explorar",
+    "mapPhaseDescription": "Conheça a bancada, monte seu primeiro modelo e confira o pedido.", "enter": "Entrar na bancada",
+    "mentor": "Mentor", "continue": "Continuar", "skip": "Pular tutorial", "startTraining": "Vamos começar",
+    "guided": "Treino acompanhado", "independent": "Agora é com você", "round": "Pedido", "roundOne": "1 de 2", "roundTwo": "2 de 2",
+    "cardPrompt": "Monte o frasco com a marca", "cardAria": "Examinar cartão do pedido",
+    "drawerOpen": "Fechar gaveta", "drawerClosed": "Abrir gaveta", "standAria": "Suporte da bancada", "vialAria": "Frasco no suporte",
+    "readerAria": "Entrada do leitor", "readerLabel": "Leitor de treino", "readerReady": "Selecione o frasco para conferir.",
+    "testing": "Conferindo…", "request": "Pedido", "yourVial": "Seu frasco", "emptyMark": "Vazio", "lastResult": "Resultado do último teste", "result": "Resultado da conferência",
+    "remove": "Retirar peça", "deliver": "Entregar ao mentor", "recover": "Guardar na mochila", "use": "Usar",
+    "inventoryDescription": "Escolha um objeto para examinar. Use-o depois no cenário.", "inventoryEmpty": "Sua mochila está vazia. Procure os materiais na gaveta.",
+    "chooseItem": "Escolha um objeto", "chooseItemDescription": "Os detalhes aparecem aqui. Só o botão Usar seleciona o objeto para a bancada.", "emptySlot": "Espaço vazio", "capacity": "de 4 espaços ocupados",
+    "selected": "Selecionado para usar", "cancel": "Cancelar", "hintTitle": "Uma pista para continuar",
+    "returnMapTitle": "Voltar ao mapa?", "returnMapDescription": "Ao entrar novamente, a fase começa do início.", "returnMap": "Voltar ao mapa", "keepPlaying": "Continuar jogando",
+    "endTitle": "Primeiro trabalho entregue!", "endDescription": "Você observou o pedido, montou, conferiu e entregou. A descoberta ficou por sua conta.", "replay": "Jogar de novo", "nextPhase": "Próxima fase · em breve",
+    "modelNote": "Materiais fictícios de demonstração", "portraitNote": "Para explorar a bancada com mais espaço, gire o celular.",
+    "loadError": "Não foi possível abrir o laboratório. Execute com um servidor HTTP local e recarregue a página.", "errorTitle": "O laboratório não abriu", "retry": "Tentar novamente"
+  }
+}

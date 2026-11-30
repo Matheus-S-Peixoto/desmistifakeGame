@@ -1,0 +1,56 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-11-30",
+  "status": "Arte provisória; fundo aprovado pelo autor, objetos e retrato aguardam feedback do teste.",
+  "originals": "Os PNGs do projeto preservam a resolução de produção. artFrames em data/fase1.json enquadra as margens sem alterar os pixels.",
+  "assets": [
+    {
+      "id": "gaveta_fechada",
+      "file": "assets/items/gaveta_fechada.png",
+      "transparent": true,
+      "prompt": "Create one isolated transparent-background game sprite, not a scene. Use the supplied approved background ONLY as visual style/perspective/lighting reference; do NOT reproduce any background pixels. Original sober professional 2D illustrated point-and-click science game: thin slate colored lines, simplified matte surfaces, minimal texture, restrained structural shadows, navy/slate/teal/pale gray palette, natural warm daylight from upper left. Slightly elevated frontal view (not isometric), matching the workbench. Actual alpha transparency everywhere outside the object, no checkerboard pattern, no text, no labels, no symbols, no UI, no logos, no additional objects. Single centered complete asset with small transparent margin, no clipping. No 3D or photorealism.\nASSET: A wide shallow CLOSED drawer front, muted blue teal painted metal matching the cabinet beneath the approved counter. Simple inset front panel and one horizontal brushed matte handle. No cabinet surrounding it. Width about three times its height. Almost straight-on elevation, subtle visible upper edge. This is the closed state of a drawer to overlay on the blank cabinet front."
+    },
+    {
+      "id": "frasco_treino_base",
+      "file": "assets/items/frasco_treino_base.png",
+      "transparent": true,
+      "prompt": "Create one isolated transparent-background game sprite, not a scene. Use the supplied approved background ONLY as visual style/perspective/lighting reference; do NOT reproduce any background pixels. Original sober professional 2D illustrated point-and-click science game: thin slate colored lines, simplified matte surfaces, minimal texture, restrained structural shadows, navy/slate/teal/pale gray palette, natural warm daylight from upper left. Slightly elevated frontal view (not isometric), matching the workbench. Actual alpha transparency everywhere outside the object, no checkerboard pattern, no text, no labels, no symbols, no UI, no logos, no additional objects. Single centered complete asset with small transparent margin, no clipping. No 3D or photorealism.\nASSET: An upright squat EMPTY demonstration glass vial with open wide neck, no cap, no label, no contents. Pale transparent glass body with sparse soft slate outlines, glass center mostly transparent so a separate training insert can be overlaid later. Wide cylindrical body, round shoulders, sturdy flat base. No real syringe or needle."
+    },
+    {
+      "id": "peca_treino_base",
+      "file": "assets/items/peca_treino_base.png",
+      "transparent": true,
+      "prompt": "Create one isolated transparent-background game sprite, not a scene. Use the supplied approved background ONLY as visual style/perspective/lighting reference; do NOT reproduce any background pixels. Original sober professional 2D illustrated point-and-click science game: thin slate colored lines, simplified matte surfaces, minimal texture, restrained structural shadows, navy/slate/teal/pale gray palette, natural warm daylight from upper left. Slightly elevated frontal view (not isometric), matching the workbench. Actual alpha transparency everywhere outside the object, no checkerboard pattern, no text, no labels, no symbols, no UI, no logos, no additional objects. Single centered complete asset with small transparent margin, no clipping. No 3D or photorealism.\nASSET: A single small blank rounded rectangular solid training insert token made of opaque muted teal material, with a broad LIGHT pale gray unmarked flat front face to later overlay one black symbol in HTML. It fits within a wide-neck demonstration vial. No writing, no pattern, no marking whatsoever. Front view, tiny top and side edge for thickness."
+    },
+    {
+      "id": "suporte_base",
+      "file": "assets/items/suporte_base.png",
+      "transparent": true,
+      "prompt": "Create one isolated transparent-background game sprite, not a scene. Use the supplied approved background ONLY as visual style/perspective/lighting reference; do NOT reproduce any background pixels. Original sober professional 2D illustrated point-and-click science game: thin slate colored lines, simplified matte surfaces, minimal texture, restrained structural shadows, navy/slate/teal/pale gray palette, natural warm daylight from upper left. Slightly elevated frontal view (not isometric), matching the workbench. Actual alpha transparency everywhere outside the object, no checkerboard pattern, no text, no labels, no symbols, no UI, no logos, no additional objects. Single centered complete asset with small transparent margin, no clipping. No 3D or photorealism.\nASSET: A small EMPTY laboratory demonstration vial holder: low stable oval slate-blue matte base with a shallow circular recess and two very short supporting side brackets. Designed to hold just ONE upright squat vial. No vial included, no tall poles, no test tubes, nothing covering the future vial center. Viewed front slightly from above."
+    },
+    {
+      "id": "leitor_base",
+      "file": "assets/items/leitor_base.png",
+      "transparent": true,
+      "prompt": "Create one isolated transparent-background game sprite, not a scene. Use the supplied approved background ONLY as visual style/perspective/lighting reference; do NOT reproduce any background pixels. Original sober professional 2D illustrated point-and-click science game: thin slate colored lines, simplified matte surfaces, minimal texture, restrained structural shadows, navy/slate/teal/pale gray palette, natural warm daylight from upper left. Slightly elevated frontal view (not isometric), matching the workbench. Actual alpha transparency everywhere outside the object, no checkerboard pattern, no text, no labels, no symbols, no UI, no logos, no additional objects. Single centered complete asset with small transparent margin, no clipping. No 3D or photorealism.\nASSET: A compact tabletop training reader instrument, muted navy and blue teal plastic with pale gray matte side panels. Large blank dark display occupying upper front, shallow empty input recess at lower front sized for ONE squat vial. Sturdy rounded rectangular housing and subtle restrained amber indicator without symbols. No text, icons, buttons with labels, logos, cables, samples or vial. Front view slightly elevated; clear simple geometry and blank screen so HTML can overlay the result."
+    },
+    {
+      "id": "cartao_base",
+      "file": "assets/items/cartao_base.png",
+      "transparent": true,
+      "prompt": "Create one isolated transparent-background game sprite, not a scene. Use the supplied approved background ONLY as visual style/perspective/lighting reference; do NOT reproduce any background pixels. Original sober professional 2D illustrated point-and-click science game: thin slate colored lines, simplified matte surfaces, minimal texture, restrained structural shadows, navy/slate/teal/pale gray palette, natural warm daylight from upper left. Slightly elevated frontal view (not isometric), matching the workbench. Actual alpha transparency everywhere outside the object, no checkerboard pattern, no text, no labels, no symbols, no UI, no logos, no additional objects. Single centered complete asset with small transparent margin, no clipping. No 3D or photorealism.\nASSET: A single blank off-white rectangular request card, landscape width twice height, held vertically by a tiny restrained slate-blue clip at its top. A very subtle fine teal edge. Large clean EMPTY front area for HTML text and a symbol. Facing the viewer almost flat, no writing, no marks or ruling."
+    },
+    {
+      "id": "mentor_provisorio",
+      "file": "assets/characters/mentor_provisorio.png",
+      "transparent": true,
+      "prompt": "Create one isolated transparent-background game sprite, not a scene. Use the supplied approved background ONLY as visual style/perspective/lighting reference; do NOT reproduce any background pixels. Original sober professional 2D illustrated point-and-click science game: thin slate colored lines, simplified matte surfaces, minimal texture, restrained structural shadows, navy/slate/teal/pale gray palette, natural warm daylight from upper left. Slightly elevated frontal view (not isometric), matching the workbench. Actual alpha transparency everywhere outside the object, no checkerboard pattern, no text, no labels, no symbols, no UI, no logos, no additional objects. Single centered complete asset with small transparent margin, no clipping. No 3D or photorealism.\nASSET: A single chest-up portrait of a friendly middle-aged Brazilian laboratory mentor, man with medium brown skin, short curly dark hair with a little gray, subtle salt-and-pepper stubble, warm attentive expression, natural human proportions. Wearing a simple unmarked open pale gray lab coat over a muted teal shirt, no ID badge, no writing, no equipment, no props. Facing slightly toward viewer's right, relaxed shoulders, full head and chest visible. Same illustrated style as the laboratory, not caricature or 3D. Transparent cutout, no scene."
+    },
+    {
+      "id": "gaveta_aberta",
+      "file": "assets/items/gaveta_aberta.png",
+      "transparent": true,
+      "prompt": "Create one isolated transparent-background game sprite, not a scene. Use the supplied approved background ONLY as visual style/perspective/lighting reference; do NOT reproduce any background pixels. Original sober professional 2D illustrated point-and-click science game: thin slate colored lines, simplified matte surfaces, minimal texture, restrained structural shadows, navy/slate/teal/pale gray palette, natural warm daylight from upper left. Slightly elevated frontal view (not isometric), matching the workbench. Actual alpha transparency everywhere outside the object, no checkerboard pattern, no text, no labels, no symbols, no UI, no logos, no additional objects. Single centered complete asset with small transparent margin, no clipping. No 3D or photorealism.\nGenerate ONLY the OPEN state of the drawer shown in the second reference image. First reference is the laboratory style. Same width, front face, handle, teal finish and frontal perspective as that drawer. Pull drawer forward enough to show a deep empty interior tray from slightly above. No objects inside: training objects will be separate HTML layers. The open drawer is one coherent object with its dark empty interior visible above the front handle panel. Wide shallow drawer, single handle centered on front. Tight crop with only 3% transparent padding, fill the canvas horizontally and vertically. Do not include cabinet or countertop or background. Real transparent alpha outside the drawer. No symbols or writing."
+    }
+  ]
+}

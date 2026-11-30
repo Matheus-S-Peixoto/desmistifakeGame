@@ -1,0 +1,209 @@
+// The physical locations are authoritative; inventory and assembly are derived.
+export function initialState() {
+  return {
+    screen: 'map', round: 1, stage: 'guided', drawerOpen: false,
+    locations: { vial: 'drawer', circle: 'drawer', star: 'unavailable' },
+    selected: null, modal: null, dialogue: null, message: null, attention: null,
+    revision: 0, approval: null, result: null, pendingTest: null,
+    testSequence: 0, run: 0,
+  };
+}
+
+export const inventory = state => Object.keys(state.locations).filter(id => state.locations[id] === 'inventory');
+export const mountedPiece = state => Object.keys(state.locations).find(id => state.locations[id] === 'vial') ?? null;
+export const requestedPiece = state => state.round === 1 ? 'circle' : 'star';
+export const isApproved = state => state.approval === state.revision && state.locations.vial === 'stand' && mountedPiece(state) === requestedPiece(state);
+
+export function hintKey(state) {
+  if (isApproved(state) && state.round === 2) return 'deliver';
+  if (state.stage === 'transition') return 'remove';
+  if (!state.drawerOpen && (state.locations.vial === 'drawer' || state.locations.circle === 'drawer')) return 'drawer';
+  if (state.round === 1 && (state.locations.vial === 'drawer' || state.locations.circle === 'drawer')) return 'collect';
+  if (state.locations.vial !== 'stand') return 'place';
+  if (mountedPiece(state)) return mountedPiece(state) !== requestedPiece(state) && state.result ? 'correct' : 'test';
+  if (state.round === 2 && state.locations.star === 'drawer') return 'star';
+  return 'assemble';
+}
+
+export function guidedTarget(state) {
+  if (state.round !== 1 || state.dialogue || state.pendingTest) return null;
+  if (state.stage === 'transition') return 'remove';
+  if (state.modal?.kind === 'inspect') return 'collect';
+  if (state.modal?.kind === 'inventory') return state.modal.item ? 'use' : (state.locations.vial === 'inventory' ? 'vial' : 'circle');
+  if (state.selected) return state.selected === 'vial' ? (state.locations.vial === 'stand' ? 'reader' : 'stand') : 'vial';
+  if (!state.drawerOpen && (state.locations.vial === 'drawer' || state.locations.circle === 'drawer')) return 'drawer';
+  if (state.locations.vial === 'drawer') return 'vial';
+  if (state.locations.circle === 'drawer') return 'circle';
+  if (state.locations.vial === 'inventory' || !mountedPiece(state)) return 'inventory';
+  return 'vial';
+}
+
+function changed(state, data) {
+  const wasApproved = state.approval !== null;
+  state.revision += 1;
+  state.approval = null;
+  if (wasApproved && state.round === 2) state.message = data.messages.changed;
+}
+
+function move(state, id, destination, data) {
+  state.locations[id] = destination;
+  state.selected = null;
+  changed(state, data);
+}
+
+/** Pure action reducer: refused transfers never consume or relocate objects. */
+export function reduce(previous, action, data) {
+  if (action.type === 'start') {
+    const state = initialState();
+    state.run = previous.run + 1;
+    state.screen = 'game';
+    state.dialogue = { kind: 'intro', page: 0 };
+    return state;
+  }
+  if (action.type === 'map') return { ...initialState(), run: previous.run + 1 };
+  const state = structuredClone(previous);
+  if (state.screen !== 'game') return state;
+  if (state.pendingTest) {
+    if (action.type !== 'finishTest' || action.id !== state.pendingTest.id || action.run !== state.run) return state;
+    const piece = mountedPiece(state);
+    state.locations.vial = 'stand';
+    state.result = { requested: requestedPiece(state), actual: piece, revision: state.revision,
+      message: !piece ? data.messages.empty : piece === requestedPiece(state) ? data.messages.match : data.messages.mismatch };
+    state.pendingTest = null;
+    state.message = state.result.message;
+    if (piece === requestedPiece(state)) {
+      state.approval = state.revision;
+      if (state.round === 1 && state.stage === 'guided') {
+        state.stage = 'transition';
+        state.dialogue = { kind: 'transition', page: 0 };
+      }
+    }
+    return state;
+  }
+  if (state.dialogue) {
+    if (action.type === 'advance') {
+      const { kind, page } = state.dialogue;
+      if (page + 1 < data.dialogues[kind].length) state.dialogue.page += 1;
+      else {
+        state.dialogue = null;
+        if (kind === 'complete') state.screen = 'end';
+      }
+    }
+    return state;
+  }
+  if (state.stage === 'complete') return state;
+  state.attention = null;
+  if (action.type === 'open') {
+    state.selected = null;
+    state.modal = { kind: action.kind, item: null };
+    return state;
+  }
+  if (action.type === 'close') {
+    state.modal = null;
+    state.selected = null;
+    return state;
+  }
+  if (action.type === 'inspect') {
+    if (data.items[action.id] && !(state.locations[action.id] === 'drawer' && state.drawerOpen)) return state;
+    state.selected = null;
+    state.modal = { kind: 'inspect', item: action.id };
+    return state;
+  }
+  if (action.type === 'inventoryItem') {
+    if (state.modal?.kind === 'inventory' && state.locations[action.id] === 'inventory') state.modal.item = action.id;
+    return state;
+  }
+  if (action.type === 'use') {
+    if (state.modal?.kind !== 'inventory' || state.locations[state.modal.item] !== 'inventory') return state;
+    state.selected = state.modal.item;
+    state.modal = null;
+    state.message = data.messages.selectedItem;
+    return state;
+  }
+  if (action.type === 'collect') {
+    const id = action.id;
+    const fromDrawer = state.locations[id] === 'drawer' && state.drawerOpen;
+    const fromStand = id === 'vial' && state.round === 2 && state.locations.vial === 'stand';
+    if (!fromDrawer && !fromStand) return state;
+    if (fromStand && mountedPiece(state)) { state.message = data.messages.recoverFirst; return state; }
+    if (inventory(state).length >= data.capacity) { state.message = data.messages.full; return state; }
+    move(state, id, 'inventory', data);
+    state.modal = null;
+    state.message = data.messages.collected;
+    return state;
+  }
+  // A modal is a consultation, never a second route to scene actions behind it.
+  if (state.modal) return state;
+  switch (action.type) {
+    case 'cancel':
+      state.selected = null;
+      state.message = data.messages.cancelled;
+      break;
+    case 'drawer':
+      if (state.selected) {
+        const id = state.selected;
+        if (state.locations[id] === 'inventory') {
+          move(state, id, 'drawer', data);
+          state.drawerOpen = true;
+          state.message = data.messages.returned;
+        } else state.message = data.messages.invalid;
+      } else state.drawerOpen = !state.drawerOpen;
+      break;
+    case 'target': {
+      const id = state.selected;
+      if (action.target === 'reader') {
+        if (id === 'vial' && state.locations.vial === 'stand') {
+          state.selected = null;
+          state.locations.vial = 'reader';
+          state.testSequence += 1;
+          state.pendingTest = { id: state.testSequence };
+          state.message = data.ui.testing;
+        } else state.message = id ? data.messages.invalid : data.messages.selectVial;
+      } else if (action.target === 'stand' || action.target === 'vial') {
+        if (!id) {
+          if (state.locations.vial === 'stand') {
+            state.selected = 'vial';
+            state.message = data.messages.selectedVial;
+          } else {
+            state.modal = { kind: 'inspect', item: 'stand' };
+          }
+        } else if (state.locations[id] === 'inventory') {
+          if (id === 'vial' && state.locations.vial !== 'stand') {
+            move(state, id, 'stand', data);
+            state.message = data.messages.placed;
+          } else if (id !== 'vial') {
+            if (state.locations.vial !== 'stand') state.message = data.messages.needVial;
+            else if (mountedPiece(state)) { state.message = data.messages.occupied; state.attention = 'remove'; }
+            else { move(state, id, 'vial', data); state.message = data.messages.assembled; }
+          } else state.message = data.messages.invalid;
+        } else state.message = data.messages.invalid;
+      } else state.message = data.messages.invalid;
+      break;
+    }
+    case 'remove': {
+      const piece = mountedPiece(state);
+      if (!piece || state.locations.vial !== 'stand') break;
+      if (inventory(state).length >= data.capacity) { state.message = data.messages.full; break; }
+      move(state, piece, 'inventory', data);
+      state.message = state.approval === null && state.result && state.round === 2 ? data.messages.changed : data.messages.removed;
+      if (state.stage === 'transition') {
+        state.round = 2;
+        state.stage = 'free';
+        state.locations.star = 'drawer';
+        state.result = null;
+        state.message = data.messages.nextRound;
+      }
+      break;
+    }
+    case 'deliver':
+      if (state.round !== 2 || !isApproved(state)) { state.message = data.messages.needApproval; break; }
+      state.locations.vial = 'delivered';
+      state.locations[mountedPiece(state)] = 'delivered';
+      state.selected = null;
+      state.approval = null;
+      state.stage = 'complete';
+      state.dialogue = { kind: 'complete', page: 0 };
+      break;
+  }
+  return state;
+}

@@ -2,6 +2,16 @@
 
 Versão 1.0 · 30/11/2026
 
+### Leitor integrado, papel café e explicações — ajuste pontual solicitado pelo autor
+
+O estado visual aprovado antes desta alteração foi preservado no commit `9c64fd1`. Bandejas, posições, capacidade, gaveta e regras de aprovação permanecem as da revisão anterior.
+
+- O painel flutuante do leitor é substituído pelo conteúdo dentro da tela física da ilustração. A área útil está em `data/fase1.json`, `readerScreen`, com coordenadas do PNG original. Um `foreignObject` no mesmo SVG faz monitor e aparelho escalarem juntos em qualquer proporção de tela, sem modificar a imagem.
+- A tela usa fonte monoespaçada local, cores contidas de terminal, pedido/marca do frasco e estados curtos: pronto, lendo, frasco vazio, rever peça, confere e testar de novo. O retorno completo permanece na mensagem compartilhada. Tocar na tela abre a inspeção do leitor com a explicação e o último resultado, identificado como antigo se a montagem mudou. A entrada do leitor mantém o gesto anterior.
+- O caderno mantém páginas, dobra, abas, posições e tipografia. O papel passa a bege de café menos luminoso, com tinta escura e linhas em marrom suave.
+- A fase 1 se apresenta explicitamente como tutorial dos comandos de montagem, mochila, teste e correção. Frasco e peças são modelos fictícios; o leitor compara marcas e não avalia vacinas reais ou ensina produção/aplicação.
+- Na fase 3, o retrato fala como Médico. A introdução explica proteção e preparo das defesas, nomes simplificados, avaliação prévia da equipe, papel do caderno e procedimento de revisão do plano. Após a entrega, o médico comenta a possibilidade de aproveitar a visita e a razão do intervalo no caso de Lia. As explicações retomam `CIENCIA_E_MITOS.md`, Público e foco e Nível 3, e a fundamentação já registrada; não alteram indicações ou regras clínicas.
+
 ### Bancada, caderno e gaveta — refinamento visual solicitado pelo autor
 
 Esta revisão substitui a capacidade anterior de quatro frascos por bandeja. O estado aprovado antes do refinamento está no commit `be41627`.

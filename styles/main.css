@@ -97,19 +97,20 @@ p { line-height: 1.5; }
 .testing-vial { position: absolute; width: 28%; height: 55%; left: 36%; bottom: 11%; animation: move-to-reader .45s ease-in-out both; }
 @keyframes move-to-reader { from { transform: translateX(-510%); } to { transform: translateX(0); } }
 .reader-entry { position: absolute; bottom: 6%; left: 12%; width: 76%; height: 35%; }
-.reader-panel { position: absolute; left: 65%; top: 17%; width: 28%; min-height: 17%; max-height: 32%; padding: 1% 1.3%; background: #213347f5; color: #edf3ee; border: 1px solid #8ca6ac; border-radius: 7px; z-index: 2; box-shadow: 0 6px 14px #152c3824; }
-.reader-heading { display: flex; align-items: center; justify-content: space-between; color: #bdcecc; font-size: clamp(12px, 1.15vw, 16px); }
-.status-light { width: 7px; height: 7px; border-radius: 50%; background: var(--slate); }
-.status-light.approved { background: #a8d0b3; }
-.reader-idle, .testing { font-size: clamp(12px, 1.2vw, 17px); margin: .5em 0; }
-.comparison { display: flex; margin-top: 3%; justify-content: center; }
-.comparison > div { display: flex; flex-direction: column; text-align: center; align-items: center; width: 50%; gap: 2px; }
-.comparison > div + div { border-left: 1px solid var(--line); }
-.comparison > div > span:first-child { font-size: clamp(12px, 1vw, 15px); color: var(--muted); }
-.comparison .symbol { font-size: clamp(23px, 2.7vw, 39px); color: var(--amber); line-height: 1.1; }
-.empty-mark { font-size: .85rem; line-height: 2; color: var(--muted); }
-.reader-message { font-size: clamp(12px, 1.1vw, 16px); line-height: 1.25; margin: .5em 0; }
-.result-age { display: block; font-size: clamp(11px, .85vw, 13px); color: #c5d1d0; }
+.reader-display { width: 100%; height: 100%; }
+.scene .reader-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; width: 100%; height: 100%; padding: 20px 30px; border: 0; border-radius: 12px; background: #14272b; color: #b9d0bb; font: 54px/1.05 ui-monospace, 'DejaVu Sans Mono', 'Liberation Mono', monospace; text-align: left; pointer-events: auto; overflow: hidden; }
+.scene .reader-panel:hover { background: #1a3033; filter: none; }
+.reader-heading { font-size: 32px; letter-spacing: 2px; text-transform: uppercase; }
+.reader-panel.approved { color: #c5e0b8; }
+.comparison { display: flex; justify-content: space-around; width: 100%; }
+.comparison > span { display: flex; flex-direction: column; align-items: center; width: 50%; gap: 6px; }
+.comparison > span + span { border-left: 2px solid #526c79; }
+.comparison small { font-size: 36px; }
+.comparison .symbol { font: 120px/1 ui-monospace, 'DejaVu Sans Mono', monospace; color: inherit; }
+.empty-mark { font-size: 52px; line-height: 1.8; }
+.reader-status { font-size: 84px; font-weight: 600; letter-spacing: 2px; white-space: nowrap; }
+.reader-details-label { font-size: 32px; color: #90aaa5; }
+.reader-result-detail { border-top: 1px solid var(--line); padding-top: 16px; }
 .end-screen { min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 40px; gap: 50px; background: radial-gradient(ellipse at 20% 60%, #436674, #1c2d40 70%); }
 .end-art { width: min(35%, 400px); align-self: end; }
 .end-art .art { display: block; width: 100%; }
@@ -126,12 +127,6 @@ p { line-height: 1.5; }
 
 }
 @media (max-height: 600px) and (orientation: landscape) {
-.reader-panel { left: 60%; width: 39%; top: 3%; max-height: none; }
-.reader-heading { font-size: 12px; }
-.reader-message { font-size: 12px; }
-.reader-idle { font-size: 12px; }
-.comparison .symbol { font-size: 22px; }
-.result-age { font-size: 11px; }
 .card-text > span:first-child { font-size: 12px; }
 .scene .request-card { width: 24% !important; height: 23% !important; }
 .card-text { gap: 0; padding-top: 2px; }
@@ -157,7 +152,6 @@ p { line-height: 1.5; }
 @media (orientation: portrait) and (max-width: 650px) {
 .phase-list { grid-template-columns: 1fr; }
 .map-content { margin-top: 36px; }
-.reader-panel { top: 14%; left: 51%; width: 46%; min-height: 0; max-height: none; padding: 12px; }
 .scene .request-card { width: 42% !important; height: 16% !important; left: 27% !important; top: 32% !important; }
 .drawer-object { width: 44% !important; --drawer-extension: 5.12vw; }
 .reader-object { width: 32% !important; }

@@ -15,10 +15,10 @@ Abra **http://127.0.0.1:8000/** no navegador. Pare o servidor com `Ctrl+C`. Não
 
 ## Jogar
 
-1. Entre em Primeiro dia pelo mapa. O mentor apresenta o treino; **Pular tutorial** volta ao mapa, sem concluir a fase.
+1. Entre em Primeiro dia pelo mapa. O mentor apresenta o tutorial de comandos e os materiais fictícios; **Pular tutorial** volta ao mapa, sem concluir a fase.
 2. Abra a gaveta, examine o frasco e a peça e escolha **Guardar na mochila**.
 3. Na mochila, clique ou toque num item para consultar. **Usar** fecha a mochila e seleciona o objeto. Use o frasco no suporte e a peça no frasco.
-4. Toque no frasco do suporte e depois na entrada do leitor. Após a primeira conferência correta, avance as falas e use **Retirar peça**.
+4. Toque no frasco do suporte e depois na entrada do leitor. O resultado aparece na tela do aparelho; tocar nela abre os detalhes. Após a primeira conferência correta, avance as falas e use **Retirar peça**.
 5. Compare o novo pedido com as duas peças, monte e confira. A entrega só fica disponível para a montagem atual aprovada.
 
 Uma área vazia ou **Cancelar** cancela o uso sem mover o item. A peça retirada volta à mochila. Na segunda rodada, é possível guardar o frasco vazio do suporte na mochila e devolver os itens à gaveta. **Dica** orienta a etapa atual. Voltar ao mapa pede confirmação; cada entrada recomeça com a mochila vazia. O jogo não usa armazenamento local.
@@ -27,13 +27,13 @@ A bancada preenche a janela. O fundo mantém sua proporção e recorta as bordas
 
 ### Fase 3
 
-Ajude **Lia, de 12 meses**, a organizar quatro proteções já indicadas pela equipe: Gripe, Poliomielite, Sarampo e Febre amarela. Leia a **Ficha**, busque os quatro frascos entre seis opções e consulte as duas páginas do **Caderno** para decidir quais ficam em Hoje e Próxima visita. A ficha não entrega a distribuição pronta.
+O médico contextualiza a atividade e comenta o raciocínio ao final. Ajude **Lia, de 12 meses**, a organizar quatro proteções já indicadas pela equipe: Gripe, Poliomielite, Sarampo e Febre amarela. Leia a **Ficha**, busque os quatro frascos entre seis opções e consulte as duas páginas do **Caderno** para decidir quais ficam em Hoje e Próxima visita. A ficha não entrega a distribuição pronta.
 
 Toque numa bandeja para abrir a mochila com aquele destino; selecione o frasco e toque em **Usar** para colocá-lo diretamente. Fechar cancela sem mover nada. O mesmo fluxo funciona no suporte da fase 1. O botão Mochila mantém o uso manual anterior.
 
 Cada bandeja tem três encaixes e aceita três frascos. Um quarto frasco permanece com o jogador se a bandeja estiver cheia. Superfície e rótulo da bandeja são clicáveis; tocar num frasco colocado seleciona esse objeto para mover ou guardar. Frascos errados podem ser recuperados e devolvidos ao seu lugar. Mudar a organização aprovada exige nova conferência. Conferir plano e Entregar plano permanecem visíveis mesmo com um frasco selecionado. A entrega fica habilitada após aprovação, também na própria janela de conferência. As ações da conferência ficam sempre visíveis; só os detalhes do resultado rolam. Uma única entrega conclui o plano e mostra os quatro destinos no resumo.
 
-Os rótulos escalam junto com a imagem do frasco, com texto e coordenadas nos dados. As bandejas de três posições mantêm sua proporção, e os frascos usam tamanho intermediário com áreas de seleção separadas. O caderno tem páginas claras e abas; os objetos ficam apoiados mais para dentro da mesa. A gaveta aberta avança um pouco para baixo.
+Os rótulos escalam junto com a imagem do frasco, com texto e coordenadas nos dados. As bandejas de três posições mantêm sua proporção, e os frascos usam tamanho intermediário com áreas de seleção separadas. O caderno tem páginas em tom de café e abas; os objetos ficam apoiados mais para dentro da mesa. A gaveta aberta avança um pouco para baixo.
 
 A interface tem um template persistente, independente das cenas. Mapa, Dica e Mochila mantêm suas posições nas duas fases. As imagens da fase 1 são preservadas.
 
@@ -65,3 +65,5 @@ São **37 testes de regras**: 9 da fase 1 e 28 da fase 3. Cobrem o fluxo complet
 A interface é compartilhada e persistente entre fases. A versão de Lia foi percorrida no Chromium em 1440×900, 844×390, 667×375, 2560×1080 e 1280×1024 com mouse e toque simulado, sem erros JavaScript ou carregamentos com falha. A fase 1 também foi percorrida novamente em 1440×900, 844×390 e 667×375. Foram conferidos os limites dos textos no papel dos frascos, cliques reais no centro das bandejas ocupadas, seleção individual e entrega visível sem rolagem. A verificação inclui a abertura da mochila pelo suporte e pelas bandejas, três frascos por bandeja e recusa do quarto, consulta ao caderno, ambas as soluções, recuperação, nova conferência e entrega única.
 
 O protótipo prioriza celular horizontal e desktop. Toque em aparelho físico, outros navegadores e teste pedagógico com crianças continuam pendentes. A arte é provisória e a revisão especializada de saúde anterior à publicação permanece prevista no planejamento. Os prompts da fase 3 estão em `assets/producao-fase3.json`.
+
+Último ajuste pontual: o leitor mostra os estados dentro da própria tela, com fonte monoespaçada e detalhes por toque. A fase 1 explicita seu papel de tutorial; na fase 3, o médico explica a proteção e comenta as escolhas. Foram conferidos o encaixe do monitor em cinco proporções de tela, os estados de erro/aprovação/resultado antigo e o percurso completo das duas fases. O tom das folhas foi reduzido para bege de café.

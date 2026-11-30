@@ -253,12 +253,16 @@
   ],
   "dialogues": {
     "intro": [
-      "Esta é a ficha da Lia. Ela tem 12 meses, e a equipe já avaliou quais proteções estão faltando. Nosso trabalho é organizar as visitas com cuidado. Os frascos são modelos de treino e ficam fechados.",
-      "Leia as quatro proteções da ficha e procure os frascos na sala ao lado. Use o caderno para decidir o que fica para hoje e o que precisa de retorno. Você pode consultar quantas vezes quiser."
+      "Bem-vindo ao atendimento! No primeiro dia você aprendeu os comandos com peças de treino. Agora vamos organizar as visitas de Lia, que tem 12 meses. A equipe já avaliou o histórico e indicou as proteções que faltam.",
+      "Uma vacina ajuda a proteger de uma doença preparando as defesas do corpo com antecedência. O nome no rótulo indica contra qual doença a proteção ajuda. Use esses nomes para comparar os frascos com a ficha de Lia.",
+      "O frasco de Sarampo também representa proteção contra caxumba e rubéola. Aqui usamos nomes mais simples para buscar os materiais. Os frascos são modelos de treino e ficam fechados: nosso trabalho é organizar um plano.",
+      "Nem toda combinação precisa ficar para outro dia. A decisão depende das proteções, da idade e da situação da pessoa. O caderno reúne essas pistas. Compare as duas páginas com a ficha de Lia; você pode consultar quantas vezes quiser.",
+      "Busque as quatro proteções da ficha e organize Hoje e Próxima visita. Aproveite hoje para o que não precisa esperar. Depois toque em Conferir plano. Se precisar corrigir, mova ou guarde um frasco e confira de novo antes de entregar."
     ],
     "complete": [
-      "Plano da Lia entregue! Você encontrou as quatro proteções e usou o caderno: Gripe e Poliomielite podem acompanhar outras proteções hoje. Para Sarampo e Febre amarela, você considerou a idade e separou as visitas por 30 dias.",
-      "Viu como a decisão depende da combinação e do contexto? Ter várias proteções no mesmo dia não significa sobrecarregar as defesas. Na vacinação de verdade, a equipe avalia cada pessoa. Bom trabalho investigando!"
+      "Plano recebido! Gripe e Poliomielite podem acompanhar outras proteções na mesma visita, em doses separadas. Você aproveitou hoje para as doses que não precisavam esperar.",
+      "Para Sarampo e Febre amarela, a pista era a idade de Lia. Neste caso de rotina abaixo de 2 anos, o caderno pede 30 dias entre elas, porque juntas a resposta das defesas pode ser menor. Você reservou uma para o retorno.",
+      "Isso não significa que várias vacinas sobrecarregam as defesas. A combinação e o contexto é que mudam a decisão. Na vida real, a equipe avalia cada pessoa e as exceções. Aqui, você praticou consultar uma orientação, comparar e revisar um plano."
     ]
   },
   "hints": {
@@ -320,7 +324,8 @@
     "inventoryEmpty": "Sua mochila está vazia. Busque os frascos na sala de materiais.",
     "backToTrays": "Voltar às bandejas",
     "recoverShort": "Guardar",
-    "approvedTitle": "Plano aprovado"
+    "approvedTitle": "Plano aprovado",
+    "mentor": "Médico"
   },
   "muralText": "Leia quais proteções a ficha pede. No caderno, encontre a dupla e compare a idade e a situação. Depois escolha os frascos e organize as visitas.",
   "book": {

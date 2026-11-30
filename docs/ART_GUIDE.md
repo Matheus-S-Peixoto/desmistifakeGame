@@ -328,3 +328,8 @@ Os textos dos frascos acompanham a mesma transformação proporcional da imagem.
 ### Caderno e bandejas — refinamento após feedback
 
 O autor pediu um caderno com aparência de documento físico e uma bancada com objetos mais afastados da borda. A janela do caderno usa papel claro, abas simples, divisão central e linhas discretas; o conteúdo permanece em HTML/JSON, com contraste de tinta e sem cartões ornamentais. A bandeja provisória é substituída por um SVG fosco de três posições, em perspectiva frontal elevada, alinhando arte e capacidade. A gaveta aberta tem pequeno avanço para baixo em relação ao encaixe fechado, com seus itens e alvos no mesmo conjunto. Todas as mudanças permanecem provisórias para avaliação do autor.
+
+
+### Leitor e papel café — ajuste pontual aprovado para teste
+
+A tela da ilustração do leitor contém sua própria interface, com letras monoespaçadas locais e poucos tons de terminal, sem painel flutuante externo. O conteúdo escala nas mesmas coordenadas da arte. Os detalhes completos continuam acessíveis por inspeção e pelas mensagens do jogo. O caderno mantém o desenho de duas páginas e abas, com papel em bege de café de menor luminosidade e tinta escura. Não foram solicitadas novas imagens nesta revisão.

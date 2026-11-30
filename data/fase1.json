@@ -31,9 +31,10 @@
   "objects": {
     "drawer": { "name": "Gaveta de materiais", "description": "Aqui ficam os materiais de treino. Abra a gaveta para encontrar o frasco e as peças." },
     "stand": { "name": "Suporte", "description": "Segura o frasco durante a montagem. Use primeiro o frasco vazio aqui; depois, encaixe uma peça nele." },
-    "reader": { "name": "Leitor", "description": "Compara a marca do frasco com a marca do pedido. Toque no frasco do suporte e depois na entrada do leitor para testar." },
+    "reader": { "name": "Leitor", "description": "Este leitor do tutorial compara a marca escolhida com a marca do pedido. Ele não avalia uma vacina real. Se você mudar a montagem, precisa testar novamente." },
     "card": { "name": "Cartão do pedido", "description": "Compare a marca deste cartão com a da peça. O leitor vai conferir as duas." }
   },
+  "readerScreen": { "x": 265, "y": 245, "width": 810, "height": 390 },
   "layout": {
     "drawer": { "x": 22, "y": 76, "width": 29, "height": 22 },
     "card": { "x": 47, "y": 28, "width": 22, "height": 18 },
@@ -42,17 +43,17 @@
   },
   "dialogues": {
     "intro": [
-      "Ah, chegou! Seja bem-vindo ao laboratório. Separei esta bancada para o seu primeiro treino. Pode olhar tudo com calma: por aqui, observar faz parte do trabalho.",
-      "Hoje vamos usar um frasco e peças de demonstração. É um modelo de treino, não uma vacina de verdade. O cartão mostra a marca que eu pedi, e o leitor ajuda a conferir.",
+      "Bem-vindo! Este primeiro dia é um tutorial: vou te mostrar como usar a mochila, montar, conferir e corrigir. Vamos praticar com calma antes de cuidar dos casos do laboratório.",
+      "O frasco e as peças com marcas são materiais fictícios para aprender os comandos do jogo. Esta montagem não representa como vacinas são fabricadas ou aplicadas. Aqui, o leitor só compara a marca do frasco com a do cartão.",
       "Vamos começar juntos? Abra a gaveta, examine o frasco e a peça com círculo e guarde os dois na mochila. Eu acompanho esta primeira montagem."
     ],
     "transition": [
-      "Olha só: o círculo do frasco corresponde ao círculo do pedido. Você não conferiu só se a peça cabia — comparou as marcas. Esse olhar atento faz diferença!",
+      "O círculo corresponde ao pedido! Você seguiu o caminho do treino: olhar o cartão, montar e conferir. Neste tutorial, o leitor compara marcas; encaixar a peça é só uma parte da tarefa.",
       "Agora o pedido vai mudar. Toque em Retirar peça para recuperar o círculo. Depois, abra a gaveta: deixei outra peça lá. Desta vez, você escolhe."
     ],
     "complete": [
-      "Recebido! Você escolheu a estrela, conferiu no leitor e me entregou o frasco certo. A bancada já pode ficar pronta para o próximo trabalho.",
-      "Guarde essa descoberta: uma peça pode caber e ainda assim não ser a que o pedido precisa. Observar, comparar e testar ajuda a descobrir. E, quando precisa ajustar, dá para retirar a peça e tentar de novo."
+      "Tutorial concluído! Você montou com a estrela, conferiu e entregou. Agora já conhece o caminho: consultar o pedido, preparar os materiais, testar e corrigir quando precisar.",
+      "O próximo trabalho usa o que você aprendeu a fazer no jogo. As montagens daqui são modelos fictícios de treino. Na fase das visitas, vamos consultar uma ficha e um caderno para pensar na organização das proteções."
     ]
   },
   "hints": {
@@ -95,10 +96,11 @@
     "phase1": "01", "phase3": "03", "phase3Title": "Hoje ou na próxima visita?", "phase3Note": "Disponível na próxima etapa", "available": "Pronta para explorar",
     "mapPhaseDescription": "Conheça a bancada, monte seu primeiro modelo e confira o pedido.", "enter": "Entrar na bancada",
     "mentor": "Mentor", "continue": "Continuar", "skip": "Pular tutorial", "startTraining": "Vamos começar",
-    "guided": "Treino acompanhado", "independent": "Agora é com você", "round": "Pedido", "roundOne": "1 de 2", "roundTwo": "2 de 2",
+    "guided": "Tutorial acompanhado", "independent": "Tutorial: sua vez", "round": "Pedido", "roundOne": "1 de 2", "roundTwo": "2 de 2",
     "cardPrompt": "Monte o frasco com a marca", "cardAria": "Examinar cartão do pedido",
     "drawerOpen": "Fechar gaveta", "drawerClosed": "Abrir gaveta", "standAria": "Suporte da bancada", "vialAria": "Frasco no suporte",
     "readerAria": "Entrada do leitor", "readerLabel": "Leitor de treino", "readerReady": "Selecione o frasco para conferir.",
+    "readerIdle": "PRONTO", "readerScanning": "LENDO...", "readerRetest": "TESTAR DE NOVO", "readerEmpty": "FRASCO VAZIO", "readerMatch": "CONFERE", "readerMismatch": "REVER PEÇA", "readerDetails": "Ver detalhes",
     "testing": "Conferindo…", "request": "Pedido", "yourVial": "Seu frasco", "emptyMark": "Vazio", "lastResult": "Resultado do último teste", "result": "Resultado da conferência",
     "remove": "Retirar peça", "deliver": "Entregar ao mentor", "recover": "Guardar na mochila", "use": "Usar",
     "inventoryDescription": "Escolha um objeto para examinar. Use-o depois no cenário.", "inventoryEmpty": "Sua mochila está vazia. Procure os materiais na gaveta.",

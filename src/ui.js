@@ -25,7 +25,7 @@ export function createView(root, catalogue, dispatch) {
     const frame = data.artFrames[art];
     if (!frame) return `<img class="${className}" src="${escape(data.assets[art])}" alt="" draggable="false">`;
     const [width, height, ...box] = frame;
-    return `<svg class="art ${className}" viewBox="${box.join(' ')}" preserveAspectRatio="xMidY${art.startsWith('drawer') || (current?.phase === 3 && art === 'vial') ? 'Max' : 'Mid'} meet" aria-hidden="true"><image href="${escape(data.assets[art])}" width="${width}" height="${height}"/>${overlay}</svg>`;
+    return `<svg class="art ${className}" viewBox="${box.join(' ')}" preserveAspectRatio="xMidY${art.startsWith('drawer') || (current?.phase === 3 && art === 'vial') ? 'Max' : 'Mid'} meet" aria-hidden="${art === 'reader' && overlay ? 'false' : 'true'}"><image href="${escape(data.assets[art])}" width="${width}" height="${height}"/>${overlay}</svg>`;
   };
   // Text stays editable in data and scales in the same coordinates as the vial.
   function labeledVial(item) {
@@ -58,15 +58,13 @@ export function createView(root, catalogue, dispatch) {
   function reader() {
     const result = current.result;
     const stale = result && result.revision !== current.revision;
-    return `<div class="reader-object" style="${position('reader')}">${image('reader')}
+    const status = current.pendingTest ? u.readerScanning : stale ? u.readerRetest : !result ? u.readerIdle : !result.actual ? u.readerEmpty : result.actual === result.requested ? u.readerMatch : u.readerMismatch;
+    const screen = data.readerScreen;
+    const display = `<foreignObject x="${screen.x}" y="${screen.y}" width="${screen.width}" height="${screen.height}"><div xmlns="http://www.w3.org/1999/xhtml" class="reader-display">${button(`<span class="reader-heading">${escape(u.readerLabel)}</span>${result && !current.pendingTest ? `<span class="comparison"><span><small>${escape(u.request)}</small>${mark(result.requested)}</span><span><small>${escape(u.yourVial)}</small>${mark(result.actual)}</span></span>` : ''}<strong class="reader-status">${escape(status)}</strong><small class="reader-details-label">${escape(u.readerDetails)}</small>`, 'inspect', `data-id="reader" class="reader-panel${isApproved(current) ? ' approved' : ''}" aria-label="${escape(`${u.readerDetails}: ${result?.message || u.readerReady}`)}"`)}</div></foreignObject>`;
+    return `<div class="reader-object" style="${position('reader')}">${image('reader', '', display)}
       ${current.pendingTest ? `<span class="testing-vial">${visual('vial')}</span>` : ''}
       ${button(u.readerAria, 'target', `data-target="reader" aria-label="${u.readerAria}" class="reader-entry${highlight('reader')}"`)}
-    </div><section class="reader-panel ${result ? 'has-result' : ''}" aria-label="${u.readerLabel}">
-      <div class="reader-heading"><span>${u.readerLabel}</span><span class="status-light ${isApproved(current) ? 'approved' : ''}"></span></div>
-      ${current.pendingTest ? `<p class="testing">${u.testing}</p>` : result ? `
-        <div class="comparison"><div><span>${u.request}</span>${mark(result.requested)}</div><div><span>${u.yourVial}</span>${mark(result.actual)}</div></div>
-        <p class="reader-message">${escape(result.message)}</p><small class="result-age">${stale ? u.lastResult : u.result}</small>` : `<p class="reader-idle">${u.readerReady}</p>`}
-    </section>`;
+    </div>`;
   }
 
   function scene() {
@@ -160,7 +158,8 @@ export function createView(root, catalogue, dispatch) {
       const object = data.items[item] || (current.phase === 3 ? inspection(current, item, data) : data.objects[item]);
       title = object.name;
       const art = data.items[item] ? visual(item, 'large') : item === 'card' && current.phase === 1 ? `${image('card', 'inspected-card')}${mark(requestedPiece(current))}` : image(object.art || item, 'inspected-object');
-      content = `<div class="inspection-art">${art}</div>${object.age ? `<p class="case-age">${escape(object.age)}</p>` : ''}<p>${escape(object.description)}</p>${object.context ? `<p class="case-context">${escape(object.context)}</p>` : ''}${data.items[item] ? button(u.recover, 'collect', `data-id="${item}" class="primary${highlight('collect')}"`) : ''}`;
+      const readerResult = current.phase === 1 && item === 'reader' && current.result;
+      content = `<div class="inspection-art">${art}</div>${object.age ? `<p class="case-age">${escape(object.age)}</p>` : ''}<p>${escape(object.description)}</p>${readerResult ? `<div class="reader-result-detail"><strong>${escape(readerResult.revision === current.revision ? u.result : u.lastResult)}</strong><p>${escape(readerResult.message)}</p></div>` : ''}${object.context ? `<p class="case-context">${escape(object.context)}</p>` : ''}${data.items[item] ? button(u.recover, 'collect', `data-id="${item}" class="primary${highlight('collect')}"`) : ''}`;
     }
     return { title, content, kind, closeLabel: u.close };
   }

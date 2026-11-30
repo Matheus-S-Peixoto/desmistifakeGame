@@ -160,26 +160,26 @@
 }
 
 /* The notebook is a paper document inside the same persistent modal. */
-.modal.book-modal { display: flex; flex-direction: column; width: min(1000px, 100%); padding: 0; overflow: hidden; color: #293b40; border: 9px solid #41585b; border-left-width: 18px; border-radius: 2px; background: #f3f0e7; box-shadow: 0 12px 30px #101e2c55; }
-.book-modal .modal-header { flex: none; padding: 20px 26px 15px; border-bottom: 1px solid #b7bdb3; }
-.book-modal .modal-header h2 { color: #293b40; font-size: 22px; }
+.modal.book-modal { display: flex; flex-direction: column; width: min(1000px, 100%); padding: 0; overflow: hidden; color: #342e28; border: 9px solid #41585b; border-left-width: 18px; border-radius: 2px; background: #cfbba0; box-shadow: 0 12px 30px #101e2c55; }
+.book-modal .modal-header { flex: none; padding: 20px 26px 15px; border-bottom: 1px solid #a08a6d; }
+.book-modal .modal-header h2 { color: #342e28; font-size: 22px; }
 .book-modal .modal-content { overflow: auto; min-height: 0; }
-.modal.book-modal button { color: #293b40; border: 1px solid #9ea9a3; border-radius: 2px; background: #f3f0e7; box-shadow: none; font-weight: 500; }
-.modal.book-modal button:hover { background: #e4e8dd; }
-.book-tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; padding: 12px 25px 0; background: #e5e6dc; border-bottom: 1px solid #aeb8ae; }
-.modal.book-modal .book-tabs button { border-bottom: 0; padding: 9px 14px; border-radius: 3px 3px 0 0; background: #d6ded4; }
-.modal.book-modal .book-tabs [aria-pressed="true"] { background: #f3f0e7; font-weight: 700; box-shadow: 0 2px #f3f0e7; }
+.modal.book-modal button { color: #342e28; border: 1px solid #9ea9a3; border-radius: 2px; background: #cfbba0; box-shadow: none; font-weight: 500; }
+.modal.book-modal button:hover { background: #c1ad90; }
+.book-tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; padding: 12px 25px 0; background: #bca78b; border-bottom: 1px solid #a08a6d; }
+.modal.book-modal .book-tabs button { border-bottom: 0; padding: 9px 14px; border-radius: 3px 3px 0 0; background: #b49f82; }
+.modal.book-modal .book-tabs [aria-pressed="true"] { background: #cfbba0; font-weight: 700; box-shadow: 0 2px #cfbba0; }
 .notebook-spread { display: grid; grid-template-columns: .85fr 1.35fr; }
-.notebook-case { padding: 27px 25px; border-right: 1px solid #b7bcb0; background: #f3f0e7; box-shadow: inset -10px 0 14px -14px #54605c; }
+.notebook-case { padding: 27px 25px; border-right: 1px solid #a08a6d; background: #cfbba0; box-shadow: inset -10px 0 14px -14px #54605c; }
 .modal.book-modal .notebook-case h3 { margin: 0 0 13px; font-size: 17px; font-weight: 600; }
-.modal.book-modal p { font-size: 17px; line-height: 1.55; color: #293b40; margin: 0 0 24px; }
-.modal.book-modal small { display: block; color: #4c5e5c; font-size: 14px; line-height: 1.5; }
-.notebook-page { border-left: 5px solid #e1e1d5; box-shadow: inset 6px 0 10px -10px #586861; padding: 27px 30px 15px; background: repeating-linear-gradient(transparent 0 31px, #819b9c13 31px 32px); }
+.modal.book-modal p { font-size: 17px; line-height: 1.55; color: #342e28; margin: 0 0 24px; }
+.modal.book-modal small { display: block; color: #514537; font-size: 14px; line-height: 1.5; }
+.notebook-page { border-left: 5px solid #b09b7d; box-shadow: inset 6px 0 10px -10px #586861; padding: 27px 30px 15px; background: repeating-linear-gradient(transparent 0 31px, #705f4120 31px 32px); }
 .notebook-page-title { font-size: 20px; font-weight: 500; margin-bottom: 24px; }
 .book-entry { margin: 0 0 24px; }
 .book-entry h4 { font-size: 17px; margin: 0 0 7px; font-weight: 700; }
 .modal.book-modal .book-entry p { margin: 0 0 7px; }
-.book-folio { display: block; text-align: right; font-size: 13px; color: #61716a; border-top: 1px solid #bbc4b6; padding-top: 10px; }
+.book-folio { display: block; text-align: right; font-size: 13px; color: #62513f; border-top: 1px solid #a08a6d; padding-top: 10px; }
 @media (max-height: 600px) and (orientation: landscape) {
   .modal.book-modal { border-width: 6px; border-left-width: 12px; }
   .book-modal .modal-header { padding: 10px 16px; }

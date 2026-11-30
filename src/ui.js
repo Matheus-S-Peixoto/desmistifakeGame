@@ -21,19 +21,25 @@ export function createView(root, catalogue, dispatch) {
   let returnFocus = null;
   const shell = createInterface(root, icon);
   // A viewBox removes production margins without altering the generated originals.
-  const image = (art, className = '') => {
+  const image = (art, className = '', overlay = '') => {
     const frame = data.artFrames[art];
     if (!frame) return `<img class="${className}" src="${escape(data.assets[art])}" alt="" draggable="false">`;
     const [width, height, ...box] = frame;
-    return `<svg class="art ${className}" viewBox="${box.join(' ')}" preserveAspectRatio="xMidY${art.startsWith('drawer') || (current?.phase === 3 && art === 'vial') ? 'Max' : 'Mid'} meet" aria-hidden="true"><image href="${escape(data.assets[art])}" width="${width}" height="${height}"/></svg>`;
+    return `<svg class="art ${className}" viewBox="${box.join(' ')}" preserveAspectRatio="xMidY${art.startsWith('drawer') || (current?.phase === 3 && art === 'vial') ? 'Max' : 'Mid'} meet" aria-hidden="true"><image href="${escape(data.assets[art])}" width="${width}" height="${height}"/>${overlay}</svg>`;
   };
+  // Text stays editable in data and scales in the same coordinates as the vial.
+  function labeledVial(item) {
+    const label = data.vialLabel, lines = item.labelLines;
+    const firstY = label.y - (lines.length - 1) * label.lineHeight / 2;
+    return image(item.art, 'labeled-vial', `<g class="vial-inscription" text-anchor="middle" fill="#24364b"><rect x="${label.band[0]}" y="${label.band[1]}" width="${label.band[2]}" height="${label.band[3]}" fill="${escape(item.color)}"/><text x="${label.x}" font-size="${label.fontSize}" font-weight="700">${lines.map((line, index) => `<tspan x="${label.x}" y="${firstY + index * label.lineHeight}">${escape(line)}</tspan>`).join('')}</text><text x="${label.x}" y="${label.trainingY}" font-size="${label.trainingSize}">${escape(u.trainingLabel)}</text></g>`);
+  }
   const mark = id => id ? `<span class="symbol" aria-label="${escape(data.items[id].name)}">${data.symbols[id]}</span>` : `<span class="empty-mark">${u.emptyMark}</span>`;
   const highlight = id => guidedTarget(current) === id ? ' guided' : '';
   const button = (label, action, options = '') => `<button type="button" data-action="${action}" ${options}>${label}</button>`;
-  const visual = (id, className = '') => `<span class="item-visual ${className}">${image(data.items[id].art)}${id === 'vial' && mountedPiece(current) ? `<span class="insert">${image('piece')}${mark(mountedPiece(current))}</span>` : data.items[id].symbol ? mark(id) : data.items[id].abbreviation ? `<span class="vial-label" style="--vial-color:${escape(data.items[id].color)}">${escape(data.items[id].abbreviation)}<small>${u.trainingLabel}</small></span>` : ''}</span>`;
+  const visual = (id, className = '') => `<span class="item-visual ${className}">${data.items[id].labelLines ? labeledVial(data.items[id]) : image(data.items[id].art)}${id === 'vial' && mountedPiece(current) ? `<span class="insert">${image('piece')}${mark(mountedPiece(current))}</span>` : data.items[id].symbol ? mark(id) : ''}</span>`;
   const position = id => {
     const p = data.layout[id];
-    return `left:${p.x}%;top:${p.y}%;width:${p.width}%;height:${p.height}%`;
+    return `left:${p.x}%;top:${p.y}%;width:${p.width}%;${p.aspectRatio ? `height:auto;aspect-ratio:${p.aspectRatio}` : `height:${p.height}%`}`;
   };
 
   function map() {
@@ -85,18 +91,18 @@ export function createView(root, catalogue, dispatch) {
     const visits = current.phase === 3;
     const canRecover = visits ? inTray(current.locations[current.selected]) : current.round === 2 && current.selected === 'vial' && current.locations.vial === 'stand' && !mountedPiece(current);
     const actions = {};
-    if (canRecover) actions.collect = { label: u.recover, id: current.selected };
+    if (canRecover && !visits) actions.collect = { label: u.recover, id: current.selected };
     if (visits) {
-      if (current.room === 'atendimento' && !canRecover) {
+      if (current.room === 'atendimento') {
         actions.check = { label: u.check };
-        if (isApproved(current)) actions.deliver = { label: u.deliver };
+        actions.deliver = { label: u.deliver, disabled: !isApproved(current), title: isApproved(current) ? u.deliver : data.messages.needApproval };
       }
     } else {
       if (mountedPiece(current) && current.locations.vial === 'stand') actions.remove = { label: u.remove, guided: guidedTarget(current) === 'remove', attention: current.attention === 'remove' };
       if (isApproved(current) && current.round === 2) actions.deliver = { label: u.deliver };
     }
     const feedback = visits && current.result && current.message === current.result.message ?
-      (current.result.ok ? u.result : current.result.explanation ? u.checkError : current.message) : current.message;
+      (current.result.ok ? data.messages.planReady : current.result.explanation ? u.checkError : current.message) : current.message;
     return {
       labels: u, title: visits ? u.sceneTitle : data.title,
       context: visits ? data.rooms[current.room] : current.round === 1 ? u.guided : u.independent,
@@ -106,7 +112,7 @@ export function createView(root, catalogue, dispatch) {
       lastCheck: visits && current.result ? (current.result.revision === current.revision ? u.viewResult : u.lastResult) : null,
       message: feedback || (current.round === 1 || visits ? data.hints[hintKey(current, data)] : u.modelNote),
       selectionMessage: visits && current.selected && [data.messages.selectedItem, data.messages.selectedTray].includes(current.message),
-      selection: current.selected ? { name: data.items[current.selected].name, art: visual(current.selected) } : null,
+      selection: current.selected ? { id: current.selected, recover: visits && canRecover, name: data.items[current.selected].name, art: visual(current.selected) } : null,
     };
   }
 
@@ -146,8 +152,8 @@ export function createView(root, catalogue, dispatch) {
     else if (kind === 'hint') { title = u.hintTitle; content = `<div class="hint-icon">${icon('hint')}</div><p class="hint-text">${escape(data.hints[hintKey(current, data)])}</p>`; }
     else if (kind === 'check') {
       const result = current.result;
-      title = result.revision === current.revision ? u.checkTitle : u.lastResult;
-      content = `<p class="case-age">${escape(activeTask(current, data).age)}</p><ul class="check-placements">${Object.entries(result.placements).map(([id, place]) => `<li><strong>${escape(data.items[id].name)}</strong><span>${escape(data.destinations[place] || (place === 'inventory' ? u.backpack : data.rooms.materiais))}</span></li>`).join('')}</ul><p>${escape(result.message)}</p>${result.explanation ? `<div class="case-explanation"><p>${escape(result.explanation)}</p><p>${escape(activeTask(current, data).context)}</p></div>` : ''}`;
+      title = result.revision === current.revision ? (result.ok ? u.approvedTitle : u.checkTitle) : u.lastResult;
+      content = `<div class="check-details" tabindex="0"><p class="case-age">${escape(activeTask(current, data).age)}</p><ul class="check-placements">${Object.entries(result.placements).map(([id, place]) => `<li><strong>${escape(data.items[id].name)}</strong><span>${escape(data.destinations[place] || (place === 'inventory' ? u.backpack : data.rooms.materiais))}</span></li>`).join('')}</ul><p>${escape(result.message)}</p>${result.explanation ? `<div class="case-explanation"><p>${escape(result.explanation)}</p><p>${escape(activeTask(current, data).context)}</p></div>` : ''}</div><div class="modal-actions check-actions">${button(u.backToTrays, 'close', 'class="secondary"')}${result.ok && result.revision === current.revision ? button(u.deliver, 'deliver', 'class="primary"') : ''}</div>`;
     }
     else if (kind === 'map') { title = u.returnMapTitle; content = `<p>${u.returnMapDescription}</p><div class="modal-actions">${button(u.keepPlaying, 'close', 'class="secondary"')}${button(u.returnMap, 'map', 'class="primary"')}</div>`; }
     else {
@@ -156,7 +162,7 @@ export function createView(root, catalogue, dispatch) {
       const art = data.items[item] ? visual(item, 'large') : item === 'card' && current.phase === 1 ? `${image('card', 'inspected-card')}${mark(requestedPiece(current))}` : image(object.art || item, 'inspected-object');
       content = `<div class="inspection-art">${art}</div>${object.age ? `<p class="case-age">${escape(object.age)}</p>` : ''}<p>${escape(object.description)}</p>${object.context ? `<p class="case-context">${escape(object.context)}</p>` : ''}${data.items[item] ? button(u.recover, 'collect', `data-id="${item}" class="primary${highlight('collect')}"`) : ''}`;
     }
-    return { title, content, closeLabel: u.close };
+    return { title, content, kind, closeLabel: u.close };
   }
 
   function end() {

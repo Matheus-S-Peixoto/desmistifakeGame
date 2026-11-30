@@ -31,7 +31,9 @@ Ajude **Lia, de 12 meses**, a organizar quatro proteções já indicadas pela eq
 
 Toque numa bandeja para abrir a mochila com aquele destino; selecione o frasco e toque em **Usar** para colocá-lo diretamente. Fechar cancela sem mover nada. O mesmo fluxo funciona no suporte da fase 1. O botão Mochila mantém o uso manual anterior.
 
-Cada bandeja aceita quatro frascos para permitir experimentar. Frascos errados podem ser recuperados e devolvidos ao seu lugar. Mudar a organização aprovada exige nova conferência. Uma única entrega conclui o plano e mostra os quatro destinos no resumo.
+Cada bandeja aceita quatro frascos para permitir experimentar. Superfície e rótulo da bandeja são clicáveis; tocar num frasco colocado seleciona esse objeto para mover ou guardar. Frascos errados podem ser recuperados e devolvidos ao seu lugar. Mudar a organização aprovada exige nova conferência. Conferir plano e Entregar plano permanecem visíveis mesmo com um frasco selecionado. A entrega fica habilitada após aprovação, também na própria janela de conferência. As ações da conferência ficam sempre visíveis; só os detalhes do resultado rolam. Uma única entrega conclui o plano e mostra os quatro destinos no resumo.
+
+Os rótulos escalam junto com a imagem do frasco, com texto e coordenadas nos dados. As bandejas mantêm sua proporção, e os frascos usam tamanho intermediário com áreas de seleção separadas.
 
 A interface tem um template persistente, independente das cenas. Mapa, Dica e Mochila mantêm suas posições nas duas fases. As imagens da fase 1 são preservadas.
 
@@ -58,8 +60,8 @@ Com Node.js moderno:
 npm test
 ```
 
-São **35 testes de regras**: 9 da fase 1 e 26 da fase 3. Cobrem o fluxo completo, uso direto pela mochila vinculada ao destino, cancelamento, erro e correção, aprovação invalidada, recuperação e devolução, coleta/entrega repetidas, callbacks antigos, capacidade, reinício e serialização. A fase 3 verifica todas as 16 distribuições de quatro frascos entre duas bandejas e aceita somente as duas soluções do caso. Inclui sequências de 3.000 e 4.000 ações para conferir os invariantes. Não há dependências de teste no projeto.
+São **37 testes de regras**: 9 da fase 1 e 28 da fase 3. Cobrem o fluxo completo, uso direto pela mochila vinculada ao destino, cancelamento, erro e correção, aprovação invalidada, recuperação e devolução, coleta/entrega repetidas, callbacks antigos, capacidade, reinício e serialização. A fase 3 verifica todas as 16 distribuições de quatro frascos entre duas bandejas e aceita somente as duas soluções do caso. Inclui sequências de 3.000 e 4.000 ações para conferir os invariantes. Não há dependências de teste no projeto.
 
-A interface é compartilhada e persistente entre fases. A versão de Lia foi percorrida no Chromium em 1440×900, 844×390 e 667×375 com mouse e toque simulado, sem erros JavaScript ou carregamentos com falha. A verificação inclui a abertura da mochila pelo suporte e pelas bandejas, quatro frascos simultâneos, consulta ao caderno, ambas as soluções, recuperação, nova conferência e entrega única.
+A interface é compartilhada e persistente entre fases. A versão de Lia foi percorrida no Chromium em 1440×900, 844×390, 667×375, 2560×1080 e 1280×1024 com mouse e toque simulado, sem erros JavaScript ou carregamentos com falha. A fase 1 também foi percorrida novamente em 1440×900, 844×390 e 667×375. Foram conferidos os limites dos textos no papel dos frascos, cliques reais no centro das bandejas ocupadas, seleção individual e entrega visível sem rolagem. A verificação inclui a abertura da mochila pelo suporte e pelas bandejas, quatro frascos simultâneos, consulta ao caderno, ambas as soluções, recuperação, nova conferência e entrega única.
 
 O protótipo prioriza celular horizontal e desktop. Toque em aparelho físico, outros navegadores e teste pedagógico com crianças continuam pendentes. A arte é provisória e a revisão especializada de saúde anterior à publicação permanece prevista no planejamento. Os prompts da fase 3 estão em `assets/producao-fase3.json`.

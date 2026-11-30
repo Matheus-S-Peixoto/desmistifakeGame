@@ -88,6 +88,7 @@ export function actPhase3(state, action, data) {
       return state;
     }
     state.summary = task.items.map(id => ({ item: id, destination: state.locations[id] }));
+    state.modal = null;
     state.deliveries.push({ task: task.id, plan: structuredClone(state.summary) });
     task.items.forEach(id => { state.locations[id] = 'delivered'; });
     changed(state, data);

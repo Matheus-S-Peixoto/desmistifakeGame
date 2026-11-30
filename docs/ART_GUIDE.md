@@ -318,3 +318,8 @@ Se houver conflito entre documentos ou uma nova decisão mudar um ponto anterior
 ### Template compartilhado — revisão após teste da fase 3
 
 Por solicitação do autor, HUD, ferramentas, mochila, janelas e diálogos usam um template independente das cenas, montado uma única vez. O acabamento discreto inspirado em jogos de 2017 passa a ser comum às duas fases: molduras firmes, pequenos cantos e relevo leve, feito em CSS. Mapa, Dica e Mochila mantêm seus lugares; o Caderno da fase 3 acrescenta uma ferramenta à esquerda. A interface permanece sobre a tela do jogo, conforme a aprovação anterior do cenário em tela inteira. Não gerar imagens para controles ou rótulos. Os fundos e os objetos aprovados da fase 1 permanecem preservados.
+
+
+### Proporção dos rótulos e alvos — correção após teste
+
+Os textos dos frascos acompanham a mesma transformação proporcional da imagem. São elementos SVG de interface, com conteúdo e coordenadas nos dados; não são gravados no PNG. Evitar tamanhos mínimos de fonte em pixels que ultrapassem o papel de um frasco pequeno. A inspeção e a mochila apresentam o nome completo em tamanho de leitura independente da miniatura. Bandejas preservam a proporção da arte, mantêm sua superfície central livre e usam um botão próprio para o rótulo; frascos têm áreas de seleção separadas. A conferência mantém suas ações visíveis enquanto o conteúdo pode rolar.

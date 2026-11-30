@@ -65,57 +65,70 @@
   "items": {
     "flu": {
       "name": "Gripe",
-      "abbreviation": "Gripe",
       "color": "#617d94",
       "source": "slot1",
       "art": "vial",
       "clinicalProduct": "influenza trivalente inativada",
-      "description": "Ajuda a proteger contra a gripe. Compare a doença do rótulo com a ficha do atendimento."
+      "description": "Ajuda a proteger contra a gripe. Compare a doença do rótulo com a ficha do atendimento.",
+      "labelLines": [
+        "Gripe"
+      ]
     },
     "hb": {
       "name": "Hepatite B",
-      "abbreviation": "Hepatite B",
       "color": "#6b8580",
       "source": "slot2",
       "art": "vial",
       "clinicalProduct": "hepatite B recombinante",
-      "description": "Ajuda a proteger contra a hepatite B. Só leve este frasco para a bandeja se a ficha pedir essa proteção."
+      "description": "Ajuda a proteger contra a hepatite B. Só leve este frasco para a bandeja se a ficha pedir essa proteção.",
+      "labelLines": [
+        "Hepatite B"
+      ]
     },
     "polio": {
       "name": "Poliomielite",
-      "abbreviation": "Pólio",
       "color": "#678698",
       "source": "slot3",
       "art": "vial",
       "clinicalProduct": "poliomielite inativada",
-      "description": "Ajuda a proteger contra a poliomielite, também chamada pólio. Este é outro frasco da coleção de treino."
+      "description": "Ajuda a proteger contra a poliomielite, também chamada pólio. Este é outro frasco da coleção de treino.",
+      "labelLines": [
+        "Pólio"
+      ]
     },
     "varicella": {
       "name": "Catapora",
-      "abbreviation": "Catapora",
       "color": "#997b45",
       "source": "slot4",
       "art": "vial",
       "clinicalProduct": "varicela monovalente",
-      "description": "Ajuda a proteger contra a catapora. Esse nome também aparece no caderno de consultas."
+      "description": "Ajuda a proteger contra a catapora. Esse nome também aparece no caderno de consultas.",
+      "labelLines": [
+        "Catapora"
+      ]
     },
     "measles": {
       "name": "Sarampo",
-      "abbreviation": "Sarampo",
       "color": "#857291",
       "source": "slot5",
       "art": "vial",
       "clinicalProduct": "sarampo, caxumba e rubéola (tríplice viral)",
-      "description": "Ajuda a proteger contra o sarampo e também contra a caxumba e a rubéola. No treino, o rótulo usa Sarampo para ficar mais fácil de encontrar."
+      "description": "Ajuda a proteger contra o sarampo e também contra a caxumba e a rubéola. No treino, o rótulo usa Sarampo para ficar mais fácil de encontrar.",
+      "labelLines": [
+        "Sarampo"
+      ]
     },
     "fa": {
       "name": "Febre amarela",
-      "abbreviation": "Febre amarela",
       "color": "#9a8356",
       "source": "slot6",
       "art": "vial",
       "clinicalProduct": "febre amarela atenuada",
-      "description": "Ajuda a proteger contra a febre amarela. Compare a ficha e a orientação do caderno antes de escolher a visita."
+      "description": "Ajuda a proteger contra a febre amarela. Compare a ficha e a orientação do caderno antes de escolher a visita.",
+      "labelLines": [
+        "Febre",
+        "amarela"
+      ]
     }
   },
   "objects": {
@@ -161,13 +174,13 @@
       "x": 51,
       "y": 69,
       "width": 27,
-      "height": 19
+      "aspectRatio": "2076 / 510"
     },
     "next": {
       "x": 80,
       "y": 69,
       "width": 27,
-      "height": 19
+      "aspectRatio": "2076 / 510"
     },
     "slot1": {
       "x": 43,
@@ -259,7 +272,7 @@
   "hints": {
     "source": "Leia as quatro proteções da ficha de Lia e encontre seus frascos na sala de materiais. A mochila tem quatro espaços.",
     "place": "Consulte as duas páginas do caderno e compare com os 12 meses de Lia. Toque numa bandeja para abrir a mochila e escolher o que colocar.",
-    "check": "Compare a organização com as regras do caderno e confira o atendimento.",
+    "check": "Os quatro frascos estão na bancada. Toque em Conferir plano e, quando estiver aprovado, em Entregar plano.",
     "correct": "Revise a idade, a situação e as combinações no caderno. Você pode mover ou recuperar qualquer frasco para corrigir.",
     "deliver": "Organização conferida. Entregue o plano de Lia."
   },
@@ -271,8 +284,8 @@
     "missing": "Falta colocar {name} na bancada.",
     "inInventory": "Ele está na sua mochila.",
     "inMaterials": "Ele está na sala de materiais.",
-    "selectedTray": "Frasco selecionado. Toque na outra bandeja para mover ou escolha Guardar na mochila.",
-    "placed": "Frasco colocado. Consulte o caderno e organize as quatro proteções antes de conferir.",
+    "selectedTray": "Frasco selecionado. Toque na outra bandeja para mover ou em Guardar para recuperar. Conferir plano continua disponível.",
+    "placed": "Frasco colocado. Organize as quatro proteções e toque em Conferir plano.",
     "returned": "Frasco devolvido ao seu lugar na prateleira.",
     "sameTray": "O frasco continua nesta bandeja.",
     "chooseVial": "Use um frasco da mochila nesta bandeja.",
@@ -281,20 +294,18 @@
     "wrongChoice": "O frasco {name} não faz parte desta ficha. Ela pede {requested}. Compare os nomes e recupere o frasco para devolver à prateleira.",
     "separatePair": "Essa dupla precisa de intervalo no contexto de Lia. Procure a orientação no caderno e revise as visitas.",
     "unnecessaryReturn": "Revise {names} no caderno: essa proteção não precisa esperar o retorno neste exercício. Aproveite a visita de hoje.",
-    "trayFull": "Esta bandeja já tem quatro frascos. Mova ou recupere um deles antes de colocar outro."
+    "trayFull": "Esta bandeja já tem quatro frascos. Mova ou recupere um deles antes de colocar outro.",
+    "planReady": "Plano aprovado! Toque em Entregar plano para concluir."
   },
   "ui": {
     "sceneTitle": "Organizar visitas",
     "standAria": "Cenário do atendimento",
-    "round": "Atendimento",
-    "guided": "Sala de atendimento",
-    "independent": "Sala de materiais",
     "phase3Note": "Pronta para explorar",
     "phase3Description": "Ajude Lia: escolha quatro proteções e planeje as visitas consultando o caderno.",
-    "phase3Enter": "Organizar atendimentos",
+    "phase3Enter": "Organizar visitas",
     "phase1Next": "Próxima fase",
-    "check": "Conferir atendimento",
-    "deliver": "Entregar atendimento",
+    "check": "Conferir plano",
+    "deliver": "Entregar plano",
     "checkTitle": "Conferência do atendimento",
     "viewResult": "Ver última conferência",
     "checkError": "Consulte o caderno e revise a organização.",
@@ -306,18 +317,18 @@
     "returnInterval": "Retorno após 30 dias",
     "emptySource": "Lugar do frasco",
     "trainingLabel": "Treino",
-    "selectionNote": "Toque em uma bandeja para colocar. Toque fora para cancelar.",
     "endTitle": "Plano de Lia organizado!",
     "endDescription": "Você comparou quatro proteções, consultou o contexto e organizou as visitas.",
     "summaryTitle": "Plano de Lia",
     "prototype": "Protótipo · Duas fases",
     "modelNote": "Organização simbólica com frascos de treino",
     "lastResult": "Resultado da última conferência",
-    "result": "Organização conferida",
-    "trayCapacity": "Até quatro frascos por bandeja",
     "book": "Caderno",
     "protectionsPlaced": "proteções na bancada",
-    "inventoryEmpty": "Sua mochila está vazia. Busque os frascos na sala de materiais."
+    "inventoryEmpty": "Sua mochila está vazia. Busque os frascos na sala de materiais.",
+    "backToTrays": "Voltar às bandejas",
+    "recoverShort": "Guardar",
+    "approvedTitle": "Plano aprovado"
   },
   "muralText": "Leia quais proteções a ficha pede. No caderno, encontre a dupla e compare a idade e a situação. Depois escolha os frascos e organize as visitas.",
   "book": {
@@ -368,5 +379,19 @@
       }
     ]
   },
-  "trayCapacity": 4
+  "trayCapacity": 4,
+  "vialLabel": {
+    "x": 655,
+    "y": 750,
+    "lineHeight": 100,
+    "fontSize": 96,
+    "trainingY": 865,
+    "trainingSize": 40,
+    "band": [
+      350,
+      600,
+      610,
+      15
+    ]
+  }
 }

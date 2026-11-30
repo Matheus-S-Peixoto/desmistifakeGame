@@ -12,24 +12,16 @@
 .document-board .document-label strong { font-size: .85em; text-transform: uppercase; letter-spacing: .05em; }
 .source-target, .tray-target { position: absolute; inset: 0; width: 100%; height: 100%; }
 .source-target > .item-visual, .tray-vial > .item-visual { position: absolute; inset: 0; }
-.source-label, .tray-title { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); text-align: center; padding: 5px 10px; border: 1px solid #93aaaf; background: #22384cf5; color: #f2f4ed; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.15; border-radius: 3px; width: max-content; max-width: 160%; pointer-events: none; }
-.source-label { min-width: 100%; }
+.source-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); text-align: center; padding: 5px 10px; border: 1px solid #93aaaf; background: #22384cf5; color: #f2f4ed; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.15; border-radius: 3px; width: max-content; min-width: 100%; max-width: 160%; pointer-events: none; }
 .source-empty { display: inline-block; border: 1px dashed #526c79; color: #344d60; font-size: 14px; background: #d6dfd9c9; padding: 15px 6px; }
-.vial-label { position: absolute; top: 66%; left: 50%; transform: translate(-50%, -50%); background: #f0eee2; color: #24364b; min-width: 60%; border-top: 4px solid var(--vial-color); padding: 2px 3px; text-align: center; line-height: 1; font-size: clamp(12px, 1.1vw, 18px); font-weight: 700; }
-.vial-label small { display: block; margin-top: 2px; font-size: .65em; font-weight: 400; }
-/* Keep the clickable label above vials, including while the tray is hovered. */
-[data-phase="3"] .scene .tray-target:hover { filter: none; }
 .tray-target > .art { width: 100%; height: 100%; }
-.tray-title { z-index: 2; pointer-events: auto; top: auto; bottom: 115%; min-width: 70%; max-width: 100%; }
-.tray-title small { display: block; font-size: 14px; margin-top: 3px; }
-.tray-vial { position: absolute; bottom: 44%; width: 25%; min-width: 0; height: 94%; z-index: 1; }
-.tray-vial.slot-0 { left: 0; }
-.tray-vial.slot-1 { left: 25%; }
-.tray-vial.slot-2 { left: 50%; }
-.tray-vial.slot-3 { left: 75%; }
-.tray-vial .vial-label { top: 77%; }
-.tray-vial.selected { outline: 2px solid var(--amber); outline-offset: 3px; }
-.needs-correction .tray-vial { outline: 2px solid #bd745d; outline-offset: 3px; }
+/* Separate controls avoid nested hit areas and leave the tray's center free. */
+[data-phase="3"] .scene .tray-title { position: absolute; z-index: 2; left: 50%; bottom: 205%; transform: translateX(-50%); min-width: 70%; width: max-content; max-width: 100%; padding: 5px 10px; border: 1px solid #93aaaf; border-radius: 3px; background: #22384cf5; color: #f2f4ed; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.15; }
+.tray-title small { display: block; font-size: .85em; margin-top: 3px; }
+.tray-vial { position: absolute; bottom: 55%; width: calc(100% / var(--slots)); left: calc(100% * var(--slot) / var(--slots)); aspect-ratio: 786 / 929; z-index: 1; }
+.tray-vial > .item-visual { inset: 0 7%; width: 86%; }
+.tray-vial.selected { outline: 2px solid var(--amber); outline-offset: 2px; }
+.tray-vial.needs-correction { outline: 2px solid #bd745d; outline-offset: 2px; }
 .case-age { color: var(--amber) !important; font-size: 1rem !important; border-left: 3px solid var(--amber); padding-left: 12px; }
 .case-context { font-size: 1rem !important; color: var(--muted) !important; }
 .case-explanation { border-top: 1px solid var(--line); }
@@ -43,8 +35,6 @@
 @media (max-height: 600px) and (orientation: landscape) {
   .source-label, .tray-title { font-size: 14px; padding: 4px 6px; }
   .document-label { font-size: 14px; gap: 2px; }
-  .vial-label { font-size: 12px; border-top-width: 3px; }
-  .vial-label small { display: none; }
   .room-door { padding: 4px !important; }
   .room-door > span { font-size: 14px; padding: 5px; }
   .plan-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin-top: 10px; padding: 10px 14px; }
@@ -54,7 +44,6 @@
   [data-phase="3"] .end-copy { flex: 1; max-width: 700px; }
   [data-phase="3"] .end-screen { padding: 18px 24px; gap: 20px; }
   [data-phase="3"] .completion-seal { display: none; }
-  [data-phase="3"] .completion-seal svg { width: 23px; }
   [data-phase="3"] .end-copy h1 { font-size: 26px; margin: 12px 0; }
   [data-phase="3"] .end-copy > p { margin: 8px 0; }
   [data-phase="3"] .end-actions { margin-top: 14px; gap: 8px; }

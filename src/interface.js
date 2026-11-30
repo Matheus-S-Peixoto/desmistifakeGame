@@ -15,7 +15,7 @@ export function createInterface(root, icon) {
         <button type="button" data-action="collect" class="secondary" hidden></button>
         <button type="button" data-action="deliver" class="primary deliver" hidden><span data-ui="deliver-label"></span></button>
       </div>
-      <div class="hud-feedback" data-scene-controls><p class="scene-message" role="status" aria-live="polite"></p><div class="selection" hidden><span class="selection-art"></span><span><small data-ui="selected-label"></small><strong data-ui="selected-name"></strong></span><button type="button" data-action="cancel"></button></div></div>
+      <div class="hud-feedback" data-scene-controls><p class="scene-message" role="status" aria-live="polite"></p><div class="selection" hidden><span class="selection-art"></span><span><small data-ui="selected-label"></small><strong data-ui="selected-name"></strong></span><button type="button" data-action="collect" class="recover-selection" hidden></button><button type="button" data-action="cancel"></button></div></div>
     </div><p class="portrait-note"></p></div>
     <div class="interface-overlays">
       <div class="modal-shade" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
@@ -51,6 +51,8 @@ export function createInterface(root, icon) {
       if (config) {
         text(name === 'deliver' ? ui('deliver-label') : el, config.label);
         el.dataset.id = config.id ?? '';
+        el.disabled = Boolean(config.disabled);
+        el.title = config.title ?? '';
         el.classList.toggle('guided', Boolean(config.guided));
         el.classList.toggle('attention', Boolean(config.attention));
       }
@@ -59,6 +61,10 @@ export function createInterface(root, icon) {
     message.classList.toggle('selection-message', Boolean(model.selectionMessage));
     const selection = one('.selection'); selection.hidden = !model.selection;
     if (model.selection) { html(one('.selection-art'), model.selection.art); text(ui('selected-name'), model.selection.name); }
+    const recover = one('.recover-selection');
+    recover.hidden = !model.selection?.recover;
+    recover.dataset.id = model.selection?.recover ? model.selection.id : '';
+    text(recover, u.recoverShort); recover.title = u.recover;
     text(ui('selected-label'), u.selected); text(one('.selection [data-action="cancel"]'), u.cancel);
     text(one('.portrait-note'), u.portraitNote);
   }
@@ -68,6 +74,7 @@ export function createInterface(root, icon) {
     if (!model) { html(one('.modal-content'), ''); return; }
     text(one('#modal-title'), model.title); text(one('.close-button'), model.closeLabel);
     one('.modal').classList.toggle('inventory-modal', Boolean(model.inventory));
+    one('.modal').classList.toggle('check-modal', model.kind === 'check');
     const panel = one('.inventory-panel'); panel.hidden = !model.inventory;
     one('.modal-content').hidden = Boolean(model.inventory);
     html(one('.modal-content'), model.inventory ? '' : model.content);

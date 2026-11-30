@@ -128,3 +128,19 @@ test('bandeja cheia recusa o quinto frasco sem perder o item escolhido',()=>{
  assert.equal(p.state.locations.hb,'inventory'); assert.equal(p.state.message,data.messages.trayFull);
  assert.equal(Object.values(p.state.locations).filter(place=>place==='today').length,4);
 });
+
+test('conferência aprovada permite entregar diretamente pela janela uma única vez',()=>{
+ const p=play(); p.arrange(); p.act('select',{id:'flu'}); p.act('check');
+ assert.equal(p.state.modal.kind,'check'); assert.equal(p.state.result.ok,true);
+ p.act('deliver'); p.act('deliver');
+ assert.equal(p.state.modal,null); assert.equal(p.state.deliveries.length,1); p.advance();
+ assert.equal(p.state.screen,'end');
+});
+
+test('resultado errado ou antigo não permite entrega pela janela',()=>{
+ const p=play(); p.arrange(); p.act('check'); p.act('close');
+ p.act('select',{id:'flu'}); p.act('target',{target:'next'});
+ p.act('open',{kind:'check'}); p.act('deliver');
+ assert.equal(p.state.deliveries.length,0); assert.equal(p.state.stage,'free'); p.act('close');
+ p.act('check'); p.act('deliver'); assert.equal(p.state.deliveries.length,0);
+});

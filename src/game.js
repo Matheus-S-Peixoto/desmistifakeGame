@@ -126,7 +126,8 @@ export function reduce(previous, action, data) {
     state.modal = null;
     state.message = data.messages.selectedItem;
     // Contextual use follows exactly the same validation as a scene click.
-    return destination ? reduce(state, { type: 'target', target: destination }, data) : state;
+    if (!destination) return state;
+    action = { type: 'target', target: destination };
   }
   if (action.type === 'collect') {
     const id = action.id;
@@ -141,8 +142,13 @@ export function reduce(previous, action, data) {
     state.message = state.phase === 3 && wasApproved ? data.messages.changed : data.messages.collected;
     return state;
   }
-  // A modal is a consultation, never a second route to scene actions behind it.
-  if (state.modal) return state;
+  // Only the check window can deliver; all other scene actions stay blocked.
+  if (state.modal && !(state.phase === 3 && state.modal.kind === 'check' && action.type === 'deliver')) return state;
+  if (action.type === 'cancel') {
+    state.selected = null;
+    state.message = data.messages.cancelled;
+    return state;
+  }
   if (action.type === 'target' && !state.selected && (
     (state.phase === 1 && action.target === 'stand') ||
     (state.phase === 3 && state.room === 'atendimento' && data.destinations[action.target])
@@ -151,18 +157,9 @@ export function reduce(previous, action, data) {
     return state;
   }
   if (state.phase === 3) {
-    if (action.type === 'cancel') {
-      state.selected = null;
-      state.message = data.messages.cancelled;
-      return state;
-    }
     return actPhase3(state, action, data);
   }
   switch (action.type) {
-    case 'cancel':
-      state.selected = null;
-      state.message = data.messages.cancelled;
-      break;
     case 'drawer':
       if (state.selected) {
         const id = state.selected;

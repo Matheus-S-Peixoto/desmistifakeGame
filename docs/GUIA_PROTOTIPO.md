@@ -2,6 +2,17 @@
 
 Versão 1.0 · 30/11/2026
 
+### Correção de proporções e conclusão — revisão após teste do autor
+
+Antes de editar, foram revisados todos os módulos JS, CSS, dados e testes existentes. A revisão identificou escala independente entre texto e frasco, áreas de clique sobrepostas, comandos ocultos durante seleção e seletores de interface antiga sem uso. O estado testado foi preservado no commit `5527f3a`.
+
+- O rótulo continua sendo texto de interface em JSON, composto em SVG sobre a imagem original e nas mesmas coordenadas. Ilustração, faixa de cor e texto escalam juntos na prateleira, na inspeção, na mochila e na bandeja. `vialLabel` e `labelLines` descrevem a geometria e as quebras de linha. Não há texto gravado no PNG.
+- As bandejas preservam a proporção da arte. Os frascos têm proporção fixa e tamanho intermediário; a distribuição usa três posições ou quatro quando necessário, sem reduzir os três frascos do plano correto à escala de quatro posições. A frente e o centro da bandeja permanecem livres para clique/toque.
+- Superfície e rótulo de bandeja são controles separados com o mesmo destino. Ambos abrem a mochila ou recebem o objeto selecionado. Cada frasco mantém sua própria seleção para mover ou recuperar.
+- Conferir plano e Entregar plano continuam visíveis durante a seleção. A entrega fica desabilitada enquanto a organização não estiver aprovada. Guardar aparece junto do frasco selecionado para recuperar sem substituir os comandos de conferência e entrega.
+- A janela de conferência aprovada oferece Entregar plano diretamente; erros e resultados antigos não permitem essa entrega. Voltar às bandejas fecha a consulta. As ações ficam num rodapé visível da janela; somente o conteúdo do resultado rola, mantendo a entrega acessível no celular horizontal. Alterações continuam exigindo nova conferência. O retorno aprovado explica explicitamente como concluir.
+- A refatoração removeu o processamento recursivo do uso contextual, reuniu cancelamento comum e retirou CSS duplicado ou sem elementos correspondentes. Regras científicas e soluções válidas foram preservadas.
+
 ### Uma criança, quatro proteções e mochila por destino · Solicitação do autor em 30/11/2026
 
 Esta é a revisão vigente. Substitui o modelo anterior de dois atendimentos, duas proteções por pedido e capacidade de dois frascos por bandeja. As revisões anteriores abaixo documentam o histórico. Origem: feedback do autor solicitando uma única criança e organização de quatro proteções a partir do caderno.

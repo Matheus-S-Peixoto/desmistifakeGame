@@ -338,3 +338,8 @@ A tela da ilustração do leitor contém sua própria interface, com letras mono
 ### Caderno compartilhado e hover discreto — revisão seguinte
 
 Por pedido do autor, retornar o caderno à janela escura comum, com conteúdo em uma coluna e páginas selecionáveis. O tratamento de papel café e duas páginas foi substituído. No hover, realçar somente o contorno do botão com outline; preservar o fundo, a ilustração e a geometria dos alvos. Não aplicar filtros de brilho ou drop-shadow ao elemento inteiro.
+
+
+### Esclarecimento do hover pelo autor
+
+Realçar apenas a borda das placas visíveis que contêm o texto dos botões. Nunca contornar a caixa transparente que cobre o objeto ou a porta. As placas filhas podem receber o realce sem mudar o botão pai. A orientação automática do tutorial não deve revelar a caixa invisível dos objetos. O caderno escuro fica mais largo, até 940px, para reduzir as quebras de linha e a rolagem.

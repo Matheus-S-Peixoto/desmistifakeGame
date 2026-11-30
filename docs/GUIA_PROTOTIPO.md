@@ -2,6 +2,12 @@
 
 Versão 1.0 · 30/11/2026
 
+### Hover apenas nas placas visíveis e caderno mais largo — esclarecimento do autor
+
+O contorno do hover se aplica somente aos painéis e placas visíveis com texto: ferramentas, ações, abas, placas de porta, nomes na prateleira e títulos das bandejas. Alvos transparentes sobre gaveta, suporte, frascos, documentos e superfície de bandeja não recebem moldura no hover. O destaque automático do tutorial também deixa de desenhar a caixa invisível dos objetos; dicas e instruções continuam disponíveis. Seleção de objetos e foco do teclado preservam seu feedback próprio. A geometria dos alvos permanece igual.
+
+O caderno continua com o estilo escuro compartilhado, ampliado para até 940px, respeitando a largura disponível. O espaçamento das entradas foi reduzido para aproveitar a janela sem cortar o conteúdo. A versão anterior está no commit `b4905fa`.
+
 ### Caderno uniforme e hover por contorno — solicitação do autor
 
 O autor pediu retornar ao caderno escuro anterior, integrado ao mesmo estilo das janelas, retirando o tratamento de papel e a disposição em duas páginas. O conteúdo educativo e a paginação permanecem disponíveis na janela comum. A versão anterior foi preservada no commit `ef812e7`.

@@ -20,7 +20,10 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); background: #2b4154; border-radius: 7px; padding: .65rem 1rem; min-height: 44px; transition: background .15s, box-shadow .15s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-button:hover:not(:disabled):not(:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
+.interface-host button:hover:not(:disabled):not(:focus-visible),
+.interface-overlays button:hover:not(:disabled):not(:focus-visible),
+.end-actions button:hover:not(:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
+.phase-card:hover .phase-copy { outline: 2px solid var(--teal); outline-offset: -2px; }
 button:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
 button.primary { background: var(--amber); color: #253449; border-color: transparent; font-weight: 700; }
 button.secondary { background: #253449ed; }
@@ -58,8 +61,7 @@ p { line-height: 1.5; }
 .scene { overflow: hidden; }
 .background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .scene button { padding: 0; background: none; border: 0; border-radius: 6px; }
-.scene .guided, .guided { outline: 2px solid var(--amber); outline-offset: 3px; box-shadow: 0 0 0 5px #e7c68a22; }
-.scene button.guided { background-color: #e7c68a12; }
+.interface-host .guided, .interface-overlays .guided { outline: 2px solid var(--amber); outline-offset: 3px; box-shadow: 0 0 0 5px #e7c68a22; }
 .attention { animation: attention .65s ease-out 2; }
 @keyframes attention { 50% { box-shadow: 0 0 0 4px #e7c68a99; } }
 .drawer-object, .stand-object, .reader-object, .request-card { position: absolute; transform: translate(-50%, -50%); }

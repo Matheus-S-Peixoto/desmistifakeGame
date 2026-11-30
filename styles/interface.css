@@ -164,3 +164,11 @@
 .book-entry h3 { color: var(--amber); font-size: 1.15rem; }
 .book-entry p { margin: 8px 0; }
 .book-context { font-size: .95rem !important; color: var(--muted) !important; }
+
+.modal.book-modal { width: min(940px, 100%); }
+.book-modal .book-entry { padding: 6px 0; }
+.book-modal .book-tabs { margin: 10px 0; }
+.book-modal .modal-content > p { margin: 12px 0; }
+@media (min-height: 601px) {
+  .modal.book-modal { padding: 24px; }
+}

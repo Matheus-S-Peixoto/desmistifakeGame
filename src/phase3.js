@@ -12,7 +12,7 @@ export function inspection(state, id, data) {
   const task = activeTask(state, data);
   const object = data.objects[id];
   if (!object || state.room !== 'atendimento') return null;
-  return { ...object, description: task[id === 'card' ? 'request' : id], context: id === 'board' ? task.context : null, age: task.age };
+  return { ...object, description: id === 'board' ? data.muralText : task[id === 'card' ? 'request' : id], age: task.age };
 }
 
 export function hintKey(state, data) {
@@ -26,16 +26,20 @@ export function hintKey(state, data) {
 /** The task's rule accepts both orders when visits must be separated. */
 export function checkTask(state, data) {
   const task = activeTask(state, data);
-  const placements = Object.fromEntries(task.items.map(id => [id, state.locations[id]]));
+  const placed = Object.keys(data.items).filter(id => inTray(state.locations[id]));
+  const placements = Object.fromEntries([...new Set([...task.items, ...placed])].map(id => [id, state.locations[id]]));
   const missing = task.items.filter(id => !inTray(state.locations[id]));
   const result = { ok: false, revision: state.revision, placements, message: '', explanation: null };
+  const wrong = placed.find(id => !task.items.includes(id));
+  if (wrong) return { ...result, message: data.messages.wrongChoice.replace('{name}', data.items[wrong].name).replace('{requested}', task.items.map(id => data.items[id].name).join(' e ')), wrongItems: placed.filter(id => !task.items.includes(id)) };
   if (missing.length === task.items.length) return { ...result, message: data.messages.empty };
   if (missing.length) {
     const id = missing[0];
     return { ...result, message: data.messages.missing.replace('{name}', data.items[id].name) + ' ' +
       (state.locations[id] === 'inventory' ? data.messages.inInventory : data.messages.inMaterials) };
   }
-  if (task.rule === 'sameVisit' && task.items.every(id => state.locations[id] === 'today')) return { ...result, ok: true, message: task.success };
+  if (task.rule === 'sameVisit') return task.items.every(id => state.locations[id] === 'today') ?
+    { ...result, ok: true, message: task.success } : { ...result, message: data.messages.sameVisitCorrection, explanation: task.board };
   if (task.rule === 'separateVisits') {
     if (task.items.every(id => state.locations[id] === 'today')) return { ...result, message: data.messages.bothToday, explanation: task.board };
     if (task.items.every(id => state.locations[id] === 'next')) return { ...result, message: data.messages.bothNext, explanation: task.board };
@@ -53,14 +57,14 @@ export function actPhase3(state, action, data) {
     state.selected = null;
     state.message = data.messages.roomChanged.replace('{room}', data.rooms[state.room]);
   } else if (action.type === 'select') {
-    if (state.room !== 'atendimento' || !task.items.includes(action.id) || !inTray(state.locations[action.id])) return state;
+    if (state.room !== 'atendimento' || !data.items[action.id] || !inTray(state.locations[action.id])) return state;
     state.selected = action.id;
     state.message = data.messages.selectedTray;
   } else if (action.type === 'target') {
     const id = state.selected;
     const origin = state.locations[id];
     if (!id) { state.message = state.room === 'materiais' ? data.messages.returnToSource : data.messages.chooseVial; return state; }
-    if (!task.items.includes(id)) return state;
+    if (!data.items[id]) return state;
     if (action.target === `source:${data.items[id].source}` && state.room === 'materiais' && origin === 'inventory') {
       move(state, id, 'source', data);
       state.message = data.messages.returned;
@@ -87,6 +91,7 @@ export function actPhase3(state, action, data) {
       return state;
     }
     state.summary = task.items.map(id => ({ item: id, destination: state.locations[id] }));
+    state.deliveries.push({ task: task.id, plan: structuredClone(state.summary) });
     task.items.forEach(id => { state.locations[id] = 'delivered'; });
     changed(state, data);
     state.selected = null;
@@ -94,7 +99,8 @@ export function actPhase3(state, action, data) {
     state.message = null;
     if (state.round < data.tasks.length) {
       state.round += 1;
-      activeTask(state, data).items.forEach(id => { state.locations[id] = 'source'; });
+      // The symbolic plan is delivered; all reusable training materials return.
+      Object.keys(state.locations).forEach(id => { state.locations[id] = 'source'; });
       state.summary = null;
       state.dialogue = { kind: 'transition', page: 0 };
     } else {

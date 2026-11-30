@@ -27,11 +27,13 @@ A bancada preenche a janela. O fundo mantém sua proporção e recorta as bordas
 
 ### Fase 3
 
-Consulte pedido, caderneta e quadro. Use a porta para buscar os dois frascos ativos na sala de materiais. Na mochila, selecione um frasco, toque em **Usar** e depois na bandeja. **Conferir atendimento** mostra os destinos e a orientação do caso; feche a janela para corrigir ou entregar.
+Leia a **Ficha** e consulte o **Caderno**, disponível na bancada ou no botão de ferramentas em qualquer sala. Há seis opções identificadas pelas doenças: Gripe, Hepatite B, Poliomielite, Catapora, Sarampo e Febre amarela. Escolha somente as duas proteções pedidas e organize as visitas. A equipe já indicou as doses nos casos fictícios.
 
-O primeiro atendimento organiza pentavalente e VIP em Hoje. A entrega atualiza todos os documentos e disponibiliza apenas febre amarela e tríplice viral. No segundo caso fictício, uma fica em Hoje e a outra em Próxima visita; ambas as ordens são aceitas. Clique num frasco colocado e depois na outra bandeja para movê-lo diretamente. **Guardar na mochila** recupera o frasco; na sala de materiais, ele pode ser devolvido ao seu lugar na prateleira. Mover ou recuperar itens invalida a aprovação e exige nova conferência.
+Na primeira ficha, Gripe e Hepatite B ficam em Hoje, em doses separadas. Na segunda, Sarampo e Febre amarela ficam em visitas separadas por 30 dias para o caso de rotina de uma criança de 12 meses; ambas as ordens são aceitas. O caderno explica o contexto. O frasco Sarampo também representa proteção contra caxumba e rubéola.
 
-A fase 3 experimenta uma arte com linhas e sombras mais definidas e uma interface inspirada em jogos de 2017, feita em CSS. Seus controles ficam no canto superior direito. A arte e o estilo da fase 1 permanecem preservados.
+Frascos errados podem ser recuperados e devolvidos ao seu lugar. Mover ou recuperar itens invalida a aprovação e exige nova conferência. A primeira entrega registra o plano e devolve todos os materiais reutilizáveis à prateleira para a próxima ficha.
+
+A interface tem um template persistente, independente das cenas, com acabamento em CSS inspirado em jogos de 2017. Mapa, Dica e Mochila mantêm suas posições em ambas as fases. As imagens da fase 1 são preservadas.
 
 ## Organização
 
@@ -39,11 +41,13 @@ A fase 3 experimenta uma arte com linhas e sombras mais definidas e uma interfac
 - `src/state.js`: transferência física de objetos e invalidação de aprovação compartilhadas.
 - `src/phase3.js`: regras puras dos atendimentos, destinos e conferências.
 - `src/scene3.js`: composição das duas salas; usa as mesmas janelas e mochila.
-- `src/ui.js`: cena, mapa, mochila, inspeção, diálogos e encerramento compartilhados.
+- `src/interface.js`: template persistente de HUD, mochila e diálogos.
+- `src/ui.js`: adapta os dados e o estado para a interface e compõe cenas, mapa e encerramento.
 - `src/main.js`: carregamento e coordenação do teste breve no leitor.
-- `styles/main.css`: interface responsiva, fontes locais e movimento reduzido.
-- `styles/phase3.css`: variação visual restrita à fase 3.
-- `data/fase1.json`: textos, objetos, posições, arte e capacidade da mochila.
+- `styles/main.css`: cenas, mapa, fontes locais e movimento reduzido.
+- `styles/interface.css`: aparência e posicionamento comuns da interface responsiva.
+- `styles/phase3.css`: objetos e salas da fase 3.
+- `data/fase1.json` e `data/fase3.json`: textos, objetos, casos, caderno, fontes, posições e referências de arte.
 - `assets/`: fundo aprovado, oito ilustrações provisórias com transparência, fontes e licenças. Os PNGs preservam a resolução de produção; `artFrames` enquadra as margens. Os prompts estão em `assets/producao.json`.
 
 ## Testes de regras
@@ -62,3 +66,5 @@ O protótipo prioriza celular horizontal e desktop. A arte ainda aguarda revisã
 
 A fase 3 também foi percorrida no Chromium em 1440×900, 844×390 e 667×375, com ambas as ordens do segundo caso, erros nas bandejas, recuperação, nova conferência após alteração e resumo de entrega. Foram conferidas a transparência e a integridade das seis camadas, e o nível 1 foi novamente percorrido nos cinco formatos citados acima. Os prompts da nova arte estão em `assets/producao-fase3.json`.
 # desmistifakeGame
+
+Revisão da interface e do modelo educativo: o fluxo completo de ambas as fases foi novamente testado em Chromium em 1440×900, 844×390 e 667×375. Foram verificadas a identidade persistente do HUD e da mochila entre fases, a posição constante das ferramentas comuns, seis opções, consultas às duas páginas do caderno em ambas as salas, escolha errada e devolução, aprovação invalidada e as duas ordens do segundo caso. São 24 testes de regras (8 da fase 1 e 16 da fase 3). O toque foi simulado; aparelho físico e revisão pedagógica com crianças continuam pendentes.

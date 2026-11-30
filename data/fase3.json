@@ -13,108 +13,369 @@
     "mentor": "assets/characters/mentor-visitas.png"
   },
   "artFrames": {
-    "vial": [1312, 1199, 262, 144, 786, 929],
-    "tray": [2172, 724, 48, 114, 2076, 510],
-    "card": [1585, 992, 55, 86, 1477, 831],
-    "notebook": [1536, 1024, 310, 101, 955, 830],
-    "board": [1774, 887, 60, 87, 1670, 726],
-    "mentor": [1268, 1241, 14, 4, 1239, 1226]
+    "vial": [
+      1312,
+      1199,
+      262,
+      144,
+      786,
+      929
+    ],
+    "tray": [
+      2172,
+      724,
+      48,
+      114,
+      2076,
+      510
+    ],
+    "card": [
+      1585,
+      992,
+      55,
+      86,
+      1477,
+      831
+    ],
+    "notebook": [
+      1536,
+      1024,
+      310,
+      101,
+      955,
+      830
+    ],
+    "board": [
+      1774,
+      887,
+      60,
+      87,
+      1670,
+      726
+    ],
+    "mentor": [
+      1268,
+      1241,
+      14,
+      4,
+      1239,
+      1226
+    ]
   },
   "items": {
-    "penta": { "name": "Pentavalente", "abbreviation": "PENTA", "color": "#617d94", "source": "slot1", "art": "vial", "description": "Frasco de treino da vacina pentavalente. Use o nome do rótulo para localizar este item no pedido." },
-    "vip": { "name": "Pólio inativada (VIP)", "abbreviation": "VIP", "color": "#6b8580", "source": "slot2", "art": "vial", "description": "Frasco de treino da vacina pólio inativada, também chamada VIP. Compare o nome com o pedido." },
-    "fa": { "name": "Febre amarela", "abbreviation": "FA", "color": "#997b45", "source": "slot1", "art": "vial", "description": "Frasco de treino da vacina contra febre amarela. Consulte o quadro para organizar este atendimento." },
-    "scr": { "name": "Tríplice viral", "abbreviation": "SCR", "color": "#857291", "source": "slot2", "art": "vial", "description": "Frasco de treino da vacina tríplice viral. Consulte o quadro para organizar este atendimento." }
+    "flu": {
+      "name": "Gripe",
+      "abbreviation": "Gripe",
+      "color": "#617d94",
+      "source": "slot1",
+      "art": "vial",
+      "clinicalProduct": "influenza trivalente inativada",
+      "description": "Ajuda a proteger contra a gripe. Compare a doença do rótulo com a ficha do atendimento."
+    },
+    "hb": {
+      "name": "Hepatite B",
+      "abbreviation": "Hepatite B",
+      "color": "#6b8580",
+      "source": "slot2",
+      "art": "vial",
+      "clinicalProduct": "hepatite B recombinante",
+      "description": "Ajuda a proteger contra a hepatite B. Só leve este frasco para a bandeja se a ficha pedir essa proteção."
+    },
+    "polio": {
+      "name": "Poliomielite",
+      "abbreviation": "Pólio",
+      "color": "#678698",
+      "source": "slot3",
+      "art": "vial",
+      "clinicalProduct": "poliomielite inativada",
+      "description": "Ajuda a proteger contra a poliomielite, também chamada pólio. Este é outro frasco da coleção de treino."
+    },
+    "varicella": {
+      "name": "Catapora",
+      "abbreviation": "Catapora",
+      "color": "#997b45",
+      "source": "slot4",
+      "art": "vial",
+      "clinicalProduct": "varicela monovalente",
+      "description": "Ajuda a proteger contra a catapora. Esse nome também aparece no caderno de consultas."
+    },
+    "measles": {
+      "name": "Sarampo",
+      "abbreviation": "Sarampo",
+      "color": "#857291",
+      "source": "slot5",
+      "art": "vial",
+      "clinicalProduct": "sarampo, caxumba e rubéola (tríplice viral)",
+      "description": "Ajuda a proteger contra o sarampo e também contra a caxumba e a rubéola. No treino, o rótulo usa Sarampo para ficar mais fácil de encontrar."
+    },
+    "fa": {
+      "name": "Febre amarela",
+      "abbreviation": "Febre amarela",
+      "color": "#9a8356",
+      "source": "slot6",
+      "art": "vial",
+      "clinicalProduct": "febre amarela atenuada",
+      "description": "Ajuda a proteger contra a febre amarela. Compare a ficha e a orientação do caderno antes de escolher a visita."
+    }
   },
   "objects": {
-    "card": { "name": "Pedido do atendimento", "art": "card" },
-    "notebook": { "name": "Caderneta do caso fictício", "art": "notebook" },
-    "board": { "name": "Orientação deste caso", "art": "board" }
+    "card": {
+      "name": "Ficha do atendimento",
+      "art": "card"
+    },
+    "notebook": {
+      "name": "Caderno de consultas",
+      "art": "notebook"
+    },
+    "board": {
+      "name": "Como organizar as proteções",
+      "art": "board"
+    }
   },
   "layout": {
-    "door": { "x": 12, "y": 45, "width": 14, "height": 42 },
-    "board": { "x": 49, "y": 23, "width": 34, "height": 27 },
-    "card": { "x": 27, "y": 57, "width": 12, "height": 13 },
-    "notebook": { "x": 36, "y": 57, "width": 8, "height": 13 },
-    "today": { "x": 48, "y": 69, "width": 23, "height": 19 },
-    "next": { "x": 75, "y": 69, "width": 23, "height": 19 },
-    "slot1": { "x": 48, "y": 49, "width": 13, "height": 26 },
-    "slot2": { "x": 68, "y": 49, "width": 13, "height": 26 }
+    "door": {
+      "x": 12,
+      "y": 45,
+      "width": 14,
+      "height": 42
+    },
+    "board": {
+      "x": 49,
+      "y": 23,
+      "width": 34,
+      "height": 27
+    },
+    "card": {
+      "x": 27,
+      "y": 57,
+      "width": 12,
+      "height": 13
+    },
+    "notebook": {
+      "x": 36,
+      "y": 57,
+      "width": 8,
+      "height": 13
+    },
+    "today": {
+      "x": 48,
+      "y": 69,
+      "width": 23,
+      "height": 19
+    },
+    "next": {
+      "x": 75,
+      "y": 69,
+      "width": 23,
+      "height": 19
+    },
+    "slot1": {
+      "x": 43,
+      "y": 26,
+      "width": 13,
+      "height": 18
+    },
+    "slot2": {
+      "x": 62,
+      "y": 26,
+      "width": 13,
+      "height": 18
+    },
+    "slot3": {
+      "x": 81,
+      "y": 26,
+      "width": 13,
+      "height": 18
+    },
+    "slot4": {
+      "x": 43,
+      "y": 52,
+      "width": 13,
+      "height": 18
+    },
+    "slot5": {
+      "x": 62,
+      "y": 52,
+      "width": 13,
+      "height": 18
+    },
+    "slot6": {
+      "x": 81,
+      "y": 52,
+      "width": 13,
+      "height": 18
+    }
   },
-  "rooms": { "atendimento": "Sala de atendimento", "materiais": "Sala de materiais" },
-  "destinations": { "today": "Hoje", "next": "Próxima visita" },
+  "rooms": {
+    "atendimento": "Sala de atendimento",
+    "materiais": "Sala de materiais"
+  },
+  "destinations": {
+    "today": "Hoje",
+    "next": "Próxima visita"
+  },
   "tasks": [
     {
-      "id": "l3_atendimento_1", "items": ["penta", "vip"], "destinations": ["today"], "rule": "sameVisit",
-      "age": "Bebê fictício de 2 meses",
-      "request": "Organize pentavalente e pólio inativada para este atendimento.",
-      "notebook": "Bebê de 2 meses. A equipe indicou as primeiras doses de pentavalente e pólio inativada. Estamos organizando dois frascos deste atendimento.",
-      "boardShort": "Mesma visita, doses separadas",
-      "board": "As duas vacinas deste pedido podem ser dadas na mesma visita, em doses separadas. Seguir as combinações recomendadas permite vacinar sem sobrecarregar as defesas.",
-      "context": "Estamos organizando dois frascos deste atendimento. Os materiais são de treino e permanecem fechados.",
-      "success": "Os dois frascos estão organizados para hoje. Pode entregar."
+      "id": "l3_atendimento_1",
+      "items": [
+        "flu",
+        "hb"
+      ],
+      "destinations": [
+        "today",
+        "next"
+      ],
+      "rule": "sameVisit",
+      "age": "Criança fictícia de 8 anos · atualização da proteção",
+      "request": "A equipe pediu proteção contra Gripe e Hepatite B. Escolha só esses dois frascos. Organize para hoje o que puder ficar na mesma visita; reserve o retorno quando a orientação pedir.",
+      "notebook": "Criança de 8 anos. A equipe já avaliou o histórico e indicou proteção contra Gripe e Hepatite B, com doses pendentes. Este é um recorte de dois frascos, não um calendário completo.",
+      "boardShort": "Compare a ficha com o caderno",
+      "board": "As proteções contra Gripe e Hepatite B podem ficar na mesma visita, em doses separadas. Isso permite aproveitar a visita sem sobrecarregar as defesas.",
+      "context": "A indicação foi feita pela equipe para este caso fictício. Os frascos são modelos de treino e ficam fechados.",
+      "success": "Você encontrou as duas proteções da ficha e usou a pista do caderno: as duas podem ficar para hoje."
     },
     {
-      "id": "l3_atendimento_2", "items": ["fa", "scr"], "destinations": ["today", "next"], "rule": "separateVisits",
+      "id": "l3_atendimento_2",
+      "items": [
+        "fa",
+        "measles"
+      ],
+      "destinations": [
+        "today",
+        "next"
+      ],
+      "rule": "separateVisits",
       "age": "Criança fictícia de 12 meses · rotina",
-      "request": "Organize febre amarela e tríplice viral entre Hoje e Próxima visita. Consulte a orientação deste caso.",
-      "notebook": "Criança de 12 meses. As duas vacinas do pedido estão pendentes e foram indicadas pela equipe. Este é um atendimento de rotina.",
-      "boardShort": "Uma vacina em cada visita",
-      "board": "Para esta criança, vamos separar as duas vacinas por 30 dias. Dadas juntas nessa idade, a resposta das defesas pode ser menor. Coloque uma em cada visita.",
-      "context": "Essa orientação depende da idade e da situação. A equipe de vacinação avalia as exceções. Neste caso fictício, não há doses recentes que interfiram no exercício nem emergência epidemiológica. As duas ordens são aceitas no treino.",
-      "success": "Uma vacina em cada visita. O retorno deste caso está planejado após 30 dias. Pode entregar."
+      "request": "A equipe pediu proteção contra Sarampo e Febre amarela. Escolha só esses dois frascos e consulte o caderno para planejar as visitas desta criança.",
+      "notebook": "Criança de 12 meses. As proteções contra Sarampo e Febre amarela estão pendentes e foram indicadas pela equipe. Atendimento de rotina, sem doses recentes que interfiram no exercício e sem emergência epidemiológica.",
+      "boardShort": "Compare a ficha com o caderno",
+      "board": "Neste caso de rotina, a criança tem menos de 2 anos. Separe Sarampo e Febre amarela por 30 dias. Juntas nessa idade, a resposta das defesas pode ser menor.",
+      "context": "A proteção rotulada Sarampo também cobre caxumba e rubéola. O intervalo depende da idade e da situação; a equipe avalia as exceções. As duas ordens são aceitas neste treino.",
+      "success": "Você encontrou as duas proteções e considerou a idade: uma fica para hoje, e a outra para o retorno após 30 dias."
     }
   ],
   "dialogues": {
     "intro": [
-      "Bom te ver por aqui! Hoje temos dois atendimentos para organizar. Vamos usar frascos de treino: a equipe cuida da vacinação de verdade. Nossa tarefa é planejar as bandejas.",
-      "O primeiro pedido é de pentavalente e pólio inativada para um bebê de 2 meses. Veja o pedido, a caderneta e o quadro. A porta leva à sala de materiais; guarde os frascos na mochila e traga para a bandeja Hoje. Pode ir e voltar quando quiser."
+      "Hoje você vai ajudar a planejar duas visitas. Os frascos mostram nomes de doenças: cada proteção prepara as defesas para um alvo. A equipe já avaliou o que cada criança precisa.",
+      "Na sala ao lado há seis opções. Leia a ficha e leve só as duas proteções pedidas. O caderno de consultas ajuda a descobrir o que pode ficar na mesma visita e quando é preciso voltar. Não precisa decorar: pode abrir o caderno em qualquer sala."
     ],
     "transition": [
-      "Primeiro atendimento organizado! Estes dois frascos ficaram para a mesma visita, em doses separadas. A orientação do caso ajudou a conferir, percebeu?",
-      "Agora temos outro caso: uma criança de 12 meses, em atendimento de rotina. O novo pedido é de febre amarela e tríplice viral. A caderneta e o quadro mudaram. Dê uma olhada antes de organizar as visitas."
+      "Você encontrou Gripe e Hepatite B e viu que as duas proteções cabem na mesma visita, em doses separadas. Mais de uma proteção no dia não significa sobrecarregar as defesas.",
+      "Registrei esse plano e devolvi os materiais de treino à prateleira. Agora a ficha pede Sarampo e Febre amarela para uma criança de 12 meses. Compare a idade com a página de retorno do caderno antes de organizar."
     ],
     "complete": [
-      "Plano entregue! Você consultou o caso, buscou os frascos e conferiu a organização. A equipe assume o atendimento e o agendamento do retorno.",
-      "Você organizou os dois atendimentos. Algumas vacinas podem ficar na mesma visita. Outras situações pedem intervalo. A orientação de cada caso ajuda a decidir."
+      "Plano entregue! Na primeira ficha, as duas proteções ficaram para hoje. Na segunda, você levou em conta a idade e separou as visitas. Percebeu que contar frascos não basta para decidir?",
+      "A pista está na combinação e no contexto da pessoa. O caderno ajuda a comparar; a equipe de vacinação avalia cada caso de verdade. Você escolheu, conferiu e ajustou o plano."
     ]
   },
   "hints": {
-    "source": "Vá à sala de materiais. Toque nos frascos do pedido e guarde-os na mochila.",
-    "place": "Volte à sala de atendimento. Escolha um frasco na mochila, toque em Usar e depois na bandeja.",
-    "check": "Toque em Conferir atendimento para revisar a organização.",
-    "correct": "O quadro explica a separação das visitas. Para mudar um frasco de lugar, toque nele e depois na outra bandeja.",
-    "deliver": "Tudo conferido. Toque em Entregar atendimento."
+    "source": "Leia na ficha quais doenças precisam de proteção. Há seis frascos na sala de materiais; escolha os dois pedidos.",
+    "place": "Compare a dupla com o caderno. Use os frascos nas bandejas Hoje e Próxima visita.",
+    "check": "Depois de escolher as visitas, toque em Conferir atendimento.",
+    "correct": "Abra o caderno e compare a dupla, a idade e a situação da ficha. Você pode mover ou devolver os frascos.",
+    "deliver": "Tudo conferido. Entregue o plano do atendimento."
   },
   "messages": {
     "changed": "Organização alterada. Confira novamente antes de entregar.",
     "needApproval": "Confira a organização atual antes de entregar.",
     "invalid": "Esse frasco não pode ser usado aqui.",
-    "empty": "Busque os dois frascos do pedido na sala de materiais.",
+    "empty": "Leia a ficha e busque as duas proteções pedidas na sala de materiais.",
     "missing": "Falta colocar {name} na bancada.",
     "inInventory": "Ele está na sua mochila.",
     "inMaterials": "Ele está na sala de materiais.",
-    "bothToday": "Neste atendimento, organize uma vacina para cada visita. Mova um dos frascos para Próxima visita.",
-    "bothNext": "Uma das vacinas pode ficar para hoje. Mova um dos frascos para Hoje.",
+    "bothToday": "O caderno pede retorno para esta dupla e esta idade. Mova um dos dois frascos para Próxima visita.",
+    "bothNext": "O retorno é necessário, mas uma das proteções pode ficar para hoje. Mova um dos dois frascos para Hoje.",
     "selectedTray": "Frasco selecionado. Toque na outra bandeja para mover ou escolha Guardar na mochila.",
     "placed": "Frasco colocado. Confira o pedido quando os dois estiverem na bancada.",
     "returned": "Frasco devolvido ao seu lugar na prateleira.",
     "sameTray": "O frasco continua nesta bandeja.",
     "chooseVial": "Use um frasco da mochila nesta bandeja.",
     "returnToSource": "Escolha o frasco na mochila, toque em Usar e depois no seu lugar na prateleira.",
-    "roomChanged": "Você está na {room}. A mochila acompanha você."
+    "roomChanged": "Você está na {room}. A mochila acompanha você.",
+    "wrongChoice": "O frasco {name} não faz parte desta ficha. Ela pede {requested}. Compare os nomes e recupere o frasco para devolver à prateleira.",
+    "sameVisitCorrection": "Consulte a primeira página do caderno: esta dupla pode ficar para hoje, em doses separadas. Aproveite esta visita para as duas proteções."
   },
   "ui": {
-    "sceneTitle": "Organizar visitas", "standAria": "Cenário do atendimento", "round": "Atendimento", "guided": "Sala de atendimento", "independent": "Sala de materiais",
-    "phase3Note": "Pronta para explorar", "phase3Description": "Busque os materiais e organize dois atendimentos. Cada caso tem sua orientação.",
-    "phase3Enter": "Organizar atendimentos", "phase1Next": "Próxima fase",
-    "check": "Conferir atendimento", "deliver": "Entregar atendimento", "checkTitle": "Conferência do atendimento", "viewResult": "Ver última conferência", "checkError": "Consulte a orientação e ajuste as bandejas.",
-    "doorMaterials": "Ir à sala de materiais", "doorAttendance": "Voltar ao atendimento",
-    "boardHeading": "Orientação do caso", "notebookLabel": "Caderneta", "requestLabel": "Pedido",
-    "returnInterval": "Retorno após 30 dias", "emptySource": "Lugar do frasco", "trainingLabel": "Treino",
+    "sceneTitle": "Organizar visitas",
+    "standAria": "Cenário do atendimento",
+    "round": "Atendimento",
+    "guided": "Sala de atendimento",
+    "independent": "Sala de materiais",
+    "phase3Note": "Pronta para explorar",
+    "phase3Description": "Escolha entre seis proteções e use o caderno para planejar as visitas.",
+    "phase3Enter": "Organizar atendimentos",
+    "phase1Next": "Próxima fase",
+    "check": "Conferir atendimento",
+    "deliver": "Entregar atendimento",
+    "checkTitle": "Conferência do atendimento",
+    "viewResult": "Ver última conferência",
+    "checkError": "Compare a ficha com o caderno e ajuste o plano.",
+    "doorMaterials": "Ir à sala de materiais",
+    "doorAttendance": "Voltar ao atendimento",
+    "boardHeading": "Investigue a ficha",
+    "notebookLabel": "Caderno",
+    "requestLabel": "Ficha",
+    "returnInterval": "Retorno após 30 dias",
+    "emptySource": "Lugar do frasco",
+    "trainingLabel": "Treino",
     "selectionNote": "Toque em uma bandeja para colocar. Toque fora para cancelar.",
-    "endTitle": "Dois atendimentos organizados!", "endDescription": "Você consultou as orientações e preparou as visitas de cada caso.",
-    "summaryTitle": "Plano do segundo atendimento", "prototype": "Protótipo · Duas fases", "modelNote": "Organização simbólica com frascos de treino",
-    "lastResult": "Resultado da última conferência", "result": "Organização conferida", "trayCapacity": "Até dois frascos por bandeja"
+    "endTitle": "Dois atendimentos organizados!",
+    "endDescription": "Você consultou as orientações e preparou as visitas de cada caso.",
+    "summaryTitle": "Plano da segunda ficha",
+    "prototype": "Protótipo · Duas fases",
+    "modelNote": "Organização simbólica com frascos de treino",
+    "lastResult": "Resultado da última conferência",
+    "result": "Organização conferida",
+    "trayCapacity": "Até dois frascos por bandeja",
+    "book": "Caderno"
+  },
+  "muralText": "Leia quais proteções a ficha pede. No caderno, encontre a dupla e compare a idade e a situação. Depois escolha os frascos e organize as visitas.",
+  "book": {
+    "title": "Caderno de consultas",
+    "intro": "Procure a dupla de doenças da ficha e leia a orientação. Aqui, os rótulos mostram doenças; algumas proteções também cobrem outras doenças. Mesma visita não quer dizer misturar os frascos.",
+    "pages": [
+      {
+        "title": "Na mesma visita",
+        "entries": [
+          {
+            "title": "Gripe + Hepatite B",
+            "rule": "Podem ficar na mesma visita, em doses separadas.",
+            "context": "Quando as duas proteções são indicadas pela equipe. É a dupla da primeira ficha de treino."
+          },
+          {
+            "title": "Poliomielite + Hepatite B",
+            "rule": "Também podem ficar na mesma visita, em doses separadas.",
+            "context": "A equipe confere quais doses estão indicadas para cada pessoa."
+          },
+          {
+            "title": "Sarampo + Catapora",
+            "rule": "Podem ficar na mesma visita, em frascos separados.",
+            "context": "Exemplo com as duas proteções indicadas pela equipe. Se forem dadas em dias diferentes, o intervalo também precisa ser planejado."
+          }
+        ]
+      },
+      {
+        "title": "Quando há retorno",
+        "entries": [
+          {
+            "title": "Sarampo + Febre amarela",
+            "rule": "Para uma criança menor de 2 anos, em atendimento de rotina, separar as visitas por 30 dias.",
+            "context": "Juntas nessa idade, a resposta das defesas pode ser menor. Não é uma regra de que várias vacinas sobrecarregam o corpo. A equipe avalia as exceções."
+          }
+        ]
+      }
+    ],
+    "footer": "Os casos do jogo são fictícios. Na vacinação de verdade, a equipe avalia a idade, as doses anteriores e a situação de cada pessoa.",
+    "sources": [
+      {
+        "title": "Ministério da Saúde — Instrução normativa 2026",
+        "url": "https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf",
+        "sections": "Hepatite B; poliomielite inativada; influenza inativada; febre amarela; sarampo, caxumba e rubéola; varicela; Quadro 7."
+      },
+      {
+        "title": "Ministério da Saúde — Aplicação de mais de uma vacina",
+        "url": "https://www.gov.br/saude/pt-br/composicao/svsa/pni/faq/faq/vacinas/aplicar-mais-de-uma-vacina"
+      }
+    ]
   }
 }

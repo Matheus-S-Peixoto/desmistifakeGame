@@ -58,3 +58,10 @@ O leitor aprova o frasco antes de um sensor acusar um incidente em outra sala. O
 - [Ministério da Saúde — Nota técnica sobre vacinação infantil e vacinas de RNA](https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2022/nota-tecnica-10-2022-consolidacao-e-retificacao-das-nt-02-2022-e-06-2022-vacinacao-de-criancas-de-5-11-anos.pdf)
 - [Saúde com Ciência — Monitoramento brasileiro de narrativas de desinformação](https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2023/10/governo-federal-lanca-programa-em-defesa-das-vacinas-e-de-combate-a-desinformacao)
 - [IFF/Fiocruz — Estudo VacinaKids](https://acervo.canalsaude.fiocruz.br/noticias/noticiaAberta/covid-19-ifffiocruz-divulga-resultados-do-estudo-vacinakids18012022)
+
+
+### Atualização do recorte educativo da fase 3 — 30/11/2026
+
+Por solicitação do autor, os rótulos infantis passam a indicar doenças. O caso inicial agora compara Gripe e Hepatite B, já indicadas pela equipe para uma criança fictícia de 8 anos com doses pendentes. Podem ser administradas na mesma visita, em doses separadas. O segundo caso mantém a condição de rotina abaixo de 2 anos para a dupla febre amarela e tríplice viral, apresentada como Sarampo; a proteção adicional contra caxumba e rubéola é explicada. O caderno acrescenta exemplos de pólio inativada + hepatite B e tríplice viral + varicela no mesmo dia, quando indicadas. Em dias diferentes, o intervalo de vacinas atenuadas precisa ser observado pela equipe.
+
+Base: [Ministério da Saúde, Instrução normativa 2026](https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf), seções dos produtos e Quadros 5 e 7. O jogo compara planejamentos de casos fictícios, sem substituir avaliação da equipe ou apresentar um calendário completo. A nova dinâmica permite selecionar opções erradas, consultar contexto e corrigir, conforme detalhado na revisão do GUIA_PROTOTIPO.md.

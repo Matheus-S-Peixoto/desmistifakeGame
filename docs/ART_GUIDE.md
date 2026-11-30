@@ -313,3 +313,8 @@ Se houver conflito entre documentos ou uma nova decisão mudar um ponto anterior
 ---
 
 **Regra final:** gerar, editar e integrar somente o que foi especificado e aprovado; preservar a consistência artística acima de efeitos chamativos; manter a experiência clara, educativa, leve e acessível.
+
+
+### Template compartilhado — revisão após teste da fase 3
+
+Por solicitação do autor, HUD, ferramentas, mochila, janelas e diálogos usam um template independente das cenas, montado uma única vez. O acabamento discreto inspirado em jogos de 2017 passa a ser comum às duas fases: molduras firmes, pequenos cantos e relevo leve, feito em CSS. Mapa, Dica e Mochila mantêm seus lugares; o Caderno da fase 3 acrescenta uma ferramenta à esquerda. A interface permanece sobre a tela do jogo, conforme a aprovação anterior do cenário em tela inteira. Não gerar imagens para controles ou rótulos. Os fundos e os objetos aprovados da fase 1 permanecem preservados.

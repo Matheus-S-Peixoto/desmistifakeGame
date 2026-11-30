@@ -1,11 +1,11 @@
 import { inventory, move } from './state.js';
-import { activeTask, canCollect, inspection, hintKey as visitHint, actPhase3 } from './phase3.js';
+import { canCollect, inspection, hintKey as visitHint, actPhase3 } from './phase3.js';
 export { inventory } from './state.js';
 
 // The physical locations are authoritative; inventory and assembly are derived.
 export function initialState(phase = 1, data) {
   const state = {
-    phase, room: phase === 3 ? 'atendimento' : 'bancada', summary: null,
+    phase, room: phase === 3 ? 'atendimento' : 'bancada', summary: null, deliveries: [], bookPage: 0,
     screen: 'map', round: 1, stage: 'guided', drawerOpen: false,
     locations: { vial: 'drawer', circle: 'drawer', star: 'unavailable' },
     selected: null, modal: null, dialogue: null, message: null, attention: null,
@@ -14,8 +14,7 @@ export function initialState(phase = 1, data) {
   };
   if (phase === 3) {
     state.stage = 'free';
-    state.locations = Object.fromEntries(Object.keys(data.items).map(id => [id, 'unavailable']));
-    activeTask(state, data).items.forEach(id => { state.locations[id] = 'source'; });
+    state.locations = Object.fromEntries(Object.keys(data.items).map(id => [id, 'source']));
   }
   return state;
 }
@@ -95,7 +94,12 @@ export function reduce(previous, action, data) {
   state.attention = null;
   if (action.type === 'open') {
     state.selected = null;
-    state.modal = { kind: action.kind, item: null };
+    state.modal = { kind: action.kind, item: null, ...(action.kind === 'book' ? {page: state.bookPage} : {}) };
+    return state;
+  }
+  if (action.type === 'bookPage' && state.modal?.kind === 'book' && data.book?.pages[action.page]) {
+    state.bookPage = action.page;
+    state.modal.page = action.page;
     return state;
   }
   if (action.type === 'close') {

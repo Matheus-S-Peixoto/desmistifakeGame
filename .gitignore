@@ -1,0 +1,19 @@
+# Arquivos gerados e dependências locais
+/dist/
+/node_modules/
+/.wrangler/
+npm-debug.log*
+
+# Configurações e credenciais locais
+/.codex/
+/.agents/
+/.aws/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Metadados do sistema operacional
+.DS_Store
+Thumbs.db

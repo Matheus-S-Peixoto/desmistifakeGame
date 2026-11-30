@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Jogo Desmistifake
 
 Protótipo local da fase **1 — Primeiro dia**, em HTML, CSS e JavaScript com módulos ES. Conteúdo, falas e referências de arte ficam em `data/fase1.json`. A fase 3 aparece no mapa como uma etapa futura.
@@ -47,3 +48,6 @@ Os oito testes cobrem o fluxo completo, erro e correção, aprovação invalidad
 Validação em Chromium: percurso completo em 1440×900, 1280×1024 e 2560×1080 com mouse e em 844×390 e 667×375 com toque simulado, incluindo salto do tutorial, consultas, frasco vazio, peça divergente, tentativa em frasco ocupado, recuperação e devolução, invalidação da aprovação, entrega e reinício. Após a integração dos controles ao cenário, também foi verificado que a cena ocupa toda a janela e os alvos essenciais ficam dentro dela. O armazenamento local foi bloqueado durante o teste. Nenhum erro JavaScript ou carregamento com erro foi observado. Capturas foram conferidas visualmente. Toque em aparelho físico e outros navegadores ainda não foram verificados.
 
 O protótipo prioriza celular horizontal e desktop. A arte ainda aguarda revisão após o teste; a fase 3 e a revisão especializada anterior à publicação não fazem parte desta entrega.
+=======
+# desmistifakeGame
+>>>>>>> 7bc41d9e25a693a7cd0fc713bc1b9b8b56737015

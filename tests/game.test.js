@@ -155,3 +155,14 @@ test('estado permanece serializável e ações aleatórias preservam objetos e m
     assert.deepEqual(JSON.parse(JSON.stringify(p.state)), p.state);
   }
 });
+
+test('suporte abre mochila e Usar aplica frasco e peça no destino escolhido', () => {
+ const p=play(); p.act('start'); p.advance(); p.act('drawer'); p.collect('vial'); p.collect('circle');
+ p.act('target',{target:'stand'}); assert.equal(p.state.modal.target,'stand');
+ p.act('inventoryItem',{id:'circle'}); p.act('use'); assert.equal(p.state.locations.circle,'inventory');
+ assert.equal(p.state.message,data.messages.needVial); p.act('cancel');
+ p.act('target',{target:'stand'}); p.act('inventoryItem',{id:'vial'}); p.act('close'); assert.equal(p.state.locations.vial,'inventory');
+ p.act('target',{target:'stand'}); p.act('inventoryItem',{id:'vial'}); p.act('use'); p.act('use'); assert.equal(p.state.locations.vial,'stand');
+ p.act('target',{target:'stand'}); p.act('inventoryItem',{id:'circle'}); p.act('use'); assert.equal(p.state.locations.circle,'vial');
+ p.check(); assert.equal(isApproved(p.state),true);
+});

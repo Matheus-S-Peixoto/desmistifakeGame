@@ -24,11 +24,10 @@ export function visitScene(state, data, view) {
   }).join('');
   const trays = task.destinations.map(destination => {
     const ids = Object.keys(data.items).filter(id => state.locations[id] === destination);
-    const invalidGroup = state.result?.explanation && state.result.revision === state.revision && ids.length === 2;
-    return `<div class="visit-tray${invalidGroup ? ' needs-correction' : ''}" style="${position(destination)}" data-destination="${destination}">
-      ${button(image('tray'), 'target', `data-target="${destination}" class="tray-target" aria-label="${escape(data.destinations[destination])}"`)}
+    const currentResult = state.result?.revision === state.revision ? state.result : null;
+    return `<div class="visit-tray${currentResult?.wrongItems?.some(id => ids.includes(id)) ? ' needs-correction' : ''}" style="${position(destination)}" data-destination="${destination}">
+      ${button(image('tray') + `<span class="tray-title">${escape(data.destinations[destination])}${destination === 'next' && task.separatePairs.length > 0 ? `<small>${u.returnInterval}</small>` : ''}</span>`, 'target', `data-target="${destination}" class="tray-target" aria-label="${escape(data.destinations[destination])}"`)}
       ${ids.map((id, i) => button(visual(id), state.selected && state.selected !== id ? 'target' : 'select', `data-id="${id}" data-target="${destination}" class="tray-vial slot-${i}${state.selected === id ? ' selected' : ''}" aria-label="${escape(data.items[id].name)}"`)).join('')}
-      <span class="tray-title">${escape(data.destinations[destination])}${destination === 'next' && task.rule === 'separateVisits' ? `<small>${u.returnInterval}</small>` : ''}</span>
     </div>`;
   }).join('');
   return image('background', 'background') + door + documents + trays;

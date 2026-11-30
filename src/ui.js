@@ -100,7 +100,7 @@ export function createView(root, catalogue, dispatch) {
     return {
       labels: u, title: visits ? u.sceneTitle : data.title,
       context: visits ? data.rooms[current.room] : current.round === 1 ? u.guided : u.independent,
-      progress: `${u.round} ${current.round === 1 ? u.roundOne : u.roundTwo}`,
+      progress: visits ? `${activeTask(current, data).items.filter(id => inTray(current.locations[id])).length}/${activeTask(current, data).items.length} ${u.protectionsPlaced}` : `${u.round} ${current.round === 1 ? u.roundOne : u.roundTwo}`,
       actions, hasBook: Boolean(data.book), guide: guidedTarget(current),
       count: `${inventory(current).length}/${data.capacity}`,
       lastCheck: visits && current.result ? (current.result.revision === current.revision ? u.viewResult : u.lastResult) : null,
@@ -123,8 +123,10 @@ export function createView(root, catalogue, dispatch) {
 
   function inventoryModel() {
     const ids = inventory(current), id = current.modal.item;
+    const targetName = current.modal.target && (data.destinations?.[current.modal.target] || data.objects.stand.name);
+    const description = targetName ? u.inventoryForTarget.replace('{target}', targetName) : u.inventoryDescription;
     return {
-      labels: u, capacity: `${ids.length} ${u.capacity}`,
+      labels: { ...u, inventoryDescription: description }, capacity: `${ids.length} ${u.capacity}`,
       slots: ids.map(item => ({ id: item, name: data.items[item].name, art: visual(item), selected: item === id, guided: guidedTarget(current) === item })),
       selected: id ? { ...data.items[id], art: visual(id, 'large'), guided: guidedTarget(current) === 'use' } : null,
       emptyArt: `<div class="choose-icon">${icon('bag')}</div>`,
@@ -170,8 +172,8 @@ export function createView(root, catalogue, dispatch) {
     const focusId = document.activeElement?.dataset.id;
     const focusKind = document.activeElement?.dataset.kind;
     const focusPage = document.activeElement?.dataset.page;
-    const focus = { action: focusKey, id: focusId, kind: focusKind, page: focusPage };
-    const matchesFocus = (el, key) => ['action', 'id', 'kind', 'page'].every(field => el.dataset[field] === key?.[field]);
+    const focus = { action: focusKey, id: focusId, kind: focusKind, page: focusPage, target: document.activeElement?.dataset.target };
+    const matchesFocus = (el, key) => ['action', 'id', 'kind', 'page', 'target'].every(field => el.dataset[field] === key?.[field]);
     const overlay = state.dialogue ? `dialogue-${state.dialogue.kind}` : state.modal?.kind || null;
     if (overlay && !previousOverlay) returnFocus = focus;
     shell.viewHost.innerHTML = state.screen === 'map' ? map() : state.screen === 'end' ? end() : scene();

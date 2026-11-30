@@ -38,14 +38,11 @@ export function checkTask(state, data) {
     return { ...result, message: data.messages.missing.replace('{name}', data.items[id].name) + ' ' +
       (state.locations[id] === 'inventory' ? data.messages.inInventory : data.messages.inMaterials) };
   }
-  if (task.rule === 'sameVisit') return task.items.every(id => state.locations[id] === 'today') ?
-    { ...result, ok: true, message: task.success } : { ...result, message: data.messages.sameVisitCorrection, explanation: task.board };
-  if (task.rule === 'separateVisits') {
-    if (task.items.every(id => state.locations[id] === 'today')) return { ...result, message: data.messages.bothToday, explanation: task.board };
-    if (task.items.every(id => state.locations[id] === 'next')) return { ...result, message: data.messages.bothNext, explanation: task.board };
-    if (new Set(Object.values(placements)).size === 2) return { ...result, ok: true, message: task.success };
-  }
-  return { ...result, message: data.messages.invalid };
+  const conflict = task.separatePairs.find(([first, second]) => state.locations[first] === state.locations[second]);
+  if (conflict) return { ...result, message: data.messages.separatePair, explanation: task.board, wrongItems: conflict };
+  const deferred = task.todayItems.filter(id => state.locations[id] !== 'today');
+  if (deferred.length) return { ...result, message: data.messages.unnecessaryReturn.replace('{names}', deferred.map(id => data.items[id].name).join(' e ')), explanation: task.board, wrongItems: deferred };
+  return { ...result, ok: true, message: task.success };
 }
 
 // Phase-specific destinations; consultation, inventory and collection are shared.
@@ -72,11 +69,11 @@ export function actPhase3(state, action, data) {
       if (origin === action.target) {
         state.selected = null;
         state.message = data.messages.sameTray;
-      } else if (Object.values(state.locations).filter(location => location === action.target).length < 2) {
+      } else if (Object.values(state.locations).filter(location => location === action.target).length < data.trayCapacity) {
         const wasApproved = state.approval !== null;
         move(state, id, action.target, data);
         state.message = wasApproved ? data.messages.changed : data.messages.placed;
-      } else state.message = data.messages.full;
+      } else state.message = data.messages.trayFull;
     } else state.message = data.messages.invalid;
   } else if (action.type === 'check' && state.room === 'atendimento') {
     state.selected = null;
@@ -97,16 +94,8 @@ export function actPhase3(state, action, data) {
     state.selected = null;
     state.result = null;
     state.message = null;
-    if (state.round < data.tasks.length) {
-      state.round += 1;
-      // The symbolic plan is delivered; all reusable training materials return.
-      Object.keys(state.locations).forEach(id => { state.locations[id] = 'source'; });
-      state.summary = null;
-      state.dialogue = { kind: 'transition', page: 0 };
-    } else {
-      state.stage = 'complete';
-      state.dialogue = { kind: 'complete', page: 0 };
-    }
+    state.stage = 'complete';
+    state.dialogue = { kind: 'complete', page: 0 };
   }
   return state;
 }

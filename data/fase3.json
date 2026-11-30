@@ -158,15 +158,15 @@
       "height": 13
     },
     "today": {
-      "x": 48,
+      "x": 51,
       "y": 69,
-      "width": 23,
+      "width": 27,
       "height": 19
     },
     "next": {
-      "x": 75,
+      "x": 80,
       "y": 69,
-      "width": 23,
+      "width": 27,
       "height": 19
     },
     "slot1": {
@@ -216,84 +216,72 @@
   },
   "tasks": [
     {
-      "id": "l3_atendimento_1",
+      "id": "l3_lia",
       "items": [
         "flu",
-        "hb"
+        "polio",
+        "measles",
+        "fa"
       ],
       "destinations": [
         "today",
         "next"
       ],
-      "rule": "sameVisit",
-      "age": "Criança fictícia de 8 anos · atualização da proteção",
-      "request": "A equipe pediu proteção contra Gripe e Hepatite B. Escolha só esses dois frascos. Organize para hoje o que puder ficar na mesma visita; reserve o retorno quando a orientação pedir.",
-      "notebook": "Criança de 8 anos. A equipe já avaliou o histórico e indicou proteção contra Gripe e Hepatite B, com doses pendentes. Este é um recorte de dois frascos, não um calendário completo.",
-      "boardShort": "Compare a ficha com o caderno",
-      "board": "As proteções contra Gripe e Hepatite B podem ficar na mesma visita, em doses separadas. Isso permite aproveitar a visita sem sobrecarregar as defesas.",
-      "context": "A indicação foi feita pela equipe para este caso fictício. Os frascos são modelos de treino e ficam fechados.",
-      "success": "Você encontrou as duas proteções da ficha e usou a pista do caderno: as duas podem ficar para hoje."
-    },
-    {
-      "id": "l3_atendimento_2",
-      "items": [
-        "fa",
-        "measles"
+      "age": "Lia · 12 meses · atendimento de rotina",
+      "request": "Lia precisa de proteção contra Gripe, Poliomielite, Sarampo e Febre amarela. Leia o contexto no caderno e organize as quatro proteções entre Hoje e Próxima visita. Aproveite hoje para o que não precisa esperar.",
+      "notebook": "Lia tem 12 meses. A equipe avaliou seu histórico e indicou doses pendentes contra Gripe, Poliomielite, Sarampo e Febre amarela. É um atendimento de rotina, sem emergência epidemiológica nem doses recentes que interfiram neste exercício.",
+      "boardShort": "Leia a ficha e consulte o caderno",
+      "board": "Compare as orientações do caderno com a idade e a situação de Lia. Pense em quais proteções podem acompanhar outras na mesma visita e em qual dupla precisa de intervalo.",
+      "context": "Este é um recorte fictício de atualização com quatro proteções já indicadas pela equipe, não um calendário completo. O frasco Sarampo também representa proteção contra caxumba e rubéola. Os frascos de treino ficam fechados.",
+      "success": "As quatro proteções estão organizadas de acordo com o caderno e o contexto de Lia. Pode entregar o plano.",
+      "todayItems": [
+        "flu",
+        "polio"
       ],
-      "destinations": [
-        "today",
-        "next"
-      ],
-      "rule": "separateVisits",
-      "age": "Criança fictícia de 12 meses · rotina",
-      "request": "A equipe pediu proteção contra Sarampo e Febre amarela. Escolha só esses dois frascos e consulte o caderno para planejar as visitas desta criança.",
-      "notebook": "Criança de 12 meses. As proteções contra Sarampo e Febre amarela estão pendentes e foram indicadas pela equipe. Atendimento de rotina, sem doses recentes que interfiram no exercício e sem emergência epidemiológica.",
-      "boardShort": "Compare a ficha com o caderno",
-      "board": "Neste caso de rotina, a criança tem menos de 2 anos. Separe Sarampo e Febre amarela por 30 dias. Juntas nessa idade, a resposta das defesas pode ser menor.",
-      "context": "A proteção rotulada Sarampo também cobre caxumba e rubéola. O intervalo depende da idade e da situação; a equipe avalia as exceções. As duas ordens são aceitas neste treino.",
-      "success": "Você encontrou as duas proteções e considerou a idade: uma fica para hoje, e a outra para o retorno após 30 dias."
+      "separatePairs": [
+        [
+          "measles",
+          "fa"
+        ]
+      ]
     }
   ],
   "dialogues": {
     "intro": [
-      "Hoje você vai ajudar a planejar duas visitas. Os frascos mostram nomes de doenças: cada proteção prepara as defesas para um alvo. A equipe já avaliou o que cada criança precisa.",
-      "Na sala ao lado há seis opções. Leia a ficha e leve só as duas proteções pedidas. O caderno de consultas ajuda a descobrir o que pode ficar na mesma visita e quando é preciso voltar. Não precisa decorar: pode abrir o caderno em qualquer sala."
-    ],
-    "transition": [
-      "Você encontrou Gripe e Hepatite B e viu que as duas proteções cabem na mesma visita, em doses separadas. Mais de uma proteção no dia não significa sobrecarregar as defesas.",
-      "Registrei esse plano e devolvi os materiais de treino à prateleira. Agora a ficha pede Sarampo e Febre amarela para uma criança de 12 meses. Compare a idade com a página de retorno do caderno antes de organizar."
+      "Esta é a ficha da Lia. Ela tem 12 meses, e a equipe já avaliou quais proteções estão faltando. Nosso trabalho é organizar as visitas com cuidado. Os frascos são modelos de treino e ficam fechados.",
+      "Leia as quatro proteções da ficha e procure os frascos na sala ao lado. Use o caderno para decidir o que fica para hoje e o que precisa de retorno. Você pode consultar quantas vezes quiser."
     ],
     "complete": [
-      "Plano entregue! Na primeira ficha, as duas proteções ficaram para hoje. Na segunda, você levou em conta a idade e separou as visitas. Percebeu que contar frascos não basta para decidir?",
-      "A pista está na combinação e no contexto da pessoa. O caderno ajuda a comparar; a equipe de vacinação avalia cada caso de verdade. Você escolheu, conferiu e ajustou o plano."
+      "Plano da Lia entregue! Você encontrou as quatro proteções e usou o caderno: Gripe e Poliomielite podem acompanhar outras proteções hoje. Para Sarampo e Febre amarela, você considerou a idade e separou as visitas por 30 dias.",
+      "Viu como a decisão depende da combinação e do contexto? Ter várias proteções no mesmo dia não significa sobrecarregar as defesas. Na vacinação de verdade, a equipe avalia cada pessoa. Bom trabalho investigando!"
     ]
   },
   "hints": {
-    "source": "Leia na ficha quais doenças precisam de proteção. Há seis frascos na sala de materiais; escolha os dois pedidos.",
-    "place": "Compare a dupla com o caderno. Use os frascos nas bandejas Hoje e Próxima visita.",
-    "check": "Depois de escolher as visitas, toque em Conferir atendimento.",
-    "correct": "Abra o caderno e compare a dupla, a idade e a situação da ficha. Você pode mover ou devolver os frascos.",
-    "deliver": "Tudo conferido. Entregue o plano do atendimento."
+    "source": "Leia as quatro proteções da ficha de Lia e encontre seus frascos na sala de materiais. A mochila tem quatro espaços.",
+    "place": "Consulte as duas páginas do caderno e compare com os 12 meses de Lia. Toque numa bandeja para abrir a mochila e escolher o que colocar.",
+    "check": "Compare a organização com as regras do caderno e confira o atendimento.",
+    "correct": "Revise a idade, a situação e as combinações no caderno. Você pode mover ou recuperar qualquer frasco para corrigir.",
+    "deliver": "Organização conferida. Entregue o plano de Lia."
   },
   "messages": {
     "changed": "Organização alterada. Confira novamente antes de entregar.",
     "needApproval": "Confira a organização atual antes de entregar.",
     "invalid": "Esse frasco não pode ser usado aqui.",
-    "empty": "Leia a ficha e busque as duas proteções pedidas na sala de materiais.",
+    "empty": "Leia a ficha e busque as quatro proteções de Lia na sala de materiais.",
     "missing": "Falta colocar {name} na bancada.",
     "inInventory": "Ele está na sua mochila.",
     "inMaterials": "Ele está na sala de materiais.",
-    "bothToday": "O caderno pede retorno para esta dupla e esta idade. Mova um dos dois frascos para Próxima visita.",
-    "bothNext": "O retorno é necessário, mas uma das proteções pode ficar para hoje. Mova um dos dois frascos para Hoje.",
     "selectedTray": "Frasco selecionado. Toque na outra bandeja para mover ou escolha Guardar na mochila.",
-    "placed": "Frasco colocado. Confira o pedido quando os dois estiverem na bancada.",
+    "placed": "Frasco colocado. Consulte o caderno e organize as quatro proteções antes de conferir.",
     "returned": "Frasco devolvido ao seu lugar na prateleira.",
     "sameTray": "O frasco continua nesta bandeja.",
     "chooseVial": "Use um frasco da mochila nesta bandeja.",
     "returnToSource": "Escolha o frasco na mochila, toque em Usar e depois no seu lugar na prateleira.",
     "roomChanged": "Você está na {room}. A mochila acompanha você.",
     "wrongChoice": "O frasco {name} não faz parte desta ficha. Ela pede {requested}. Compare os nomes e recupere o frasco para devolver à prateleira.",
-    "sameVisitCorrection": "Consulte a primeira página do caderno: esta dupla pode ficar para hoje, em doses separadas. Aproveite esta visita para as duas proteções."
+    "separatePair": "Essa dupla precisa de intervalo no contexto de Lia. Procure a orientação no caderno e revise as visitas.",
+    "unnecessaryReturn": "Revise {names} no caderno: essa proteção não precisa esperar o retorno neste exercício. Aproveite a visita de hoje.",
+    "trayFull": "Esta bandeja já tem quatro frascos. Mova ou recupere um deles antes de colocar outro."
   },
   "ui": {
     "sceneTitle": "Organizar visitas",
@@ -302,14 +290,14 @@
     "guided": "Sala de atendimento",
     "independent": "Sala de materiais",
     "phase3Note": "Pronta para explorar",
-    "phase3Description": "Escolha entre seis proteções e use o caderno para planejar as visitas.",
+    "phase3Description": "Ajude Lia: escolha quatro proteções e planeje as visitas consultando o caderno.",
     "phase3Enter": "Organizar atendimentos",
     "phase1Next": "Próxima fase",
     "check": "Conferir atendimento",
     "deliver": "Entregar atendimento",
     "checkTitle": "Conferência do atendimento",
     "viewResult": "Ver última conferência",
-    "checkError": "Compare a ficha com o caderno e ajuste o plano.",
+    "checkError": "Consulte o caderno e revise a organização.",
     "doorMaterials": "Ir à sala de materiais",
     "doorAttendance": "Voltar ao atendimento",
     "boardHeading": "Investigue a ficha",
@@ -319,38 +307,40 @@
     "emptySource": "Lugar do frasco",
     "trainingLabel": "Treino",
     "selectionNote": "Toque em uma bandeja para colocar. Toque fora para cancelar.",
-    "endTitle": "Dois atendimentos organizados!",
-    "endDescription": "Você consultou as orientações e preparou as visitas de cada caso.",
-    "summaryTitle": "Plano da segunda ficha",
+    "endTitle": "Plano de Lia organizado!",
+    "endDescription": "Você comparou quatro proteções, consultou o contexto e organizou as visitas.",
+    "summaryTitle": "Plano de Lia",
     "prototype": "Protótipo · Duas fases",
     "modelNote": "Organização simbólica com frascos de treino",
     "lastResult": "Resultado da última conferência",
     "result": "Organização conferida",
-    "trayCapacity": "Até dois frascos por bandeja",
-    "book": "Caderno"
+    "trayCapacity": "Até quatro frascos por bandeja",
+    "book": "Caderno",
+    "protectionsPlaced": "proteções na bancada",
+    "inventoryEmpty": "Sua mochila está vazia. Busque os frascos na sala de materiais."
   },
   "muralText": "Leia quais proteções a ficha pede. No caderno, encontre a dupla e compare a idade e a situação. Depois escolha os frascos e organize as visitas.",
   "book": {
     "title": "Caderno de consultas",
-    "intro": "Procure a dupla de doenças da ficha e leia a orientação. Aqui, os rótulos mostram doenças; algumas proteções também cobrem outras doenças. Mesma visita não quer dizer misturar os frascos.",
+    "intro": "Compare as orientações com a idade e a situação da ficha. Mesma visita significa doses separadas; nunca misturar os frascos.",
     "pages": [
       {
         "title": "Na mesma visita",
         "entries": [
           {
-            "title": "Gripe + Hepatite B",
-            "rule": "Podem ficar na mesma visita, em doses separadas.",
-            "context": "Quando as duas proteções são indicadas pela equipe. É a dupla da primeira ficha de treino."
+            "title": "Gripe e outras proteções",
+            "rule": "A proteção contra Gripe pode ser dada na mesma visita que as outras proteções deste caderno, em doses separadas.",
+            "context": "Quando as doses são indicadas pela equipe, não é necessário adiar Gripe só porque há outra proteção no dia."
           },
           {
-            "title": "Poliomielite + Hepatite B",
-            "rule": "Também podem ficar na mesma visita, em doses separadas.",
-            "context": "A equipe confere quais doses estão indicadas para cada pessoa."
+            "title": "Poliomielite e outras proteções",
+            "rule": "A proteção contra Poliomielite deste treino também pode acompanhar as demais na mesma visita.",
+            "context": "Ela representa a proteção com vírus inativado. A equipe confere as doses indicadas para cada pessoa."
           },
           {
             "title": "Sarampo + Catapora",
-            "rule": "Podem ficar na mesma visita, em frascos separados.",
-            "context": "Exemplo com as duas proteções indicadas pela equipe. Se forem dadas em dias diferentes, o intervalo também precisa ser planejado."
+            "rule": "Podem ser dadas na mesma visita quando indicadas pela equipe.",
+            "context": "Em dias diferentes, essa combinação precisa de intervalo planejado pela equipe."
           }
         ]
       },
@@ -360,7 +350,7 @@
           {
             "title": "Sarampo + Febre amarela",
             "rule": "Para uma criança menor de 2 anos, em atendimento de rotina, separar as visitas por 30 dias.",
-            "context": "Juntas nessa idade, a resposta das defesas pode ser menor. Não é uma regra de que várias vacinas sobrecarregam o corpo. A equipe avalia as exceções."
+            "context": "Juntas nessa idade, a resposta das defesas pode ser menor. Isso não significa que várias vacinas sobrecarregam o corpo. Em emergências epidemiológicas, a equipe avalia outra conduta."
           }
         ]
       }
@@ -377,5 +367,6 @@
         "url": "https://www.gov.br/saude/pt-br/composicao/svsa/pni/faq/faq/vacinas/aplicar-mais-de-uma-vacina"
       }
     ]
-  }
+  },
+  "trayCapacity": 4
 }

@@ -121,10 +121,12 @@ export function reduce(previous, action, data) {
   }
   if (action.type === 'use') {
     if (state.modal?.kind !== 'inventory' || state.locations[state.modal.item] !== 'inventory') return state;
+    const destination = state.modal.target;
     state.selected = state.modal.item;
     state.modal = null;
     state.message = data.messages.selectedItem;
-    return state;
+    // Contextual use follows exactly the same validation as a scene click.
+    return destination ? reduce(state, { type: 'target', target: destination }, data) : state;
   }
   if (action.type === 'collect') {
     const id = action.id;
@@ -141,6 +143,13 @@ export function reduce(previous, action, data) {
   }
   // A modal is a consultation, never a second route to scene actions behind it.
   if (state.modal) return state;
+  if (action.type === 'target' && !state.selected && (
+    (state.phase === 1 && action.target === 'stand') ||
+    (state.phase === 3 && state.room === 'atendimento' && data.destinations[action.target])
+  )) {
+    state.modal = { kind: 'inventory', item: null, target: action.target };
+    return state;
+  }
   if (state.phase === 3) {
     if (action.type === 'cancel') {
       state.selected = null;

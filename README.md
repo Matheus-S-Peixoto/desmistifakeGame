@@ -27,13 +27,13 @@ A bancada preenche a janela. O fundo mantém sua proporção e recorta as bordas
 
 ### Fase 3
 
-Leia a **Ficha** e consulte o **Caderno**, disponível na bancada ou no botão de ferramentas em qualquer sala. Há seis opções identificadas pelas doenças: Gripe, Hepatite B, Poliomielite, Catapora, Sarampo e Febre amarela. Escolha somente as duas proteções pedidas e organize as visitas. A equipe já indicou as doses nos casos fictícios.
+Ajude **Lia, de 12 meses**, a organizar quatro proteções já indicadas pela equipe: Gripe, Poliomielite, Sarampo e Febre amarela. Leia a **Ficha**, busque os quatro frascos entre seis opções e consulte as duas páginas do **Caderno** para decidir quais ficam em Hoje e Próxima visita. A ficha não entrega a distribuição pronta.
 
-Na primeira ficha, Gripe e Hepatite B ficam em Hoje, em doses separadas. Na segunda, Sarampo e Febre amarela ficam em visitas separadas por 30 dias para o caso de rotina de uma criança de 12 meses; ambas as ordens são aceitas. O caderno explica o contexto. O frasco Sarampo também representa proteção contra caxumba e rubéola.
+Toque numa bandeja para abrir a mochila com aquele destino; selecione o frasco e toque em **Usar** para colocá-lo diretamente. Fechar cancela sem mover nada. O mesmo fluxo funciona no suporte da fase 1. O botão Mochila mantém o uso manual anterior.
 
-Frascos errados podem ser recuperados e devolvidos ao seu lugar. Mover ou recuperar itens invalida a aprovação e exige nova conferência. A primeira entrega registra o plano e devolve todos os materiais reutilizáveis à prateleira para a próxima ficha.
+Cada bandeja aceita quatro frascos para permitir experimentar. Frascos errados podem ser recuperados e devolvidos ao seu lugar. Mudar a organização aprovada exige nova conferência. Uma única entrega conclui o plano e mostra os quatro destinos no resumo.
 
-A interface tem um template persistente, independente das cenas, com acabamento em CSS inspirado em jogos de 2017. Mapa, Dica e Mochila mantêm suas posições em ambas as fases. As imagens da fase 1 são preservadas.
+A interface tem um template persistente, independente das cenas. Mapa, Dica e Mochila mantêm suas posições nas duas fases. As imagens da fase 1 são preservadas.
 
 ## Organização
 
@@ -58,13 +58,8 @@ Com Node.js moderno:
 npm test
 ```
 
-Os testes cobrem o fluxo completo das duas fases, erro e correção, aprovação invalidada após alteração, recuperação e devolução de itens, coleta/entrega repetidas, bloqueio durante teste, callbacks antigos, mochila cheia, reinício e serialização. Incluem as duas ordens válidas do segundo atendimento, a atualização conjunta dos casos e sequências de 3.000 e 4.000 ações para conferir os invariantes de localização e montagem. Não há dependências de teste no projeto.
+São **35 testes de regras**: 9 da fase 1 e 26 da fase 3. Cobrem o fluxo completo, uso direto pela mochila vinculada ao destino, cancelamento, erro e correção, aprovação invalidada, recuperação e devolução, coleta/entrega repetidas, callbacks antigos, capacidade, reinício e serialização. A fase 3 verifica todas as 16 distribuições de quatro frascos entre duas bandejas e aceita somente as duas soluções do caso. Inclui sequências de 3.000 e 4.000 ações para conferir os invariantes. Não há dependências de teste no projeto.
 
-Validação em Chromium: percurso completo em 1440×900, 1280×1024 e 2560×1080 com mouse e em 844×390 e 667×375 com toque simulado, incluindo salto do tutorial, consultas, frasco vazio, peça divergente, tentativa em frasco ocupado, recuperação e devolução, invalidação da aprovação, entrega e reinício. Após a integração dos controles ao cenário, também foi verificado que a cena ocupa toda a janela e os alvos essenciais ficam dentro dela. O armazenamento local foi bloqueado durante o teste. Nenhum erro JavaScript ou carregamento com erro foi observado. Capturas foram conferidas visualmente. Toque em aparelho físico e outros navegadores ainda não foram verificados.
+A interface é compartilhada e persistente entre fases. A versão de Lia foi percorrida no Chromium em 1440×900, 844×390 e 667×375 com mouse e toque simulado, sem erros JavaScript ou carregamentos com falha. A verificação inclui a abertura da mochila pelo suporte e pelas bandejas, quatro frascos simultâneos, consulta ao caderno, ambas as soluções, recuperação, nova conferência e entrega única.
 
-O protótipo prioriza celular horizontal e desktop. A arte ainda aguarda revisão após o teste. A revisão especializada de saúde anterior à publicação permanece prevista no planejamento.
-
-A fase 3 também foi percorrida no Chromium em 1440×900, 844×390 e 667×375, com ambas as ordens do segundo caso, erros nas bandejas, recuperação, nova conferência após alteração e resumo de entrega. Foram conferidas a transparência e a integridade das seis camadas, e o nível 1 foi novamente percorrido nos cinco formatos citados acima. Os prompts da nova arte estão em `assets/producao-fase3.json`.
-# desmistifakeGame
-
-Revisão da interface e do modelo educativo: o fluxo completo de ambas as fases foi novamente testado em Chromium em 1440×900, 844×390 e 667×375. Foram verificadas a identidade persistente do HUD e da mochila entre fases, a posição constante das ferramentas comuns, seis opções, consultas às duas páginas do caderno em ambas as salas, escolha errada e devolução, aprovação invalidada e as duas ordens do segundo caso. São 24 testes de regras (8 da fase 1 e 16 da fase 3). O toque foi simulado; aparelho físico e revisão pedagógica com crianças continuam pendentes.
+O protótipo prioriza celular horizontal e desktop. Toque em aparelho físico, outros navegadores e teste pedagógico com crianças continuam pendentes. A arte é provisória e a revisão especializada de saúde anterior à publicação permanece prevista no planejamento. Os prompts da fase 3 estão em `assets/producao-fase3.json`.

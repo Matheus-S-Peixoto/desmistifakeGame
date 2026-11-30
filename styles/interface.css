@@ -9,7 +9,6 @@
 .task-progress strong { color: var(--paper); font-weight: 500; }
 .hud-tools { position: absolute; bottom: max(22px, env(safe-area-inset-bottom)); right: max(24px, env(safe-area-inset-right)); display: flex; align-items: end; gap: 10px; pointer-events: auto; }
 .hud-tools button { width: 66px; height: 68px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; padding: 8px; background: #203449ed; border: 1px solid #a8c0bf8c; border-radius: 12px; box-shadow: 0 4px 12px #0f223b40; font-size: .9rem; }
-.hud-tools button:hover { background: #3a5669; }
 .hud-tools button svg { width: 24px; height: 24px; }
 .hud-tools .bag-button { position: relative; width: 80px; height: 84px; border-color: var(--amber); background: #2b4555f5; }
 .hud-tools .bag-button svg { width: 30px; height: 30px; }
@@ -73,7 +72,6 @@
 .selection-message { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; white-space: nowrap; }
 /* One common skin for both levels, including the shared windows. */
 .interface-host button, .interface-overlays button { border-radius: 3px; border: 1px solid #99aeb2; background: linear-gradient(#42586b, #2b3d50); box-shadow: inset 0 1px #c0d1d329, 0 3px 0 #142231; font-weight: 600; }
-.interface-host button:hover, .interface-overlays button:hover { background: linear-gradient(#536d80, #374d62); }
 .interface-host button.primary, .interface-overlays button.primary { border-color: #f1dcae; color: #253449; background: linear-gradient(#e9d6a9, #c4ad7c); }
 .hud-task, .scene-message, .selection { border-radius: 3px; background: #24374bf5; border-color: #8da2a5; }
 .hud-tools button, .hud-tools .bag-button, .bag-count { border-radius: 3px; }
@@ -159,40 +157,10 @@
 
 }
 
-/* The notebook is a paper document inside the same persistent modal. */
-.modal.book-modal { display: flex; flex-direction: column; width: min(1000px, 100%); padding: 0; overflow: hidden; color: #342e28; border: 9px solid #41585b; border-left-width: 18px; border-radius: 2px; background: #cfbba0; box-shadow: 0 12px 30px #101e2c55; }
-.book-modal .modal-header { flex: none; padding: 20px 26px 15px; border-bottom: 1px solid #a08a6d; }
-.book-modal .modal-header h2 { color: #342e28; font-size: 22px; }
-.book-modal .modal-content { overflow: auto; min-height: 0; }
-.modal.book-modal button { color: #342e28; border: 1px solid #9ea9a3; border-radius: 2px; background: #cfbba0; box-shadow: none; font-weight: 500; }
-.modal.book-modal button:hover { background: #c1ad90; }
-.book-tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; padding: 12px 25px 0; background: #bca78b; border-bottom: 1px solid #a08a6d; }
-.modal.book-modal .book-tabs button { border-bottom: 0; padding: 9px 14px; border-radius: 3px 3px 0 0; background: #b49f82; }
-.modal.book-modal .book-tabs [aria-pressed="true"] { background: #cfbba0; font-weight: 700; box-shadow: 0 2px #cfbba0; }
-.notebook-spread { display: grid; grid-template-columns: .85fr 1.35fr; }
-.notebook-case { padding: 27px 25px; border-right: 1px solid #a08a6d; background: #cfbba0; box-shadow: inset -10px 0 14px -14px #54605c; }
-.modal.book-modal .notebook-case h3 { margin: 0 0 13px; font-size: 17px; font-weight: 600; }
-.modal.book-modal p { font-size: 17px; line-height: 1.55; color: #342e28; margin: 0 0 24px; }
-.modal.book-modal small { display: block; color: #514537; font-size: 14px; line-height: 1.5; }
-.notebook-page { border-left: 5px solid #b09b7d; box-shadow: inset 6px 0 10px -10px #586861; padding: 27px 30px 15px; background: repeating-linear-gradient(transparent 0 31px, #705f4120 31px 32px); }
-.notebook-page-title { font-size: 20px; font-weight: 500; margin-bottom: 24px; }
-.book-entry { margin: 0 0 24px; }
-.book-entry h4 { font-size: 17px; margin: 0 0 7px; font-weight: 700; }
-.modal.book-modal .book-entry p { margin: 0 0 7px; }
-.book-folio { display: block; text-align: right; font-size: 13px; color: #62513f; border-top: 1px solid #a08a6d; padding-top: 10px; }
-@media (max-height: 600px) and (orientation: landscape) {
-  .modal.book-modal { border-width: 6px; border-left-width: 12px; }
-  .book-modal .modal-header { padding: 10px 16px; }
-  .book-modal .modal-header h2 { font-size: 19px; }
-  .book-tabs { padding: 8px 16px 0; }
-  .modal.book-modal .book-tabs button { padding: 6px 10px; min-height: 36px; font-size: 14px; }
-  .notebook-case { padding: 18px 16px; }
-  .notebook-page { padding: 18px; }
-  .modal.book-modal p { font-size: 15px; margin-bottom: 18px; }
-  .modal.book-modal small { font-size: 13px; }
-  .notebook-page-title { font-size: 18px; margin-bottom: 18px; }
-}
-@media (max-width: 550px) and (orientation: portrait) {
-  .notebook-spread { grid-template-columns: 1fr; }
-  .notebook-case { border-right: 0; border-bottom: 1px solid #c3c6ba; }
-}
+.book-tabs { display: flex; gap: 8px; margin: 14px 0; }
+.book-tabs button { flex: 1; }
+.book-tabs [aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
+.book-entry { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.book-entry h3 { color: var(--amber); font-size: 1.15rem; }
+.book-entry p { margin: 8px 0; }
+.book-context { font-size: .95rem !important; color: var(--muted) !important; }

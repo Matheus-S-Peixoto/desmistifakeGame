@@ -2,6 +2,12 @@
 
 Versão 1.0 · 30/11/2026
 
+### Caderno uniforme e hover por contorno — solicitação do autor
+
+O autor pediu retornar ao caderno escuro anterior, integrado ao mesmo estilo das janelas, retirando o tratamento de papel e a disposição em duas páginas. O conteúdo educativo e a paginação permanecem disponíveis na janela comum. A versão anterior foi preservada no commit `ef812e7`.
+
+O hover dos botões passa a realçar somente o contorno, sem clarear fundos ou aplicar filtros à imagem/div inteira. O feedback usa `outline`, sem alterar bordas, dimensões, posições ou alvos de clique. O foco do teclado mantém seu contorno próprio. Essa mudança nos alvos é somente de CSS.
+
 ### Leitor integrado, papel café e explicações — ajuste pontual solicitado pelo autor
 
 O estado visual aprovado antes desta alteração foi preservado no commit `9c64fd1`. Bandejas, posições, capacidade, gaveta e regras de aprovação permanecem as da revisão anterior.

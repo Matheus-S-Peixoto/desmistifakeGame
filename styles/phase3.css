@@ -1,6 +1,5 @@
 /* Room objects only; shared controls live in interface.css. */
 [data-phase="3"] .scene button { border: 0; background: none; box-shadow: none; }
-[data-phase="3"] .scene button:hover { background: #abc6bd10; }
 .room-door, .visit-document, .visit-tray, .source-place { position: absolute; transform: translate(-50%, -50%); }
 .room-door { display: flex; align-items: end; justify-content: center; padding: 10px !important; }
 .room-door > span { padding: 7px 10px; font-size: clamp(14px, 1.1vw, 18px); background: #23384bf2; border: 1px solid #b1c2c1; color: #edf2e9; border-radius: 3px; box-shadow: 0 3px 0 #182b3c; }

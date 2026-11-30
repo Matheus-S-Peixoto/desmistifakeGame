@@ -333,3 +333,8 @@ O autor pediu um caderno com aparência de documento físico e uma bancada com o
 ### Leitor e papel café — ajuste pontual aprovado para teste
 
 A tela da ilustração do leitor contém sua própria interface, com letras monoespaçadas locais e poucos tons de terminal, sem painel flutuante externo. O conteúdo escala nas mesmas coordenadas da arte. Os detalhes completos continuam acessíveis por inspeção e pelas mensagens do jogo. O caderno mantém o desenho de duas páginas e abas, com papel em bege de café de menor luminosidade e tinta escura. Não foram solicitadas novas imagens nesta revisão.
+
+
+### Caderno compartilhado e hover discreto — revisão seguinte
+
+Por pedido do autor, retornar o caderno à janela escura comum, com conteúdo em uma coluna e páginas selecionáveis. O tratamento de papel café e duas páginas foi substituído. No hover, realçar somente o contorno do botão com outline; preservar o fundo, a ilustração e a geometria dos alvos. Não aplicar filtros de brilho ou drop-shadow ao elemento inteiro.

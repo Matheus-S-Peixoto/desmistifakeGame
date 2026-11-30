@@ -20,11 +20,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 button { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); background: #2b4154; border-radius: 7px; padding: .65rem 1rem; min-height: 44px; transition: background .15s, box-shadow .15s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-button:active { filter: brightness(1.08); }
-button:hover { background-color: #3b5566; }
+button:hover:not(:disabled):not(:focus-visible) { outline: 2px solid var(--teal); outline-offset: 2px; }
 button:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
 button.primary { background: var(--amber); color: #253449; border-color: transparent; font-weight: 700; }
-button.primary:hover { background: #f2d7a6; }
 button.secondary { background: #253449ed; }
 button svg { width: 21px; height: 21px; vertical-align: middle; flex: 0 0 auto; }
 button:disabled { opacity: .5; cursor: default; }
@@ -46,7 +44,6 @@ p { line-height: 1.5; }
 .map-intro { color: var(--muted); max-width: 550px; font-size: 1.1rem; margin: 20px 0 32px; }
 .phase-list { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
 .phase-card { display: grid; position: relative; grid-template-columns: 36% 1fr; padding: 0; text-align: left; border: 1px solid #7fa5a969; border-radius: 10px; overflow: hidden; min-height: 220px; background: #253b4c; }
-.phase-card.active-phase:hover { background: #304c5b; border-color: var(--teal); }
 .phase-preview { overflow: hidden; min-height: 100%; }
 .phase-preview img { height: 100%; object-fit: cover; object-position: 36% center; }
 .phase-number { position: absolute; left: 14px; top: 14px; background: #203449ed; color: var(--amber); width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-size: .85rem; z-index: 1; }
@@ -61,7 +58,6 @@ p { line-height: 1.5; }
 .scene { overflow: hidden; }
 .background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .scene button { padding: 0; background: none; border: 0; border-radius: 6px; }
-.scene button:hover { filter: drop-shadow(0 0 4px #d9e8e7a0); }
 .scene .guided, .guided { outline: 2px solid var(--amber); outline-offset: 3px; box-shadow: 0 0 0 5px #e7c68a22; }
 .scene button.guided { background-color: #e7c68a12; }
 .attention { animation: attention .65s ease-out 2; }
@@ -99,7 +95,6 @@ p { line-height: 1.5; }
 .reader-entry { position: absolute; bottom: 6%; left: 12%; width: 76%; height: 35%; }
 .reader-display { width: 100%; height: 100%; }
 .scene .reader-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; width: 100%; height: 100%; padding: 20px 30px; border: 0; border-radius: 12px; background: #14272b; color: #b9d0bb; font: 54px/1.05 ui-monospace, 'DejaVu Sans Mono', 'Liberation Mono', monospace; text-align: left; pointer-events: auto; overflow: hidden; }
-.scene .reader-panel:hover { background: #1a3033; filter: none; }
 .reader-heading { font-size: 32px; letter-spacing: 2px; text-transform: uppercase; }
 .reader-panel.approved { color: #c5e0b8; }
 .comparison { display: flex; justify-content: space-around; width: 100%; }

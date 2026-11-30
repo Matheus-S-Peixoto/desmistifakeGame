@@ -26,10 +26,10 @@ export function visitScene(state, data, view) {
     const ids = Object.keys(data.items).filter(id => state.locations[id] === destination);
     const currentResult = state.result?.revision === state.revision ? state.result : null;
     const title = `${escape(data.destinations[destination])}${destination === 'next' ? `<small>${u.returnInterval}</small>` : ''}`;
-    return `<div class="visit-tray" style="${position(destination)}" data-destination="${destination}">
+    return `<div class="visit-tray" style="${position(destination)};--slots:${data.trayCapacity}" data-destination="${destination}">
       ${button(image('tray'), 'target', `data-target="${destination}" class="tray-target" aria-label="${escape(data.destinations[destination])}"`)}
       ${button(title, 'target', `data-target="${destination}" class="tray-title" aria-label="${escape(data.destinations[destination])}"`)}
-      ${ids.map((id, i) => button(visual(id), state.selected && state.selected !== id ? 'target' : 'select', `data-id="${id}" data-target="${destination}" style="--slot:${i};--slots:${Math.max(3, ids.length)}" class="tray-vial${state.selected === id ? ' selected' : ''}${currentResult?.wrongItems?.includes(id) ? ' needs-correction' : ''}" aria-label="${escape(data.items[id].name)}"`)).join('')}
+      ${ids.map((id, i) => button(visual(id), state.selected && state.selected !== id ? 'target' : 'select', `data-id="${id}" data-target="${destination}" style="--slot:${i}" class="tray-vial${state.selected === id ? ' selected' : ''}${currentResult?.wrongItems?.includes(id) ? ' needs-correction' : ''}" aria-label="${escape(data.items[id].name)}"`)).join('')}
     </div>`;
   }).join('');
   return image('background', 'background') + door + documents + trays;

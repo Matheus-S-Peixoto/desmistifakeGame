@@ -14,7 +14,7 @@
 .source-target > .item-visual, .tray-vial > .item-visual { position: absolute; inset: 0; }
 .source-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); text-align: center; padding: 5px 10px; border: 1px solid #93aaaf; background: #22384cf5; color: #f2f4ed; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.15; border-radius: 3px; width: max-content; min-width: 100%; max-width: 160%; pointer-events: none; }
 .source-empty { display: inline-block; border: 1px dashed #526c79; color: #344d60; font-size: 14px; background: #d6dfd9c9; padding: 15px 6px; }
-.tray-target > .art { width: 100%; height: 100%; }
+.tray-target > .art, .tray-target > img { width: 100%; height: 100%; }
 /* Separate controls avoid nested hit areas and leave the tray's center free. */
 [data-phase="3"] .scene .tray-title { position: absolute; z-index: 2; left: 50%; bottom: 205%; transform: translateX(-50%); min-width: 70%; width: max-content; max-width: 100%; padding: 5px 10px; border: 1px solid #93aaaf; border-radius: 3px; background: #22384cf5; color: #f2f4ed; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.15; }
 .tray-title small { display: block; font-size: .85em; margin-top: 3px; }

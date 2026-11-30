@@ -323,3 +323,8 @@ Por solicitação do autor, HUD, ferramentas, mochila, janelas e diálogos usam 
 ### Proporção dos rótulos e alvos — correção após teste
 
 Os textos dos frascos acompanham a mesma transformação proporcional da imagem. São elementos SVG de interface, com conteúdo e coordenadas nos dados; não são gravados no PNG. Evitar tamanhos mínimos de fonte em pixels que ultrapassem o papel de um frasco pequeno. A inspeção e a mochila apresentam o nome completo em tamanho de leitura independente da miniatura. Bandejas preservam a proporção da arte, mantêm sua superfície central livre e usam um botão próprio para o rótulo; frascos têm áreas de seleção separadas. A conferência mantém suas ações visíveis enquanto o conteúdo pode rolar.
+
+
+### Caderno e bandejas — refinamento após feedback
+
+O autor pediu um caderno com aparência de documento físico e uma bancada com objetos mais afastados da borda. A janela do caderno usa papel claro, abas simples, divisão central e linhas discretas; o conteúdo permanece em HTML/JSON, com contraste de tinta e sem cartões ornamentais. A bandeja provisória é substituída por um SVG fosco de três posições, em perspectiva frontal elevada, alinhando arte e capacidade. A gaveta aberta tem pequeno avanço para baixo em relação ao encaixe fechado, com seus itens e alvos no mesmo conjunto. Todas as mudanças permanecem provisórias para avaliação do autor.

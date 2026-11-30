@@ -75,6 +75,7 @@ export function createInterface(root, icon) {
     text(one('#modal-title'), model.title); text(one('.close-button'), model.closeLabel);
     one('.modal').classList.toggle('inventory-modal', Boolean(model.inventory));
     one('.modal').classList.toggle('check-modal', model.kind === 'check');
+    one('.modal').classList.toggle('book-modal', model.kind === 'book');
     const panel = one('.inventory-panel'); panel.hidden = !model.inventory;
     one('.modal-content').hidden = Boolean(model.inventory);
     html(one('.modal-content'), model.inventory ? '' : model.content);

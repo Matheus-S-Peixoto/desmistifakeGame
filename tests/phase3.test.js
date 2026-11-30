@@ -53,7 +53,7 @@ for (let mask=0;mask<16;mask++) {
   const ids=activeTask(p.state,data).items;
   ids.forEach((id,i)=>p.use(id,mask & (1<<i) ? 'next':'today'));
   p.check();
-  const expected=p.state.locations.flu==='today' && p.state.locations.polio==='today' && p.state.locations.measles!==p.state.locations.fa;
+  const expected=mask===4 || mask===8;
   assert.equal(isApproved(p.state),expected); assert.equal(p.state.result.ok,expected);
  });
 }
@@ -122,11 +122,12 @@ test('ações aleatórias preservam localização, capacidades, aprovação e se
  }
 });
 
-test('bandeja cheia recusa o quinto frasco sem perder o item escolhido',()=>{
- const p=play(); p.fetchItems(); for(const id of activeTask(p.state,data).items) p.use(id,'today');
- p.room('materiais'); p.collect('hb'); p.room('atendimento'); p.use('hb','today');
- assert.equal(p.state.locations.hb,'inventory'); assert.equal(p.state.message,data.messages.trayFull);
- assert.equal(Object.values(p.state.locations).filter(place=>place==='today').length,4);
+test('bandeja com três posições recusa o quarto frasco sem perder o item',()=>{
+ const p=play(); p.fetchItems(); for(const id of ['flu','polio','measles']) p.use(id,'today');
+ p.use('fa','today');
+ assert.equal(p.state.locations.fa,'inventory'); assert.equal(p.state.message,data.messages.trayFull);
+ assert.equal(Object.values(p.state.locations).filter(place=>place==='today').length,3);
+ p.act('target',{target:'next'}); p.check(); assert.equal(isApproved(p.state),true);
 });
 
 test('conferência aprovada permite entregar diretamente pela janela uma única vez',()=>{

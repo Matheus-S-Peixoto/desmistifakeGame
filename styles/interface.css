@@ -79,13 +79,6 @@
 .hud-tools button, .hud-tools .bag-button, .bag-count { border-radius: 3px; }
 .modal { background: #24374b; border: 2px solid #90a6ab; border-radius: 4px; box-shadow: inset 0 0 0 3px #192a3d, 0 15px 50px #0d172b88; }
 .inventory-slot { border-radius: 3px; }
-.book-tabs { display: flex; gap: 8px; margin: 14px 0; }
-.book-tabs button { flex: 1; }
-.book-tabs [aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
-.book-entry { border-bottom: 1px solid var(--line); padding: 12px 0; }
-.book-entry h3 { color: var(--amber); font-size: 1.15rem; }
-.book-entry p { margin: 8px 0; }
-.book-context { font-size: .95rem !important; color: var(--muted) !important; }
 .speech { background: #253449fa; padding: clamp(22px, 3vw, 38px); border: 1px solid #8ca6ac94; border-radius: 10px; flex: 1; min-width: 0; box-shadow: 0 8px 45px #10223560; }
 .speech h2 { color: var(--amber); font-size: 1.6rem; margin-top: 5px; }
 .speech p { font-size: clamp(17px, 1.7vw, 22px); line-height: 1.5; min-height: 5em; }
@@ -164,4 +157,42 @@
 .inventory-details .large { width: 110px; height: 110px; }
 .inventory-details p { font-size: 15px; }
 
+}
+
+/* The notebook is a paper document inside the same persistent modal. */
+.modal.book-modal { display: flex; flex-direction: column; width: min(1000px, 100%); padding: 0; overflow: hidden; color: #293b40; border: 9px solid #41585b; border-left-width: 18px; border-radius: 2px; background: #f3f0e7; box-shadow: 0 12px 30px #101e2c55; }
+.book-modal .modal-header { flex: none; padding: 20px 26px 15px; border-bottom: 1px solid #b7bdb3; }
+.book-modal .modal-header h2 { color: #293b40; font-size: 22px; }
+.book-modal .modal-content { overflow: auto; min-height: 0; }
+.modal.book-modal button { color: #293b40; border: 1px solid #9ea9a3; border-radius: 2px; background: #f3f0e7; box-shadow: none; font-weight: 500; }
+.modal.book-modal button:hover { background: #e4e8dd; }
+.book-tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; padding: 12px 25px 0; background: #e5e6dc; border-bottom: 1px solid #aeb8ae; }
+.modal.book-modal .book-tabs button { border-bottom: 0; padding: 9px 14px; border-radius: 3px 3px 0 0; background: #d6ded4; }
+.modal.book-modal .book-tabs [aria-pressed="true"] { background: #f3f0e7; font-weight: 700; box-shadow: 0 2px #f3f0e7; }
+.notebook-spread { display: grid; grid-template-columns: .85fr 1.35fr; }
+.notebook-case { padding: 27px 25px; border-right: 1px solid #b7bcb0; background: #f3f0e7; box-shadow: inset -10px 0 14px -14px #54605c; }
+.modal.book-modal .notebook-case h3 { margin: 0 0 13px; font-size: 17px; font-weight: 600; }
+.modal.book-modal p { font-size: 17px; line-height: 1.55; color: #293b40; margin: 0 0 24px; }
+.modal.book-modal small { display: block; color: #4c5e5c; font-size: 14px; line-height: 1.5; }
+.notebook-page { border-left: 5px solid #e1e1d5; box-shadow: inset 6px 0 10px -10px #586861; padding: 27px 30px 15px; background: repeating-linear-gradient(transparent 0 31px, #819b9c13 31px 32px); }
+.notebook-page-title { font-size: 20px; font-weight: 500; margin-bottom: 24px; }
+.book-entry { margin: 0 0 24px; }
+.book-entry h4 { font-size: 17px; margin: 0 0 7px; font-weight: 700; }
+.modal.book-modal .book-entry p { margin: 0 0 7px; }
+.book-folio { display: block; text-align: right; font-size: 13px; color: #61716a; border-top: 1px solid #bbc4b6; padding-top: 10px; }
+@media (max-height: 600px) and (orientation: landscape) {
+  .modal.book-modal { border-width: 6px; border-left-width: 12px; }
+  .book-modal .modal-header { padding: 10px 16px; }
+  .book-modal .modal-header h2 { font-size: 19px; }
+  .book-tabs { padding: 8px 16px 0; }
+  .modal.book-modal .book-tabs button { padding: 6px 10px; min-height: 36px; font-size: 14px; }
+  .notebook-case { padding: 18px 16px; }
+  .notebook-page { padding: 18px; }
+  .modal.book-modal p { font-size: 15px; margin-bottom: 18px; }
+  .modal.book-modal small { font-size: 13px; }
+  .notebook-page-title { font-size: 18px; margin-bottom: 18px; }
+}
+@media (max-width: 550px) and (orientation: portrait) {
+  .notebook-spread { grid-template-columns: 1fr; }
+  .notebook-case { border-right: 0; border-bottom: 1px solid #c3c6ba; }
 }

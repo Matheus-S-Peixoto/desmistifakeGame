@@ -67,7 +67,9 @@ p { line-height: 1.5; }
 .attention { animation: attention .65s ease-out 2; }
 @keyframes attention { 50% { box-shadow: 0 0 0 4px #e7c68a99; } }
 .drawer-object, .stand-object, .reader-object, .request-card { position: absolute; transform: translate(-50%, -50%); }
-.drawer-object { z-index: 3; }
+.drawer-object { z-index: 3; transition: transform .18s ease-out; }
+/* Compensate the extra height of the open image before advancing its front. */
+.drawer-object.is-open { transform: translate(-50%, calc(-50% + var(--drawer-extension, 3.38vw) + 1vh)); }
 .drawer-toggle { position: absolute; inset: 0; width: 100%; height: 100%; }
 .drawer-toggle .art { width: 100%; height: 100%; }
 .drawer-items { position: absolute; inset: 22% 7% 34%; pointer-events: none; }
@@ -157,7 +159,7 @@ p { line-height: 1.5; }
 .map-content { margin-top: 36px; }
 .reader-panel { top: 14%; left: 51%; width: 46%; min-height: 0; max-height: none; padding: 12px; }
 .scene .request-card { width: 42% !important; height: 16% !important; left: 27% !important; top: 32% !important; }
-.drawer-object { width: 44% !important; }
+.drawer-object { width: 44% !important; --drawer-extension: 5.12vw; }
 .reader-object { width: 32% !important; }
 .stand-object { width: 24% !important; }
 .end-screen { flex-direction: column; padding: 28px; gap: 20px; }

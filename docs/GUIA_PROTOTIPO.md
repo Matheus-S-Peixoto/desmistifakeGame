@@ -2,6 +2,16 @@
 
 Versão 1.0 · 30/11/2026
 
+### Bancada, caderno e gaveta — refinamento visual solicitado pelo autor
+
+Esta revisão substitui a capacidade anterior de quatro frascos por bandeja. O estado aprovado antes do refinamento está no commit `be41627`.
+
+- Cada bandeja tem **três posições**, visíveis na nova ilustração vetorial `assets/items/visitas/bandeja-3.svg`. A capacidade lógica também é três. Um quarto frasco é recusado e permanece com o jogador; as duas soluções do plano de Lia continuam válidas. A mochila mantém quatro espaços.
+- As bandejas sobem de 69% para 63% da altura da cena; ficha e caderno sobem para 52%. Os frascos da sala de materiais mantêm o apoio nas prateleiras. Na fase 1, cartão, suporte e leitor também sobem. O objetivo é apoiar as bases nas superfícies, com folga antes da borda da bancada.
+- O caderno aberto usa papel claro, divisão em duas páginas, margem, linhas discretas e abas físicas simples. A página esquerda mantém o caso de Lia e o modo de consulta; a direita mostra a categoria escolhida. O conteúdo continua em JSON e a interface em HTML/CSS. A janela e os controles de fechar/folhear seguem o template compartilhado.
+- A gaveta preserva a posição fechada e recebe deslocamento vertical somente no estado aberto, compensando a altura adicional da imagem aberta (3,38vw no enquadramento horizontal) e avançando mais 1vh, com transição curta. Os itens e os alvos acompanham o movimento. A preferência por movimento reduzido remove a animação, preservando o deslocamento final.
+- A arte PNG anterior da bandeja fica preservada como material de produção. A nova bandeja é SVG determinístico, com três encaixes explícitos; não foi feita geração de bitmap. O caderno foi refinado como interface, sem nova imagem gerada.
+
 ### Correção de proporções e conclusão — revisão após teste do autor
 
 Antes de editar, foram revisados todos os módulos JS, CSS, dados e testes existentes. A revisão identificou escala independente entre texto e frasco, áreas de clique sobrepostas, comandos ocultos durante seleção e seletores de interface antiga sem uso. O estado testado foi preservado no commit `5527f3a`.

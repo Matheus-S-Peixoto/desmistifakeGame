@@ -6,7 +6,7 @@
     "background": "assets/rooms/visitas/atendimento.png",
     "materials": "assets/rooms/visitas/materiais.png",
     "vial": "assets/items/visitas/frasco.png",
-    "tray": "assets/items/visitas/bandeja.png",
+    "tray": "assets/items/visitas/bandeja-3.svg",
     "card": "assets/items/visitas/cartao.png",
     "notebook": "assets/items/visitas/caderneta.png",
     "board": "assets/items/visitas/quadro.png",
@@ -20,14 +20,6 @@
       144,
       786,
       929
-    ],
-    "tray": [
-      2172,
-      724,
-      48,
-      114,
-      2076,
-      510
     ],
     "card": [
       1585,
@@ -160,27 +152,27 @@
     },
     "card": {
       "x": 27,
-      "y": 57,
+      "y": 52,
       "width": 12,
       "height": 13
     },
     "notebook": {
       "x": 36,
-      "y": 57,
+      "y": 52,
       "width": 8,
       "height": 13
     },
     "today": {
       "x": 51,
-      "y": 69,
+      "y": 63,
       "width": 27,
-      "aspectRatio": "2076 / 510"
+      "aspectRatio": "900 / 270"
     },
     "next": {
       "x": 80,
-      "y": 69,
+      "y": 63,
       "width": 27,
-      "aspectRatio": "2076 / 510"
+      "aspectRatio": "900 / 270"
     },
     "slot1": {
       "x": 43,
@@ -294,7 +286,7 @@
     "wrongChoice": "O frasco {name} não faz parte desta ficha. Ela pede {requested}. Compare os nomes e recupere o frasco para devolver à prateleira.",
     "separatePair": "Essa dupla precisa de intervalo no contexto de Lia. Procure a orientação no caderno e revise as visitas.",
     "unnecessaryReturn": "Revise {names} no caderno: essa proteção não precisa esperar o retorno neste exercício. Aproveite a visita de hoje.",
-    "trayFull": "Esta bandeja já tem quatro frascos. Mova ou recupere um deles antes de colocar outro.",
+    "trayFull": "Esta bandeja tem três posições e já está cheia. Mova ou guarde um frasco antes de colocar outro.",
     "planReady": "Plano aprovado! Toque em Entregar plano para concluir."
   },
   "ui": {
@@ -377,9 +369,12 @@
         "title": "Ministério da Saúde — Aplicação de mais de uma vacina",
         "url": "https://www.gov.br/saude/pt-br/composicao/svsa/pni/faq/faq/vacinas/aplicar-mais-de-uma-vacina"
       }
-    ]
+    ],
+    "caseTitle": "Ficha de Lia",
+    "guideTitle": "Como consultar",
+    "pagesLabel": "Páginas do caderno"
   },
-  "trayCapacity": 4,
+  "trayCapacity": 3,
   "vialLabel": {
     "x": 655,
     "y": 750,

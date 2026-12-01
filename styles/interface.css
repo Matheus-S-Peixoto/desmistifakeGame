@@ -1,4 +1,10 @@
 /* Shared interface geometry; no level-specific selectors. */
+.inventory-item-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.guide-bubble { position: fixed; z-index: 20; width: max-content; max-width: min(270px, calc(100vw - 16px)); padding: 10px 14px; border: 2px solid #e9d6a9; border-radius: 10px; background: #24374b; color: #fff3d8; box-shadow: 0 4px 18px #07121e80; font-size: 16px; line-height: 1.35; pointer-events: none; }
+.guide-bubble[hidden] { display: none; }
+.guide-bubble::after { content: ''; position: absolute; left: var(--arrow-x); top: 100%; transform: translateX(-50%); border: 11px solid transparent; border-top-color: #e9d6a9; border-bottom: 0; }
+.guide-bubble.points-up::after { top: auto; bottom: 100%; border-top: 0; border-bottom: 11px solid #e9d6a9; }
+@media (max-height: 600px) { .guide-bubble { font-size: 13px; max-width: 220px; padding: 7px 10px; } }
 .interface-host { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
 .interface-overlays { position: relative; z-index: 10; }
 .interface-host [hidden], .interface-overlays [hidden], .interface-host[hidden] { display: none !important; }

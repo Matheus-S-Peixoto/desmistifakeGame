@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { initialState, reduce, inventory, mountedPiece, isApproved } from '../src/game.js';
+import { initialState, reduce, inventory, mountedPiece, isApproved, guidedTarget } from '../src/game.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/fase1.json', import.meta.url)));
 function play() {
@@ -152,6 +152,9 @@ test('estado permanece serializável e ações aleatórias preservam objetos e m
     const pieces = ['circle', 'star'].filter(id => p.state.locations[id] === 'vial');
     assert.ok(pieces.length <= 1);
     if (pieces.length) assert.ok(['stand', 'reader'].includes(p.state.locations.vial));
+    assert.equal(p.state.inventorySlots.length,4);
+    assert.equal(new Set(inventory(p.state)).size,inventory(p.state).length);
+    assert.deepEqual([...inventory(p.state)].sort(),Object.keys(p.state.locations).filter(id=>p.state.locations[id]==='inventory').sort());
     assert.deepEqual(JSON.parse(JSON.stringify(p.state)), p.state);
   }
 });
@@ -165,4 +168,46 @@ test('suporte abre mochila e Usar aplica frasco e peça no destino escolhido', (
  p.act('target',{target:'stand'}); p.act('inventoryItem',{id:'vial'}); p.act('use'); p.act('use'); assert.equal(p.state.locations.vial,'stand');
  p.act('target',{target:'stand'}); p.act('inventoryItem',{id:'circle'}); p.act('use'); assert.equal(p.state.locations.circle,'vial');
  p.check(); assert.equal(isApproved(p.state),true);
+});
+
+test('usar um item deixa o espaço vazio sem deslocar o vizinho na mochila',()=>{
+ const p=play(); p.act('start'); p.advance(); p.act('drawer'); p.collect('vial'); p.collect('circle');
+ assert.deepEqual(p.state.inventorySlots,['vial','circle',null,null]);
+ p.use('vial','stand'); assert.deepEqual(p.state.inventorySlots,[null,'circle',null,null]);
+ p.act('open',{kind:'inventory'}); p.act('inventoryItem',{id:'circle'}); p.act('close');
+ assert.deepEqual(p.state.inventorySlots,[null,'circle',null,null]);
+ p.use('circle','vial'); p.check(); p.advance(); p.act('remove');
+ assert.deepEqual(p.state.inventorySlots,['circle',null,null,null]);
+ p.act('map'); assert.deepEqual(p.state.inventorySlots,[null,null,null,null]);
+});
+
+test('devolver pela mochila mantém os espaços e permite coletar novamente', () => {
+  const p = play(); p.act('start'); p.advance(); p.act('drawer');
+  p.collect('vial'); p.collect('circle');
+  p.act('open', { kind: 'inventory' }); p.act('inventoryItem', { id: 'vial' });
+  p.act('returnItem');
+  assert.equal(p.state.locations.vial, 'drawer');
+  assert.deepEqual(p.state.inventorySlots, [null, 'circle', null, null]);
+  assert.equal(p.state.modal.kind, 'inventory'); assert.equal(p.state.modal.item, null);
+  const revision = p.state.revision;
+  p.act('returnItem'); assert.equal(p.state.revision, revision);
+  p.act('close'); p.act('returnItem'); assert.equal(p.state.revision, revision);
+  p.collect('vial'); assert.deepEqual(p.state.inventorySlots, ['vial', 'circle', null, null]);
+});
+
+test('guia acompanha todos os cliques do círculo e termina antes da estrela', () => {
+  const p = play(); p.act('start'); assert.equal(guidedTarget(p.state), null); p.advance();
+  const expect = target => assert.equal(guidedTarget(p.state), target);
+  expect('drawer'); p.act('drawer'); expect('vial');
+  p.act('inspect', { id: 'card' }); expect('close'); p.act('close');
+  p.act('inspect', { id: 'vial' }); expect('collect'); p.act('collect', { id: 'vial' });
+  expect('circle'); p.collect('circle'); expect('inventory');
+  p.act('open', { kind: 'inventory' }); expect('vial');
+  p.act('inventoryItem', { id: 'vial' }); expect('use'); p.act('use'); expect('stand');
+  p.act('target', { target: 'stand' }); expect('inventory');
+  p.act('open', { kind: 'inventory' }); expect('circle');
+  p.act('inventoryItem', { id: 'circle' }); expect('use'); p.act('use'); expect('vial');
+  p.act('target', { target: 'vial' }); expect('vial');
+  p.act('target', { target: 'vial' }); expect('reader');
+  p.check(); p.advance(); expect('remove'); p.act('remove'); expect(null);
 });

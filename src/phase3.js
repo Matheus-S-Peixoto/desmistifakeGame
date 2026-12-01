@@ -63,7 +63,7 @@ export function actPhase3(state, action, data) {
     if (!id) { state.message = state.room === 'materiais' ? data.messages.returnToSource : data.messages.chooseVial; return state; }
     if (!data.items[id]) return state;
     if (action.target === `source:${data.items[id].source}` && state.room === 'materiais' && origin === 'inventory') {
-      move(state, id, 'source', data);
+      move(state, id, data.itemHome, data);
       state.message = data.messages.returned;
     } else if (state.room === 'atendimento' && task.destinations.includes(action.target) && (origin === 'inventory' || inTray(origin))) {
       if (origin === action.target) {

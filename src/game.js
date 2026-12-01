@@ -2,12 +2,13 @@ import { inventory, move } from './state.js';
 import { canCollect, inspection, hintKey as visitHint, actPhase3 } from './phase3.js';
 export { inventory } from './state.js';
 
-// The physical locations are authoritative; inventory and assembly are derived.
+// Locations track physical placement; inventorySlots preserves each backpack position.
 export function initialState(phase = 1, data) {
   const state = {
     phase, room: phase === 3 ? 'atendimento' : 'bancada', summary: null, deliveries: [], bookPage: 0,
     screen: 'map', round: 1, stage: 'guided', drawerOpen: false,
     locations: { vial: 'drawer', circle: 'drawer', star: 'unavailable' },
+    inventorySlots: Array(data?.capacity ?? 4).fill(null),
     selected: null, modal: null, dialogue: null, message: null, attention: null,
     revision: 0, approval: null, result: null, pendingTest: null,
     testSequence: 0, run: 0,
@@ -39,14 +40,19 @@ export function hintKey(state, data) {
 export function guidedTarget(state) {
   if (state.phase === 3) return null;
   if (state.round !== 1 || state.dialogue || state.pendingTest) return null;
+  if (state.modal?.kind === 'inspect') return state.locations[state.modal.item] === 'drawer' ? 'collect' : 'close';
+  if (state.modal && state.modal.kind !== 'inventory') return 'close';
+  if (state.modal?.kind === 'inventory') return !inventory(state).length ? 'close' : state.modal.item ? 'use' : (state.locations.vial === 'inventory' ? 'vial' : 'circle');
   if (state.stage === 'transition') return 'remove';
-  if (state.modal?.kind === 'inspect') return 'collect';
-  if (state.modal?.kind === 'inventory') return state.modal.item ? 'use' : (state.locations.vial === 'inventory' ? 'vial' : 'circle');
-  if (state.selected) return state.selected === 'vial' ? (state.locations.vial === 'stand' ? 'reader' : 'stand') : 'vial';
+  if (state.selected) {
+    if (state.selected === 'vial') return state.locations.vial === 'stand' ? 'reader' : 'stand';
+    if (state.locations.vial === 'stand') return 'vial';
+    return state.locations.vial === 'inventory' ? 'inventory' : state.drawerOpen ? 'vial' : 'drawer';
+  }
   if (!state.drawerOpen && (state.locations.vial === 'drawer' || state.locations.circle === 'drawer')) return 'drawer';
   if (state.locations.vial === 'drawer') return 'vial';
   if (state.locations.circle === 'drawer') return 'circle';
-  if (state.locations.vial === 'inventory' || !mountedPiece(state)) return 'inventory';
+  if (state.locations.vial === 'inventory' || !mountedPiece(state)) return inventory(state).length ? 'inventory' : 'drawer';
   return 'vial';
 }
 
@@ -119,6 +125,15 @@ export function reduce(previous, action, data) {
     if (state.modal?.kind === 'inventory' && state.locations[action.id] === 'inventory') state.modal.item = action.id;
     return state;
   }
+  if (action.type === 'returnItem') {
+    const id = state.modal?.kind === 'inventory' && state.modal.item;
+    if (!data.items[id] || state.locations[id] !== 'inventory') return state;
+    move(state, id, data.itemHome, data);
+    state.modal.item = null;
+    if (state.phase === 1) state.drawerOpen = true;
+    state.message = data.messages.returned;
+    return state;
+  }
   if (action.type === 'use') {
     if (state.modal?.kind !== 'inventory' || state.locations[state.modal.item] !== 'inventory') return state;
     const destination = state.modal.target;
@@ -164,7 +179,7 @@ export function reduce(previous, action, data) {
       if (state.selected) {
         const id = state.selected;
         if (state.locations[id] === 'inventory') {
-          move(state, id, 'drawer', data);
+          move(state, id, data.itemHome, data);
           state.drawerOpen = true;
           state.message = data.messages.returned;
         } else state.message = data.messages.invalid;

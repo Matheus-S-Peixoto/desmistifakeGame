@@ -21,7 +21,7 @@ Abra **http://127.0.0.1:8000/** no navegador. Pare o servidor com `Ctrl+C`. Não
 4. Toque no frasco do suporte e depois na entrada do leitor. O resultado aparece na tela do aparelho; tocar nela abre os detalhes. Após a primeira conferência correta, avance as falas e use **Retirar peça**.
 5. Compare o novo pedido com as duas peças, monte e confira. A entrega só fica disponível para a montagem atual aprovada.
 
-Uma área vazia ou **Cancelar** cancela o uso sem mover o item. A peça retirada volta à mochila. Na segunda rodada, é possível guardar o frasco vazio do suporte na mochila e devolver os itens à gaveta. **Dica** orienta a etapa atual. Voltar ao mapa pede confirmação; cada entrada recomeça com a mochila vazia. O jogo não usa armazenamento local.
+Uma área vazia ou **Cancelar** cancela o uso sem mover o item. A peça retirada volta à mochila. Na segunda rodada, é possível guardar o frasco vazio do suporte na mochila e devolver os itens à gaveta. **Dica** orienta a etapa atual. Voltar ao mapa pede confirmação; cada entrada recomeça com a mochila vazia. A mochila mantém os itens em espaços fixos: usar ou devolver deixa um buraco, e a próxima coleta ocupa o primeiro espaço livre. O jogo não usa armazenamento local.
 
 A bancada preenche a janela. O fundo mantém sua proporção e recorta as bordas conforme a tela; os objetos são posicionados na área visível. Mapa, Dica e Mochila ficam sobre o cenário, no canto inferior direito; mensagens e seleção ficam no canto inferior esquerdo.
 
@@ -36,6 +36,8 @@ Cada bandeja tem três encaixes e aceita três frascos. Um quarto frasco permane
 Os rótulos escalam junto com a imagem do frasco, com texto e coordenadas nos dados. As bandejas de três posições mantêm sua proporção, e os frascos usam tamanho intermediário com áreas de seleção separadas. O caderno usa a mesma janela escura das outras interfaces, com páginas selecionáveis; os objetos ficam apoiados mais para dentro da mesa. A gaveta aberta avança um pouco para baixo.
 
 A interface tem um template persistente, independente das cenas. Mapa, Dica e Mochila mantêm suas posições nas duas fases. As imagens da fase 1 são preservadas.
+
+Na primeira montagem com círculo, balões apontam cada próximo clique, inclusive dentro da mochila. Eles terminam antes do pedido da estrela. Consultas como caderno, fichas e mochila também fecham ao clicar ou tocar fora da janela. Dentro da mochila, selecione um objeto e use **Devolver item** para retorná-lo à gaveta ou prateleira de origem; a janela permanece aberta e os outros itens mantêm seus espaços.
 
 ## Organização
 
@@ -60,10 +62,12 @@ Com Node.js moderno:
 npm test
 ```
 
-São **37 testes de regras**: 9 da fase 1 e 28 da fase 3. Cobrem o fluxo completo, uso direto pela mochila vinculada ao destino, cancelamento, erro e correção, aprovação invalidada, recuperação e devolução, coleta/entrega repetidas, callbacks antigos, capacidade, reinício e serialização. A fase 3 verifica todas as 16 distribuições de quatro frascos entre duas bandejas e aceita somente as duas soluções do caso. Inclui sequências de 3.000 e 4.000 ações para conferir os invariantes. Não há dependências de teste no projeto.
+São **42 testes de regras**: 12 da fase 1 e 30 da fase 3. Cobrem o fluxo completo, uso direto pela mochila vinculada ao destino, cancelamento, erro e correção, aprovação invalidada, recuperação e devolução, coleta/entrega repetidas, callbacks antigos, capacidade, reinício e serialização. A fase 3 verifica todas as 16 distribuições de quatro frascos entre duas bandejas e aceita somente as duas soluções do caso. Inclui sequências de 3.000 e 4.000 ações para conferir os invariantes. Não há dependências de teste no projeto.
 
 A interface é compartilhada e persistente entre fases. A versão de Lia foi percorrida no Chromium em 1440×900, 844×390, 667×375, 2560×1080 e 1280×1024 com mouse e toque simulado, sem erros JavaScript ou carregamentos com falha. A fase 1 também foi percorrida novamente em 1440×900, 844×390 e 667×375. Foram conferidos os limites dos textos no papel dos frascos, cliques reais no centro das bandejas ocupadas, seleção individual e entrega visível sem rolagem. A verificação inclui a abertura da mochila pelo suporte e pelas bandejas, três frascos por bandeja e recusa do quarto, consulta ao caderno, ambas as soluções, recuperação, nova conferência e entrega única.
 
 O protótipo prioriza celular horizontal e desktop. Toque em aparelho físico, outros navegadores e teste pedagógico com crianças continuam pendentes. A arte é provisória e a revisão especializada de saúde anterior à publicação permanece prevista no planejamento. Os prompts da fase 3 estão em `assets/producao-fase3.json`.
+
+Verificação de 01/12/2026: os 42 testes de regras passaram. No Chromium em 1440×900, 844×390 e 667×375, foi percorrido o tutorial pelos alvos indicados nos balões, seguido da montagem livre da estrela e entrega. Foram conferidos os limites dos balões, devolução e nova coleta, e fechamento externo de caderno, ficha e mochila sem fechamento ao clicar no conteúdo. Com toque simulado nas mesmas resoluções, foi conferida a devolução à prateleira pela mochila na sala de atendimento, nova coleta e conclusão do plano da fase 3. Sem erros de JavaScript nesses percursos.
 
 Último ajuste pontual: o leitor mostra os estados dentro da própria tela, com fonte monoespaçada e detalhes por toque. A fase 1 explicita seu papel de tutorial; na fase 3, o médico explica a proteção e comenta as escolhas. Foram conferidos o encaixe do monitor em cinco proporções de tela, os estados de erro/aprovação/resultado antigo e o percurso completo das duas fases. O caderno voltou ao estilo escuro compartilhado. O hover realça só as placas visíveis com texto, sem mostrar caixas transparentes nem modificar as áreas clicáveis. O caderno tem até 940px de largura para aproveitar melhor a tela.

@@ -21,7 +21,7 @@ export function createInterface(root, icon) {
       <div class="modal-shade" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
         <header class="modal-header"><h2 id="modal-title"></h2><button type="button" data-action="close" class="close-button"></button></header>
         <div class="modal-content"></div>
-        <div class="inventory-panel" hidden><p class="modal-intro"></p><div class="inventory-layout"><div class="inventory-left"><div class="inventory-grid">${Array.from({length:4},()=>'<button type="button" class="inventory-slot" data-action="inventoryItem"><span class="slot-art"></span><span class="slot-name"></span></button>').join('')}</div><p class="capacity"></p></div><div class="inventory-details"><div class="detail-art"></div><h3></h3><p></p><button type="button" data-action="use" class="primary" hidden></button></div></div></div>
+        <div class="inventory-panel" hidden><p class="modal-intro"></p><div class="inventory-layout"><div class="inventory-left"><div class="inventory-grid">${Array.from({length:4},()=>'<button type="button" class="inventory-slot" data-action="inventoryItem"><span class="slot-art"></span><span class="slot-name"></span></button>').join('')}</div><p class="capacity"></p></div><div class="inventory-details"><div class="detail-art"></div><h3></h3><p></p><div class="inventory-item-actions"><button type="button" data-action="use" class="primary" hidden></button><button type="button" data-action="returnItem" class="secondary" hidden></button></div></div></div></div>
       </section></div>
       <div class="dialogue-shade" hidden><section class="dialogue" role="dialog" aria-modal="true" aria-labelledby="mentor-name" tabindex="-1">
         <div class="portrait-slot"></div><div class="speech"><span class="eyebrow"></span><h2 id="mentor-name"></h2><p></p><div class="dialogue-actions"><span class="dialogue-pages"></span><button type="button" data-action="map" class="text-button" hidden></button><button type="button" data-action="advance" class="primary"></button></div></div>
@@ -92,6 +92,8 @@ export function createInterface(root, icon) {
     html(one('.detail-art'), selected?.art ?? model.inventory.emptyArt);
     text(one('.inventory-details h3'), selected?.name ?? u.chooseItem);
     text(one('.inventory-details p'), selected?.description ?? model.inventory.emptyDescription);
+    const returnButton = one('[data-action="returnItem"]');
+    returnButton.hidden = !selected; text(returnButton, u.returnItem);
     const use = one('[data-action="use"]'); use.hidden = !selected; text(use, u.use); use.classList.toggle('guided', Boolean(selected?.guided));
   }
 

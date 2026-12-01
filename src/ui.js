@@ -20,6 +20,56 @@ export function createView(root, catalogue, dispatch) {
   let previousOverlay = null;
   let returnFocus = null;
   const shell = createInterface(root, icon);
+  const guideBubble = document.createElement('div');
+  guideBubble.className = 'guide-bubble';
+  guideBubble.hidden = true;
+  guideBubble.setAttribute('role', 'status');
+  root.append(guideBubble);
+  let guideElement = null;
+
+  function positionGuide() {
+    if (!guideElement?.isConnected || guideBubble.hidden) return;
+    const rect = guideElement.getBoundingClientRect();
+    const width = guideBubble.offsetWidth, height = guideBubble.offsetHeight;
+    const center = rect.left + rect.width / 2;
+    const left = Math.max(8, Math.min(center - width / 2, window.innerWidth - width - 8));
+    const above = rect.top >= height + 24;
+    const top = above ? rect.top - height - 14 : rect.bottom + 14;
+    guideBubble.style.left = `${left}px`;
+    guideBubble.style.top = `${Math.max(8, Math.min(top, window.innerHeight - height - 8))}px`;
+    guideBubble.style.setProperty('--arrow-x', `${Math.max(14, Math.min(center - left, width - 14))}px`);
+    guideBubble.classList.toggle('points-up', !above);
+  }
+
+  function updateGuide() {
+    guideElement?.removeAttribute('aria-describedby');
+    guideElement = null;
+    const target = current.screen === 'game' && guidedTarget(current);
+    guideBubble.hidden = !target;
+    if (!target) return;
+    const modal = current.modal;
+    const selectors = {
+      drawer: '.drawer-toggle', inventory: '.bag-button', stand: '.stand-target', reader: '.reader-entry',
+      collect: '.modal [data-action="collect"]', use: '.modal [data-action="use"]',
+      close: '.close-button', remove: '.bench-actions [data-action="remove"]',
+      vial: modal?.kind === 'inventory' ? '.inventory-slot[data-id="vial"]' : current.locations.vial === 'stand' ? '.standing-vial' : '.drawer-vial',
+      circle: modal?.kind === 'inventory' ? '.inventory-slot[data-id="circle"]' : '.drawer-circle',
+    };
+    guideElement = root.querySelector(selectors[target]);
+    if (!guideElement || guideElement.closest('[hidden]')) { guideBubble.hidden = true; return; }
+    let key = target;
+    if (modal?.kind === 'inventory' && ['vial', 'circle'].includes(target)) key = target === 'vial' ? 'chooseVial' : 'chooseCircle';
+    else if (target === 'vial' && current.locations.vial === 'stand') key = current.selected ? 'assemble' : 'selectVial';
+    else if (target === 'use' && modal?.target) key = 'useAtTarget';
+    guideBubble.textContent = data.guide[key];
+    guideBubble.id = 'tutorial-guide';
+    guideElement.setAttribute('aria-describedby', guideBubble.id);
+    guideElement.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    positionGuide();
+  }
+  window.addEventListener('resize', positionGuide);
+  root.addEventListener('scroll', positionGuide, true);
+  root.addEventListener('transitionend', positionGuide);
   // A viewBox removes production margins without altering the generated originals.
   const image = (art, className = '', overlay = '') => {
     const frame = data.artFrames[art];
@@ -131,7 +181,7 @@ export function createView(root, catalogue, dispatch) {
     const description = targetName ? u.inventoryForTarget.replace('{target}', targetName) : u.inventoryDescription;
     return {
       labels: { ...u, inventoryDescription: description }, capacity: `${ids.length} ${u.capacity}`,
-      slots: ids.map(item => ({ id: item, name: data.items[item].name, art: visual(item), selected: item === id, guided: guidedTarget(current) === item })),
+      slots: current.inventorySlots.map(item => item ? { id: item, name: data.items[item].name, art: visual(item), selected: item === id, guided: guidedTarget(current) === item } : null),
       selected: id ? { ...data.items[id], art: visual(id, 'large'), guided: guidedTarget(current) === 'use' } : null,
       emptyArt: `<div class="choose-icon">${icon('bag')}</div>`,
       emptyDescription: ids.length ? u.chooseItemDescription : u.inventoryEmpty,
@@ -197,9 +247,14 @@ export function createView(root, catalogue, dispatch) {
       target?.focus({ preventScroll: true });
     }
     previousOverlay = overlay;
+    updateGuide();
   }
 
   root.addEventListener('click', event => {
+    if (event.target.classList.contains('modal-shade')) {
+      dispatch({ type: 'close' });
+      return;
+    }
     const target = event.target.closest('[data-action]');
     if (!target) return;
     const { action, id, kind, target: destination, room, phase, page } = target.dataset;

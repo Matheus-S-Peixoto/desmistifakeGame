@@ -2,6 +2,21 @@
 
 Versão 1.0 · 30/11/2026
 
+### Fechar consultas, balões no círculo e devolução — solicitação do autor em 01/12/2026
+
+- Clicar ou tocar no fundo externo de uma janela fecha a consulta, incluindo caderno, fichas e mochila, pelo mesmo comando de Fechar. Cliques no conteúdo da janela não a fecham. A ação só cancela a consulta/seleção; itens e configuração ficam preservados. Falas do mentor continuam avançando pelo botão.
+- A primeira montagem da fase 1 recebe um balão com uma seta para o próximo alvo: abrir gaveta, examinar frasco e círculo, guardar cada item, abrir mochila, escolher item, usar, colocar no suporte, encaixar a peça, selecionar a montagem, conferir no leitor e retirar a peça. A orientação acompanha o estado atual, inclusive uso pela mochila vinculada ao suporte. Consultas opcionais orientam fechar para continuar. Balões não bloqueiam cliques e deixam de aparecer quando começa a rodada independente da estrela. Os textos ficam em `data/fase1.json`.
+- Ao selecionar um item na mochila, **Devolver item** o devolve diretamente ao lugar de origem: gaveta na fase 1, lugar próprio da prateleira na fase 3, mesmo estando em outra sala. A mochila permanece aberta, limpa a consulta ao item e mantém os outros espaços fixos. Na fase 1, a gaveta fica aberta para permitir recolher o item. A devolução pode ser repetida após nova coleta, mas um clique repetido não move outro objeto.
+- Arquitetura: `itemHome` nos dados indica a localização de origem de cada fase. A nova ação compartilhada reutiliza `move`, que atualiza conjuntamente localização, espaço da mochila e invalidação de aprovação. A devolução pelo cenário usa a mesma localização. Não há cópia de objetos nem novo estado para registrar origens.
+
+### Mochila com quatro espaços fixos — solicitação do autor
+
+A organização deixa de compactar os itens após cada coleta ou uso. `inventorySlots` guarda quatro IDs ou valores `null`, nas posições da grade. Cada objeto permanece no mesmo espaço até sair da mochila. Novas coletas e recuperações ocupam o primeiro espaço vazio, sem mover os vizinhos. Inspecionar, selecionar e cancelar não alteram posições; ações recusadas preservam os espaços.
+
+A transferência compartilhada atualiza conjuntamente `locations` e `inventorySlots`. O array de posições registra a organização, e cada objeto continua com uma localização física única. Entrada ou reinício de fase limpa os quatro espaços. Mochila cheia continua recusando a transferência sem consumir o item. Os invariantes são verificados nas sequências aleatórias das duas fases.
+
+A versão anterior está preservada no commit `88c5c30`. A apresentação da mochila, os comandos, o tamanho dos alvos e as regras das fases permanecem os mesmos.
+
 ### Hover apenas nas placas visíveis e caderno mais largo — esclarecimento do autor
 
 O contorno do hover se aplica somente aos painéis e placas visíveis com texto: ferramentas, ações, abas, placas de porta, nomes na prateleira e títulos das bandejas. Alvos transparentes sobre gaveta, suporte, frascos, documentos e superfície de bandeja não recebem moldura no hover. O destaque automático do tutorial também deixa de desenhar a caixa invisível dos objetos; dicas e instruções continuam disponíveis. Seleção de objetos e foco do teclado preservam seu feedback próprio. A geometria dos alvos permanece igual.

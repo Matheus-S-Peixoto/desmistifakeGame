@@ -35,6 +35,19 @@ test('entrada direta oferece uma criança, quatro proteções e seis opções', 
  p.act('collect',{id:'flu'}); assert.equal(p.state.locations.flu,'source');
 });
 
+test('devolver na mochila retorna à prateleira mesmo na sala de atendimento', () => {
+  const p = play(); p.fetchItems();
+  p.act('target', { target: 'today' }); p.act('inventoryItem', { id: 'flu' });
+  p.act('returnItem');
+  assert.equal(p.state.locations.flu, 'source');
+  assert.equal(p.state.inventorySlots[0], null);
+  assert.equal(p.state.modal.target, 'today'); assert.equal(p.state.modal.item, null);
+  const revision = p.state.revision;
+  p.act('returnItem'); assert.equal(p.state.revision, revision);
+  p.act('close'); p.room('materiais'); p.collect('flu');
+  assert.equal(p.state.inventorySlots[0], 'flu');
+});
+
 test('clique na bandeja abre mochila com destino; Usar transfere uma única vez', () => {
  const p = play(); p.fetchItems(); const revision = p.state.revision;
  p.act('target',{target:'today'}); assert.equal(p.state.modal.kind,'inventory'); assert.equal(p.state.modal.target,'today');
@@ -117,7 +130,10 @@ test('ações aleatórias preservam localização, capacidades, aprovação e se
   seed=(seed*1664525+1013904223)>>>0; const action=actions[seed%actions.length]; p.act(action.type,action); p.advance();
   assert.equal(Object.keys(p.state.locations).length,6); assert.ok(inventory(p.state).length<=4);
   for(const tray of ['today','next']) assert.ok(Object.values(p.state.locations).filter(place=>place===tray).length<=data.trayCapacity);
-  assert.deepEqual(JSON.parse(JSON.stringify(p.state)),p.state);
+  assert.equal(p.state.inventorySlots.length,4);
+    assert.equal(new Set(inventory(p.state)).size,inventory(p.state).length);
+    assert.deepEqual([...inventory(p.state)].sort(),Object.keys(p.state.locations).filter(id=>p.state.locations[id]==='inventory').sort());
+    assert.deepEqual(JSON.parse(JSON.stringify(p.state)),p.state);
   if(isApproved(p.state)) assert.equal(checkTask(p.state,data).ok,true);
  }
 });
@@ -144,4 +160,20 @@ test('resultado errado ou antigo não permite entrega pela janela',()=>{
  p.act('open',{kind:'check'}); p.act('deliver');
  assert.equal(p.state.deliveries.length,0); assert.equal(p.state.stage,'free'); p.act('close');
  p.act('check'); p.act('deliver'); assert.equal(p.state.deliveries.length,0);
+});
+
+test('mochila preserva a ordem de coleta e preenche o primeiro espaço livre',()=>{
+ const p=play(); p.room('materiais'); for(const id of ['fa','flu','polio'])p.collect(id);
+ assert.deepEqual(p.state.inventorySlots,['fa','flu','polio',null]);
+ p.room('atendimento'); p.use('fa','today');
+ assert.deepEqual(p.state.inventorySlots,[null,'flu','polio',null]);
+ p.room('materiais'); p.collect('hb');
+ assert.deepEqual(p.state.inventorySlots,['hb','flu','polio',null]);
+ p.room('atendimento'); p.act('select',{id:'fa'}); p.act('collect',{id:'fa'});
+ assert.deepEqual(p.state.inventorySlots,['hb','flu','polio','fa']);
+ p.room('materiais'); p.collect('varicella');
+ assert.equal(p.state.locations.varicella,'source');
+ assert.deepEqual(p.state.inventorySlots,['hb','flu','polio','fa']);
+ p.act('close'); p.act('map'); p.act('start',{phase:3});
+ assert.deepEqual(p.state.inventorySlots,[null,null,null,null]);
 });

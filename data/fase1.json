@@ -1,6 +1,24 @@
 {
   "title": "Primeiro dia",
   "capacity": 4,
+  "itemHome": "drawer",
+  "guide": {
+    "drawer": "Toque na gaveta para abrir e buscar os materiais.",
+    "collect": "Toque em Guardar na mochila para levar este objeto.",
+    "inventory": "Abra a mochila para escolher o próximo objeto.",
+    "vial": "Toque no frasco para examiná-lo.",
+    "circle": "Toque na peça com círculo para examiná-la.",
+    "chooseVial": "Escolha o frasco na mochila.",
+    "chooseCircle": "Escolha a peça com círculo na mochila.",
+    "use": "Toque em Usar para preparar o objeto selecionado.",
+    "useAtTarget": "Toque em Usar para colocar o objeto no destino escolhido.",
+    "stand": "Toque no suporte para colocar o frasco.",
+    "assemble": "Toque no frasco para encaixar a peça com círculo.",
+    "selectVial": "Toque no frasco montado para levá-lo ao leitor.",
+    "reader": "Toque na entrada do leitor para conferir a montagem.",
+    "remove": "Toque em Retirar peça para começar o pedido da estrela.",
+    "close": "Feche esta consulta para continuar a montagem."
+  },
   "symbols": { "circle": "●", "star": "★" },
   "assets": {
     "background": "assets/rooms/primeiro-dia/background.png",
@@ -92,7 +110,7 @@
   "ui": {
     "brand": "DESMISTIFAKE", "laboratory": "Laboratório de descobertas", "prototype": "Protótipo · Fase 1",
     "mapTitle": "O laboratório espera por você", "mapDescription": "Cada descoberta começa com um olhar atento. Escolha seu primeiro trabalho.",
-    "map": "Mapa", "mapAria": "Mapa do laboratório", "backpack": "Mochila", "hint": "Dica", "close": "Fechar",
+    "map": "Mapa", "mapAria": "Mapa do laboratório", "backpack": "Mochila", "hint": "Dica", "close": "Fechar", "returnItem": "Devolver item",
     "phase1": "01", "phase3": "03", "phase3Title": "Hoje ou na próxima visita?", "phase3Note": "Disponível na próxima etapa", "available": "Pronta para explorar",
     "mapPhaseDescription": "Conheça a bancada, monte seu primeiro modelo e confira o pedido.", "enter": "Entrar na bancada",
     "mentor": "Mentor", "continue": "Continuar", "skip": "Pular tutorial", "startTraining": "Vamos começar",
